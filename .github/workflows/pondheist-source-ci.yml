@@ -159,7 +159,7 @@ jobs:
           fi
           cat "$RUNNER_TEMP/koipondkit-tests.log"
 
-          echo "=== [3/3] Running PondHeist All 6 TCA & UI Store Test Suites ==="
+          echo "=== [3/3] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites ==="
           if ! (cd App && swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
             record_failure "pondheist_tca_tests" "$RUNNER_TEMP/pondheist-tests.log"
           fi
@@ -196,7 +196,7 @@ jobs:
           fi
 
   apple-multiplatform-build-and-release:
-    name: XcodeGen Multi-Platform Build & Release (macOS + iOS)
+    name: 5-Platform Build & Release (macOS + iOS/iPadOS + tvOS + visionOS)
     needs: compliance-and-tca-tests
     runs-on: macos-15
     env:
@@ -205,14 +205,14 @@ jobs:
       SOURCE_SHA: ${{ needs.compliance-and-tca-tests.outputs.target_sha }}
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout CI runner repository
         uses: actions/checkout@v4
         with:
           path: ci-repo
 
-      - name: Select Xcode 16+ & ensure XcodeGen
+      - name: Select Xcode 16+ & ensure XcodeGen + tvOS/visionOS SDKs
         run: |
           LATEST_XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)"
           if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
@@ -222,6 +222,16 @@ jobs:
             brew install xcodegen
           fi
           xcodegen --version
+          xcodebuild -showsdks
+          if ! xcrun --sdk appletvsimulator --show-sdk-path >/dev/null 2>&1; then
+            echo "Downloading tvOS platform SDK..."
+            xcodebuild -downloadPlatform tvOS
+          fi
+          if ! xcrun --sdk xrsimulator --show-sdk-path >/dev/null 2>&1; then
+            echo "Downloading visionOS platform SDK..."
+            xcodebuild -downloadPlatform visionOS
+          fi
+          xcodebuild -showsdks
 
       - name: Checkout CodeEagle/PondHeist via SSH Deploy Key
         if: env.HAS_SSH_KEY == 'true'
@@ -247,7 +257,7 @@ jobs:
           show-progress: false
           fetch-depth: 0
 
-      - name: Generate PondHeist.xcodeproj and build macOS arm64 + iOS Simulator apps
+      - name: Generate PondHeist.xcodeproj and build macOS + iOS + tvOS + visionOS apps
         id: build_apps
         working-directory: pondheist-source/App
         run: |
@@ -281,7 +291,7 @@ jobs:
           fi
           cat "$RUNNER_TEMP/xcodegen.log"
 
-          echo "=== Building macOS arm64 Native Release App ==="
+          echo "=== [1/4] Building macOS arm64 Native Release App ==="
           if ! xcodebuild \
             -project PondHeist.xcodeproj \
             -scheme PondHeist \
@@ -296,13 +306,14 @@ jobs:
             build > "$RUNNER_TEMP/xcodebuild-macos.log" 2>&1; then
             record_build_failure "xcodebuild_macos_arm64_release" "$RUNNER_TEMP/xcodebuild-macos.log"
           fi
-          tail -n 30 "$RUNNER_TEMP/xcodebuild-macos.log"
+          tail -n 20 "$RUNNER_TEMP/xcodebuild-macos.log"
 
-          echo "=== Building iOS 17+ Simulator Release App ==="
+          echo "=== [2/4] Building iOS / iPadOS 17+ Simulator Release App ==="
           if ! xcodebuild \
             -project PondHeist.xcodeproj \
             -scheme PondHeist \
             -configuration Release \
+            -sdk iphonesimulator \
             -destination "generic/platform=iOS Simulator" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-iOS" \
             CODE_SIGNING_ALLOWED=NO \
@@ -311,10 +322,43 @@ jobs:
             build > "$RUNNER_TEMP/xcodebuild-ios.log" 2>&1; then
             record_build_failure "xcodebuild_ios_simulator_release" "$RUNNER_TEMP/xcodebuild-ios.log"
           fi
-          tail -n 30 "$RUNNER_TEMP/xcodebuild-ios.log"
+          tail -n 20 "$RUNNER_TEMP/xcodebuild-ios.log"
+
+          echo "=== [3/4] Building tvOS 17+ Simulator Release App ==="
+          if ! xcodebuild \
+            -project PondHeist.xcodeproj \
+            -scheme PondHeist \
+            -configuration Release \
+            -sdk appletvsimulator \
+            -destination "generic/platform=tvOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData-tvOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build > "$RUNNER_TEMP/xcodebuild-tvos.log" 2>&1; then
+            record_build_failure "xcodebuild_tvos_simulator_release" "$RUNNER_TEMP/xcodebuild-tvos.log"
+          fi
+          tail -n 20 "$RUNNER_TEMP/xcodebuild-tvos.log"
+
+          echo "=== [4/4] Building visionOS 2.0+ Simulator Release App ==="
+          if ! xcodebuild \
+            -project PondHeist.xcodeproj \
+            -scheme PondHeist \
+            -configuration Release \
+            -sdk xrsimulator \
+            -destination "generic/platform=visionOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData-visionOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build > "$RUNNER_TEMP/xcodebuild-visionos.log" 2>&1; then
+            record_build_failure "xcodebuild_visionos_simulator_release" "$RUNNER_TEMP/xcodebuild-visionos.log"
+          fi
+          tail -n 20 "$RUNNER_TEMP/xcodebuild-visionos.log"
 
           SHORT_SHA="${SOURCE_SHA:0:7}"
           mkdir -p "$RUNNER_TEMP/release-assets"
+
           MAC_APP="$(find "$RUNNER_TEMP/DerivedData-macOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
           codesign --force --deep --sign - "$MAC_APP"
           ditto -c -k --sequesterRsrc --keepParent "$MAC_APP" "$RUNNER_TEMP/release-assets/PondHeist-macOS-arm64-${SHORT_SHA}.zip"
@@ -322,7 +366,13 @@ jobs:
           IOS_APP="$(find "$RUNNER_TEMP/DerivedData-iOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
           ditto -c -k --sequesterRsrc --keepParent "$IOS_APP" "$RUNNER_TEMP/release-assets/PondHeist-iOS-Simulator-${SHORT_SHA}.zip"
 
-          rm -rf -- "$RUNNER_TEMP/DerivedData-macOS" "$RUNNER_TEMP/DerivedData-iOS"
+          TVOS_APP="$(find "$RUNNER_TEMP/DerivedData-tvOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
+          ditto -c -k --sequesterRsrc --keepParent "$TVOS_APP" "$RUNNER_TEMP/release-assets/PondHeist-tvOS-Simulator-${SHORT_SHA}.zip"
+
+          VISION_APP="$(find "$RUNNER_TEMP/DerivedData-visionOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
+          ditto -c -k --sequesterRsrc --keepParent "$VISION_APP" "$RUNNER_TEMP/release-assets/PondHeist-visionOS-Simulator-${SHORT_SHA}.zip"
+
+          rm -rf -- "$RUNNER_TEMP/DerivedData-macOS" "$RUNNER_TEMP/DerivedData-iOS" "$RUNNER_TEMP/DerivedData-tvOS" "$RUNNER_TEMP/DerivedData-visionOS"
 
       - name: Wipe private checkout BEFORE publishing release
         if: always()
@@ -347,21 +397,26 @@ jobs:
           set -euo pipefail
           SHORT_SHA="${SOURCE_SHA:0:7}"
           RELEASE_TAG="v1.0.${GITHUB_RUN_NUMBER}-${SHORT_SHA}"
-          RELEASE_TITLE="锦池窃鱼记 (PondHeist) ${RELEASE_TAG} — 真3D宋瓷荷池 · 全量TCA架构与五端构建版"
+          RELEASE_TITLE="锦池窃鱼记 (PondHeist) ${RELEASE_TAG} — 真3D宋瓷荷池 · 全流程TCA闭环与五端全绿版"
 
           cat > "$RUNNER_TEMP/release-notes.md" <<EOF
           ## 🐟 锦池窃鱼记 (PondHeist) ${RELEASE_TAG}
 
           - **锁定源码提交**：\`${SOURCE_SHA}\`
-          - **已通过云端门禁**：
+          - **已通过 7 道云端门禁**：
             1. 纯单向 TCA UI 无宏审计（零 \`@State\` / \`@Bindable\` 泄漏）
             2. \`KoiPondKitTests\` 真 3D 荷池硬景网格与二期 \`02 · 清溪原生苔石池\` 热挂载测试
-            3. \`PondHeistTests\` 全量 6 大 TCA & UI Store 测试套件（含极端对抗边界）
-            4. XcodeGen 五端工程生成 + macOS arm64 原生应用与 iOS 17+ 应用 Release 构建
+            3. \`PondHeistTests\` 全量 7 大 TCA、生命周期存档与极端对抗测试套件
+            4. \`macOS 14.0+\` arm64 原生 Release 构建（含菜单栏「锦庭巡塘」哨站）
+            5. \`iOS / iPadOS 17.0+\` Simulator Release 构建
+            6. \`tvOS 17.0+\` Simulator Release 构建
+            7. \`visionOS 2.0+\` Simulator Release 构建
 
-          ## 📦 Release 产物
-          - \`PondHeist-macOS-arm64-${SHORT_SHA}.zip\`：macOS 14.0+ Apple Silicon 原生应用包（含菜单栏「锦庭巡塘」哨站）
-          - \`PondHeist-iOS-Simulator-${SHORT_SHA}.zip\`：iOS 17.0+ Simulator 验证包
+          ## 📦 五端 Release 产物
+          - \`PondHeist-macOS-arm64-${SHORT_SHA}.zip\`
+          - \`PondHeist-iOS-Simulator-${SHORT_SHA}.zip\`
+          - \`PondHeist-tvOS-Simulator-${SHORT_SHA}.zip\`
+          - \`PondHeist-visionOS-Simulator-${SHORT_SHA}.zip\`
           EOF
 
           cat "$RUNNER_TEMP/release-notes.md" >> "$GITHUB_STEP_SUMMARY"
@@ -394,7 +449,9 @@ jobs:
                   "koipondkit_tests",
                   "pondheist_tca_tests",
                   "xcodebuild_macos_arm64_release",
-                  "xcodebuild_ios_simulator_release"
+                  "xcodebuild_ios_simulator_release",
+                  "xcodebuild_tvos_simulator_release",
+                  "xcodebuild_visionos_simulator_release"
               ],
           }
           with open(os.environ["RUNNER_TEMP"] + "/ci-report.json", "w") as f:

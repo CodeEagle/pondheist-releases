@@ -1,0 +1,187 @@
+name: PondHeist TestFlight Release (iOS & macOS)
+
+on:
+  push:
+    tags:
+      - "tf-v*"
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: "CodeEagle/PondHeist commit SHA (留空默认读取 source-target.json)"
+        required: false
+        default: ""
+      platforms:
+        description: "上传目标平台 (ios | macos | both)"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - ios
+          - macos
+      marketing_version:
+        description: "对外版本号 (MARKETING_VERSION)"
+        required: false
+        default: "1.0"
+      dry_run_archive_only:
+        description: "仅验证 Archive 编译与包体结构（不调用 altool 上传）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pondheist-testflight-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  upload-testflight:
+    name: Build & Upload iOS / macOS TestFlight (App Store Connect API Key)
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
+      HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
+      HAS_ASC_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_PRIVATE_KEY_BASE64 != '' }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout CI runner repository
+        uses: actions/checkout@v4
+        with:
+          path: ci-repo
+
+      - name: Select latest Xcode 26+ (fallback Xcode 16+) for App Store Connect SDK requirement
+        run: |
+          BEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
+          if [[ -n "$BEST_XCODE" && -d "$BEST_XCODE" ]]; then
+            sudo xcode-select -s "$BEST_XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+
+      - name: Resolve target SHA & Build Number
+        id: resolve
+        env:
+          INPUT_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          target_sha="$INPUT_SHA"
+          if [[ -z "$target_sha" ]]; then
+            target_sha="$(python3 -c 'import json; d=json.load(open("ci-repo/source-target.json")); print(d.get("source_sha",""))')"
+          fi
+          if [[ ! "$target_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid 40-char source_sha: $target_sha"
+            exit 1
+          fi
+          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
+          echo "build_number=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout CodeEagle/PondHeist via SSH Deploy Key
+        if: env.HAS_SSH_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: CodeEagle/PondHeist
+          ref: ${{ steps.resolve.outputs.target_sha }}
+          path: pondheist-source
+          ssh-key: ${{ secrets.PONDHEIST_SOURCE_KEY }}
+          persist-credentials: false
+          show-progress: false
+          fetch-depth: 0
+
+      - name: Import Apple Distribution Certificate & Provisioning Profile into Temporary Keychain
+        id: certs
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_PP_BASE64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.IOS_KEYCHAIN_PASSWORD }}
+        run: |
+          if [[ -z "$BUILD_CERTIFICATE_BASE64" ]]; then
+            echo "has_dist_cert=false" >> "$GITHUB_OUTPUT"
+            echo "No IOS_BUILD_CERTIFICATE_BASE64 configured; will use ASC API Key automatic signing if available or archive gate."
+            exit 0
+          fi
+          echo "has_dist_cert=true" >> "$GITHUB_OUTPUT"
+          KC_PW="${KEYCHAIN_PASSWORD:-pondheist-ci-kc-pw}"
+          CERT_PATH="$RUNNER_TEMP/dist.p12"
+          KC_PATH="$RUNNER_TEMP/pondheist-signing.keychain-db"
+
+          printf '%s' "$BUILD_CERTIFICATE_BASE64" | base64 --decode > "$CERT_PATH"
+          security create-keychain -p "$KC_PW" "$KC_PATH"
+          security set-keychain-settings -lut 21600 "$KC_PATH"
+          security unlock-keychain -p "$KC_PW" "$KC_PATH"
+          security import "$CERT_PATH" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KC_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC_PW" "$KC_PATH"
+          EXISTING_KCS="$(security list-keychains -d user | tr -d '"' | tr '\n' ' ')"
+          security list-keychains -d user -s "$KC_PATH" $EXISTING_KCS
+          security default-keychain -s "$KC_PATH"
+          rm -f "$CERT_PATH"
+
+          if [[ -n "$IOS_PP_BASE64" ]]; then
+            PP_PATH="$RUNNER_TEMP/pondheist.mobileprovision"
+            printf '%s' "$IOS_PP_BASE64" | base64 --decode > "$PP_PATH"
+            security cms -D -i "$PP_PATH" > "$RUNNER_TEMP/pp.plist"
+            UUID="$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/pp.plist")"
+            PROF_NAME="$(/usr/libexec/PlistBuddy -c 'Print Name' "$RUNNER_TEMP/pp.plist")"
+            mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+            cp "$PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/${UUID}.mobileprovision"
+            echo "ios_profile_spec=${PROF_NAME:-$UUID}" >> "$GITHUB_OUTPUT"
+            rm -f "$PP_PATH" "$RUNNER_TEMP/pp.plist"
+          fi
+
+      - name: Archive & Upload iOS / macOS Builds to App Store Connect TestFlight
+        id: tf_run
+        working-directory: pondheist-source/App
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
+          IOS_PROVISION_PROFILE_SPECIFIER: ${{ steps.certs.outputs.ios_profile_spec }}
+          BUILD_NUMBER: ${{ steps.resolve.outputs.build_number }}
+          MARKETING_VERSION: ${{ inputs.marketing_version || '1.0' }}
+          PLATFORMS: ${{ inputs.platforms || 'both' }}
+          DRY_RUN: ${{ inputs.dry_run_archive_only }}
+        run: |
+          set -euo pipefail
+          chmod +x scripts/release_pondheist_testflight.sh
+
+          if [[ "$HAS_ASC_KEY" != "true" || "$DRY_RUN" == "true" ]]; then
+            echo "Running unsigned iOS + macOS .xcarchive verification gate (HAS_ASC_KEY=$HAS_ASC_KEY, DRY_RUN=$DRY_RUN)..."
+            xcodegen generate
+            xcodebuild -project PondHeist.xcodeproj -scheme PondHeist -configuration Release \
+              -sdk iphoneos -destination "generic/platform=iOS" \
+              -archivePath "$RUNNER_TEMP/PondHeist-iOS-Verify.xcarchive" \
+              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" MARKETING_VERSION="$MARKETING_VERSION" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive | tail -n 20
+            xcodebuild -project PondHeist.xcodeproj -scheme PondHeist -configuration Release \
+              -destination "generic/platform=macOS" \
+              -archivePath "$RUNNER_TEMP/PondHeist-macOS-Verify.xcarchive" \
+              ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" MARKETING_VERSION="$MARKETING_VERSION" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive | tail -n 20
+            echo "tf_mode=archive_verified_awaiting_asc_secrets" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "$PLATFORMS" == "ios" || "$PLATFORMS" == "both" ]]; then
+            ./scripts/release_pondheist_testflight.sh ios
+          fi
+          if [[ "$PLATFORMS" == "macos" || "$PLATFORMS" == "both" ]]; then
+            ./scripts/release_pondheist_testflight.sh macos
+          fi
+          echo "tf_mode=uploaded_to_testflight" >> "$GITHUB_OUTPUT"
+
+      - name: Wipe private checkout & temporary signing keychain
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          rm -rf -- pondheist-source "$RUNNER_TEMP"/PondHeist-*.xcarchive "$RUNNER_TEMP"/pondheist-tf-*
+          security delete-keychain "$RUNNER_TEMP/pondheist-signing.keychain-db" 2>/dev/null || true
