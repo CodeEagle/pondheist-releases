@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "140f56b0968175fcd2c1e6b6230e44db89d5293f",
-  "note": "PondHeist v1.0: Full Swift 6 TCA state machine, KoiPondKit 3D engine, all 6 test suites & 7-screen multi-platform UI",
-  "updated_at": "2026-12-03T13:51:43Z"
+  "source_sha": "c9d9c1662f03ce57b17860963c6cf97b3b383c27",
+  "note": "KoiPondKit 5 Saltline/Tidewright 3D GPU optimizations: resident VBO, 8-joint GPU skinning, 256x256 micro-normals, 128x128 5-mip PMREM, 64x64 wave PDE & half-res Kawase selective bloom",
+  "updated_at": "2026-12-03T16:34:11Z"
 }
