@@ -159,30 +159,52 @@ jobs:
           fi
           cat "$RUNNER_TEMP/koipondkit-tests.log"
 
-          echo "=== [3/3] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites ==="
-          if ! (cd App && swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
+          echo "=== [3/3] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites + 7-Screen @2x UI Snapshot Render ==="
+          mkdir -p "$RUNNER_TEMP/ui-snapshots"
+          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
             record_failure "pondheist_tca_tests" "$RUNNER_TEMP/pondheist-tests.log"
           fi
           cat "$RUNNER_TEMP/pondheist-tests.log"
+          ls -lh "$RUNNER_TEMP/ui-snapshots"
 
           python3 - <<'PY'
-          import json, os
+          import json, os, pathlib
+          snaps = sorted(p.name for p in pathlib.Path(os.environ["RUNNER_TEMP"] + "/ui-snapshots").glob("*.png"))
+          if len(snaps) < 7:
+              raise SystemExit(f"Expected 7 rendered UI snapshots, got {len(snaps)}: {snaps}")
           report = {
               "status": "in_progress",
               "stage": "unit_tests_passed",
               "source_sha": os.environ["SOURCE_SHA"],
               "run_url": os.environ["RUN_URL"],
-              "gates": ["pure_tca_ui_audit", "koipondkit_tests", "pondheist_tca_tests"],
+              "ui_snapshots": snaps,
+              "gates": ["pure_tca_ui_audit", "koipondkit_tests", "pondheist_tca_tests", "ui_7screen_snapshots"],
           }
           with open(os.environ["RUNNER_TEMP"] + "/ci-report.json", "w") as f:
               json.dump(report, f, indent=2)
           PY
 
-      - name: Wipe private checkout and publish test status
+      - name: Wipe private checkout and publish test status + 7-screen UI snapshots
         if: always()
         working-directory: ${{ github.workspace }}
         run: |
           rm -rf -- pondheist-source
+          if [[ -d "$RUNNER_TEMP/ui-snapshots" ]] && compgen -G "$RUNNER_TEMP/ui-snapshots/*.png" > /dev/null; then
+            mkdir -p "$RUNNER_TEMP/snap-pub"
+            cp -R ci-repo/.git "$RUNNER_TEMP/snap-pub/.git"
+            cd "$RUNNER_TEMP/snap-pub"
+            git checkout --orphan ci-ui-snapshots-tmp
+            git rm -rf . >/dev/null 2>&1 || true
+            cp "$RUNNER_TEMP"/ui-snapshots/*.png .
+            echo "${{ steps.resolve.outputs.target_sha }}" > SOURCE_SHA.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add *.png SOURCE_SHA.txt
+            git commit -m "ci: rendered 7-screen @2x SwiftUI snapshots for ${{ steps.resolve.outputs.target_sha }}" >/dev/null 2>&1 || true
+            git push origin HEAD:refs/heads/ci-ui-snapshots --force >/dev/null 2>&1 || true
+            cd "${{ github.workspace }}"
+            rm -rf -- "$RUNNER_TEMP/snap-pub"
+          fi
           if [[ -f "$RUNNER_TEMP/ci-report.json" ]]; then
             cd ci-repo
             git checkout --orphan ci-status-tmp
