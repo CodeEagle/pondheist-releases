@@ -84,6 +84,35 @@ jobs:
           echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
           echo "target_branch=$target_branch" >> "$GITHUB_OUTPUT"
 
+      - name: Publish early job1_started heartbeat to ci-status
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ steps.resolve.outputs.target_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hb-pub"
+          cp -R ci-repo/.git "$RUNNER_TEMP/hb-pub/.git"
+          cd "$RUNNER_TEMP/hb-pub"
+          git checkout --orphan ci-status-hb
+          git rm -rf . >/dev/null 2>&1 || true
+          python3 - <<'HB'
+          import json, os
+          hb = {
+              "status": "running",
+              "stage": "job1_started",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "run_url": os.environ.get("RUN_URL", ""),
+          }
+          with open("latest.json", "w") as f:
+              json.dump(hb, f, indent=2)
+          HB
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json
+          git commit -m "ci: job1_started heartbeat for ${{ github.run_id }}" >/dev/null 2>&1 || true
+          git push origin HEAD:refs/heads/ci-status --force >/dev/null 2>&1 || true
+          cd "${{ github.workspace }}"
+          rm -rf -- "$RUNNER_TEMP/hb-pub"
+
       - name: Checkout CodeEagle/PondHeist via SSH Deploy Key
         if: env.HAS_SSH_KEY == 'true'
         uses: actions/checkout@v4
@@ -174,10 +203,14 @@ jobs:
           ls -lh "$RUNNER_TEMP/ui-snapshots"
 
           echo "=== [5/5] Running Automated Screen-01 Pixel Visual Regression Gate (13 Quantitative Checks) ==="
+          VGATE_PY="python3"
           if ! python3 -c "import PIL, numpy" >/dev/null 2>&1; then
-            python3 -m pip install --quiet --break-system-packages pillow numpy || python3 -m pip install --quiet pillow numpy
+            if ! (python3 -m venv "$RUNNER_TEMP/vgate-venv" && "$RUNNER_TEMP/vgate-venv/bin/python3" -m ensurepip --upgrade && "$RUNNER_TEMP/vgate-venv/bin/python3" -m pip install --quiet pillow numpy) > "$RUNNER_TEMP/screen01-visual-gate-env.log" 2>&1; then
+              record_failure "screen01_visual_gate_env" "$RUNNER_TEMP/screen01-visual-gate-env.log"
+            fi
+            VGATE_PY="$RUNNER_TEMP/vgate-venv/bin/python3"
           fi
-          if ! python3 scripts/verify_screen01_visual_gate.py \
+          if ! "$VGATE_PY" scripts/verify_screen01_visual_gate.py \
             "$RUNNER_TEMP/ui-snapshots/01_home_pond_day_zen.png" \
             "docs/design_mockups/v3_diegetic/design/01_home_pond_day_zen.png" \
             "$RUNNER_TEMP/ui-snapshots/01_visual_gate_report.json" \
