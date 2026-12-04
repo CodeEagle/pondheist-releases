@@ -42,7 +42,7 @@ jobs:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout CI runner repository
         uses: actions/checkout@v4
@@ -232,6 +232,19 @@ jobs:
             git push origin HEAD:refs/heads/ci-ui-snapshots --force >/dev/null 2>&1 || true
             cd "${{ github.workspace }}"
             rm -rf -- "$RUNNER_TEMP/snap-pub"
+          fi
+          if [[ ! -f "$RUNNER_TEMP/ci-report.json" ]]; then
+            python3 - <<'PY'
+          import json, os
+          report = {
+              "status": "failed",
+              "stage": "job1_aborted_or_timed_out",
+              "source_sha": "${{ steps.resolve.outputs.target_sha }}",
+              "run_url": os.environ.get("RUN_URL", ""),
+          }
+          with open(os.environ["RUNNER_TEMP"] + "/ci-report.json", "w") as f:
+              json.dump(report, f, indent=2)
+          PY
           fi
           if [[ -f "$RUNNER_TEMP/ci-report.json" ]]; then
             cd ci-repo
