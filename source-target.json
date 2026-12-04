@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "c9d9c1662f03ce57b17860963c6cf97b3b383c27",
-  "note": "KoiPondKit 5 Saltline/Tidewright 3D GPU optimizations: resident VBO, 8-joint GPU skinning, 256x256 micro-normals, 128x128 5-mip PMREM, 64x64 wave PDE & half-res Kawase selective bloom",
-  "updated_at": "2026-12-03T16:34:11Z"
+  "source_sha": "4f53d9aabb718bf732f484859c6883443c660c4f",
+  "note": "KoiPondKit 5 Saltline/Tidewright 3D GPU optimizations + Codable enum conformance for PondSaveSnapshot",
+  "updated_at": "2026-12-04T00:04:34Z"
 }
