@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "2f1358be5f0ca4d8ed13dfbf15588d9f4fd01406",
-  "note": "V3.1 1:1 Song-Dynasty Diegetic Craft UI + portrait 3D pond framing & PondFactory v1.3 boulder polish",
-  "updated_at": "2026-12-04T06:59:29Z"
+  "source_sha": "ffb0064f9b3f44d1cfbf476258a1d5a46e8e7be7",
+  "note": "V3.2 3D CPU Z-buffer eye-relative normalization + closed 360 portrait coping rim + clean wide crystal cutaway",
+  "updated_at": "2026-12-04T13:55:15Z"
 }
