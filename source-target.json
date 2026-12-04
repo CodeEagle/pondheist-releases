@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "4f53d9aabb718bf732f484859c6883443c660c4f",
-  "note": "KoiPondKit 5 Saltline/Tidewright 3D GPU optimizations + Codable enum conformance for PondSaveSnapshot",
-  "updated_at": "2026-12-04T00:04:34Z"
+  "source_sha": "b6e6a96146b8b37557b8fb514c8713f09f7b460e",
+  "note": "KoiPondKit 5 Saltline/Tidewright 3D GPU optimizations + full TCA Wave 3 & 5-platform release verification",
+  "updated_at": "2026-12-04T00:20:45Z"
 }
