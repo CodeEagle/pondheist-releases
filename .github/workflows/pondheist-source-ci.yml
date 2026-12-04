@@ -165,7 +165,7 @@ jobs:
           fi
           cat "$RUNNER_TEMP/pondheist-tests.log"
 
-          echo "=== [4/4] Exporting 7-Screen @2x SwiftUI + 3D Pond Verification Snapshots ==="
+          echo "=== [4/5] Exporting 7-Screen @2x SwiftUI + 3D Pond Verification Snapshots ==="
           mkdir -p "$RUNNER_TEMP/ui-snapshots"
           if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" swift test --filter exportSevenScreenSongDynastyUISnapshotsIfRequested) > "$RUNNER_TEMP/pondheist-snapshots.log" 2>&1; then
             record_failure "ui_7screen_snapshots" "$RUNNER_TEMP/pondheist-snapshots.log"
@@ -173,18 +173,39 @@ jobs:
           cat "$RUNNER_TEMP/pondheist-snapshots.log"
           ls -lh "$RUNNER_TEMP/ui-snapshots"
 
+          echo "=== [5/5] Running Automated Screen-01 Pixel Visual Regression Gate (13 Quantitative Checks) ==="
+          if ! python3 -c "import PIL, numpy" >/dev/null 2>&1; then
+            python3 -m pip install --quiet --break-system-packages pillow numpy || python3 -m pip install --quiet pillow numpy
+          fi
+          if ! python3 scripts/verify_screen01_visual_gate.py \
+            "$RUNNER_TEMP/ui-snapshots/01_home_pond_day_zen.png" \
+            "docs/design_mockups/v3_diegetic/design/01_home_pond_day_zen.png" \
+            "$RUNNER_TEMP/ui-snapshots/01_visual_gate_report.json" \
+            "$RUNNER_TEMP/ui-snapshots/01_diff_heatmap.png" > "$RUNNER_TEMP/screen01-visual-gate.log" 2>&1; then
+            record_failure "screen01_visual_regression_gate" "$RUNNER_TEMP/screen01-visual-gate.log"
+          fi
+          cat "$RUNNER_TEMP/screen01-visual-gate.log"
+
           python3 - <<'PY'
           import json, os, pathlib
           snaps = sorted(p.name for p in pathlib.Path(os.environ["RUNNER_TEMP"] + "/ui-snapshots").glob("*.png"))
-          if len(snaps) < 7:
-              raise SystemExit(f"Expected 7 rendered UI snapshots, got {len(snaps)}: {snaps}")
+          if len(snaps) < 8:
+              raise SystemExit(f"Expected 7 rendered UI snapshots + 01_diff_heatmap.png, got {len(snaps)}: {snaps}")
+          gate_json = json.loads(pathlib.Path(os.environ["RUNNER_TEMP"] + "/ui-snapshots/01_visual_gate_report.json").read_text())
           report = {
               "status": "in_progress",
-              "stage": "unit_tests_passed",
+              "stage": "unit_tests_and_screen01_visual_gate_passed",
               "source_sha": os.environ["SOURCE_SHA"],
               "run_url": os.environ["RUN_URL"],
               "ui_snapshots": snaps,
-              "gates": ["pure_tca_ui_audit", "koipondkit_tests", "pondheist_tca_tests", "ui_7screen_snapshots"],
+              "screen01_visual_gate": gate_json,
+              "gates": [
+                  "pure_tca_ui_audit",
+                  "koipondkit_tests",
+                  "pondheist_tca_tests",
+                  "ui_7screen_snapshots",
+                  "screen01_visual_regression_gate"
+              ],
           }
           with open(os.environ["RUNNER_TEMP"] + "/ci-report.json", "w") as f:
               json.dump(report, f, indent=2)
@@ -202,11 +223,12 @@ jobs:
             git checkout --orphan ci-ui-snapshots-tmp
             git rm -rf . >/dev/null 2>&1 || true
             cp "$RUNNER_TEMP"/ui-snapshots/*.png .
+            cp "$RUNNER_TEMP"/ui-snapshots/*.json . 2>/dev/null || true
             echo "${{ steps.resolve.outputs.target_sha }}" > SOURCE_SHA.txt
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add *.png SOURCE_SHA.txt
-            git commit -m "ci: rendered 7-screen @2x SwiftUI snapshots for ${{ steps.resolve.outputs.target_sha }}" >/dev/null 2>&1 || true
+            git add -A
+            git commit -m "ci: rendered 7-screen @2x SwiftUI snapshots + visual gate for ${{ steps.resolve.outputs.target_sha }}" >/dev/null 2>&1 || true
             git push origin HEAD:refs/heads/ci-ui-snapshots --force >/dev/null 2>&1 || true
             cd "${{ github.workspace }}"
             rm -rf -- "$RUNNER_TEMP/snap-pub"
