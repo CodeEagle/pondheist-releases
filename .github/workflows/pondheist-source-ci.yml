@@ -159,12 +159,18 @@ jobs:
           fi
           cat "$RUNNER_TEMP/koipondkit-tests.log"
 
-          echo "=== [3/3] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites + 7-Screen @2x UI Snapshot Render ==="
-          mkdir -p "$RUNNER_TEMP/ui-snapshots"
-          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
+          echo "=== [3/4] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites ==="
+          if ! (cd App && swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
             record_failure "pondheist_tca_tests" "$RUNNER_TEMP/pondheist-tests.log"
           fi
           cat "$RUNNER_TEMP/pondheist-tests.log"
+
+          echo "=== [4/4] Exporting 7-Screen @2x SwiftUI + 3D Pond Verification Snapshots ==="
+          mkdir -p "$RUNNER_TEMP/ui-snapshots"
+          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" swift test --filter exportSevenScreenSongDynastyUISnapshotsIfRequested) > "$RUNNER_TEMP/pondheist-snapshots.log" 2>&1; then
+            record_failure "ui_7screen_snapshots" "$RUNNER_TEMP/pondheist-snapshots.log"
+          fi
+          cat "$RUNNER_TEMP/pondheist-snapshots.log"
           ls -lh "$RUNNER_TEMP/ui-snapshots"
 
           python3 - <<'PY'
