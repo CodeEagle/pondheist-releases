@@ -1,0 +1,391 @@
+{
+  "all_passed": false,
+  "passed_checks": 37,
+  "total_checks": 54,
+  "headline_scores_pct": {
+    "01_home_pond_day_zen.png": 93.8,
+    "02_compendium_scroll.png": 55.0,
+    "03_defense_and_chronicle.png": 46.5,
+    "04_moonlit_canal_map.png": 95.2,
+    "05_sneak_raid_tension_hud.png": 54.7,
+    "06_live_bust_counter.png": 53.9,
+    "07_macos_ipad_wide_workbench.png": 63.3
+  },
+  "failed_summary": [
+    "02_compendium_scroll.png:pure_xuan_paper_margin_mae=39.9 (need <= 6.0)",
+    "02_compendium_scroll.png:top_scroll_roller_ssim=0.1999 (need >= 0.62)",
+    "02_compendium_scroll.png:bot_scroll_roller_ssim=0.2107 (need >= 0.62)",
+    "02_compendium_scroll.png:scroll_structural_ssim=0.5502 (need >= 0.68)",
+    "03_defense_and_chronicle.png:right_eave_chime_censer_ssim=0.6916 (need >= 0.78)",
+    "03_defense_and_chronicle.png:gengbu_ledger_structure_ssim=0.238 (need >= 0.6)",
+    "04_moonlit_canal_map.png:three_kongming_lanterns_ssim=0.6188 (need >= 0.8)",
+    "05_sneak_raid_tension_hud.png:jade_crescent_gauge_ssim=0.441 (need >= 0.72)",
+    "05_sneak_raid_tension_hud.png:unmarked_brass_reel_ssim=0.273 (need >= 0.78)",
+    "05_sneak_raid_tension_hud.png:overall_raid_hud_ssim=0.547 (need >= 0.74)",
+    "06_live_bust_counter.png:three_crimson_talismans_ssim=0.4787 (need >= 0.72)",
+    "06_live_bust_counter.png:jade_crescent_preserved_ssim=0.441 (need >= 0.72)",
+    "06_live_bust_counter.png:brass_reel_preserved_ssim=0.273 (need >= 0.78)",
+    "06_live_bust_counter.png:overall_bust_hud_ssim=0.5386 (need >= 0.74)",
+    "07_macos_ipad_wide_workbench.png:celadon_bait_dish_ssim=0.3266 (need >= 0.78)",
+    "07_macos_ipad_wide_workbench.png:right_scroll_roller_ssim=0.2631 (need >= 0.68)",
+    "07_macos_ipad_wide_workbench.png:overall_wide_workbench_ssim=0.6327 (need >= 0.74)"
+  ],
+  "screens": {
+    "01_home_pond_day_zen.png": {
+      "all_passed": true,
+      "headline_score": 0.9376,
+      "passed_count": 17,
+      "total_count": 17,
+      "failed_checks": [],
+      "checks": {
+        "paper_backdrop_mae": {
+          "value": 0.0,
+          "threshold": "<= 4.0",
+          "passed": true
+        },
+        "pond_footprint_iou": {
+          "value": 0.9983,
+          "threshold": ">= 0.96",
+          "passed": true
+        },
+        "zero_bottom_skirt_leak": {
+          "value": 0.0,
+          "threshold": "<= 0.01",
+          "passed": true
+        },
+        "zero_extra_top_pills": {
+          "value": 0.0,
+          "threshold": "<= 0.01",
+          "passed": true
+        },
+        "zero_extra_bottom_stamp": {
+          "value": 0.0,
+          "threshold": "<= 0.01",
+          "passed": true
+        },
+        "top_left_title_ssim": {
+          "value": 0.8855,
+          "threshold": ">= 0.8",
+          "passed": true
+        },
+        "top_right_craft_ssim": {
+          "value": 0.9936,
+          "threshold": ">= 0.84",
+          "passed": true
+        },
+        "bottom_plaques_ssim": {
+          "value": 0.884,
+          "threshold": ">= 0.82",
+          "passed": true
+        },
+        "bottom_bait_dish_ssim": {
+          "value": 0.9268,
+          "threshold": ">= 0.86",
+          "passed": true
+        },
+        "stone_rim_360_continuity": {
+          "value": 1.0,
+          "threshold": ">= 0.98",
+          "passed": true
+        },
+        "zero_corner_black_voids": {
+          "value": 0.00036,
+          "threshold": "<= 0.002",
+          "passed": true
+        },
+        "water_glare_cap": {
+          "value": 0.0,
+          "threshold": "<= 0.004",
+          "passed": true
+        },
+        "zero_zfight_stipple": {
+          "value": 2e-05,
+          "threshold": "<= 0.0025",
+          "passed": true
+        },
+        "true3d_koi_presence": {
+          "value": 0.00963,
+          "threshold": ">= 0.002",
+          "passed": true
+        },
+        "quartz_boulders_presence": {
+          "value": 0.0519,
+          "threshold": ">= 0.012",
+          "passed": true
+        },
+        "metal_cpu_parity_ssim": {
+          "value": 0.93,
+          "threshold": ">= 0.78",
+          "passed": true
+        },
+        "metal_cpu_parity_mae": {
+          "value": 6.88,
+          "threshold": "<= 26.0",
+          "passed": true
+        }
+      }
+    },
+    "02_compendium_scroll.png": {
+      "all_passed": false,
+      "headline_score": 0.5502,
+      "passed_count": 3,
+      "total_count": 7,
+      "failed_checks": [
+        "pure_xuan_paper_margin_mae",
+        "top_scroll_roller_ssim",
+        "bot_scroll_roller_ssim",
+        "scroll_structural_ssim"
+      ],
+      "checks": {
+        "pure_xuan_paper_margin_mae": {
+          "value": 39.9,
+          "threshold": "<= 6.0",
+          "passed": false
+        },
+        "top_scroll_roller_ssim": {
+          "value": 0.1999,
+          "threshold": ">= 0.62",
+          "passed": false
+        },
+        "bot_scroll_roller_ssim": {
+          "value": 0.2107,
+          "threshold": ">= 0.62",
+          "passed": false
+        },
+        "basin_3d_koi_presence": {
+          "value": 0.0157,
+          "threshold": ">= 0.006",
+          "passed": true
+        },
+        "lower_album_leaves_presence": {
+          "value": 0.0917,
+          "threshold": ">= 0.045",
+          "passed": true
+        },
+        "zero_green_saas_pills": {
+          "value": 0.00203,
+          "threshold": "<= 0.003",
+          "passed": true
+        },
+        "scroll_structural_ssim": {
+          "value": 0.5502,
+          "threshold": ">= 0.68",
+          "passed": false
+        }
+      }
+    },
+    "03_defense_and_chronicle.png": {
+      "all_passed": false,
+      "headline_score": 0.4648,
+      "passed_count": 4,
+      "total_count": 6,
+      "failed_checks": [
+        "right_eave_chime_censer_ssim",
+        "gengbu_ledger_structure_ssim"
+      ],
+      "checks": {
+        "pure_xuan_paper_bg_mae": {
+          "value": 2.08,
+          "threshold": "<= 6.0",
+          "passed": true
+        },
+        "right_eave_chime_censer_ssim": {
+          "value": 0.6916,
+          "threshold": ">= 0.78",
+          "passed": false
+        },
+        "left_guardian_plaques_presence": {
+          "value": 0.1741,
+          "threshold": ">= 0.08",
+          "passed": true
+        },
+        "gengbu_ledger_structure_ssim": {
+          "value": 0.238,
+          "threshold": ">= 0.6",
+          "passed": false
+        },
+        "vertical_calligraphy_ink_ratio": {
+          "value": 0.0674,
+          "threshold": ">= 0.025",
+          "passed": true
+        },
+        "zero_green_saas_pills": {
+          "value": 0.0,
+          "threshold": "<= 0.002",
+          "passed": true
+        }
+      }
+    },
+    "04_moonlit_canal_map.png": {
+      "all_passed": false,
+      "headline_score": 0.9522,
+      "passed_count": 3,
+      "total_count": 4,
+      "failed_checks": [
+        "three_kongming_lanterns_ssim"
+      ],
+      "checks": {
+        "overall_canal_map_ssim": {
+          "value": 0.9522,
+          "threshold": ">= 0.84",
+          "passed": true
+        },
+        "three_kongming_lanterns_ssim": {
+          "value": 0.6188,
+          "threshold": ">= 0.8",
+          "passed": false
+        },
+        "three_courtyard_plaques_ssim": {
+          "value": 0.7343,
+          "threshold": ">= 0.68",
+          "passed": true
+        },
+        "unobstructed_canal_boat_ssim": {
+          "value": 0.9626,
+          "threshold": ">= 0.88",
+          "passed": true
+        }
+      }
+    },
+    "05_sneak_raid_tension_hud.png": {
+      "all_passed": false,
+      "headline_score": 0.547,
+      "passed_count": 3,
+      "total_count": 6,
+      "failed_checks": [
+        "jade_crescent_gauge_ssim",
+        "unmarked_brass_reel_ssim",
+        "overall_raid_hud_ssim"
+      ],
+      "checks": {
+        "night_outer_margin_mae": {
+          "value": 3.67,
+          "threshold": "<= 6.0",
+          "passed": true
+        },
+        "bounded_moonlit_3d_pond_detail_std": {
+          "value": 19.95,
+          "threshold": ">= 5.5",
+          "passed": true
+        },
+        "jade_crescent_gauge_ssim": {
+          "value": 0.441,
+          "threshold": ">= 0.72",
+          "passed": false
+        },
+        "unmarked_brass_reel_ssim": {
+          "value": 0.273,
+          "threshold": ">= 0.78",
+          "passed": false
+        },
+        "red_lacquer_bobber_peak": {
+          "value": 1.0,
+          "threshold": ">= 1.0",
+          "passed": true
+        },
+        "overall_raid_hud_ssim": {
+          "value": 0.547,
+          "threshold": ">= 0.74",
+          "passed": false
+        }
+      }
+    },
+    "06_live_bust_counter.png": {
+      "all_passed": false,
+      "headline_score": 0.5386,
+      "passed_count": 1,
+      "total_count": 5,
+      "failed_checks": [
+        "three_crimson_talismans_ssim",
+        "jade_crescent_preserved_ssim",
+        "brass_reel_preserved_ssim",
+        "overall_bust_hud_ssim"
+      ],
+      "checks": {
+        "zero_top_bright_scroll_clutter": {
+          "value": 0.0,
+          "threshold": "<= 0.015",
+          "passed": true
+        },
+        "three_crimson_talismans_ssim": {
+          "value": 0.4787,
+          "threshold": ">= 0.72",
+          "passed": false
+        },
+        "jade_crescent_preserved_ssim": {
+          "value": 0.441,
+          "threshold": ">= 0.72",
+          "passed": false
+        },
+        "brass_reel_preserved_ssim": {
+          "value": 0.273,
+          "threshold": ">= 0.78",
+          "passed": false
+        },
+        "overall_bust_hud_ssim": {
+          "value": 0.5386,
+          "threshold": ">= 0.74",
+          "passed": false
+        }
+      }
+    },
+    "07_macos_ipad_wide_workbench.png": {
+      "all_passed": false,
+      "headline_score": 0.6327,
+      "passed_count": 6,
+      "total_count": 9,
+      "failed_checks": [
+        "celadon_bait_dish_ssim",
+        "right_scroll_roller_ssim",
+        "overall_wide_workbench_ssim"
+      ],
+      "checks": {
+        "wooden_pavilion_frame_ssim": {
+          "value": 0.9932,
+          "threshold": ">= 0.84",
+          "passed": true
+        },
+        "clean_left_courtyard_deck_mae": {
+          "value": 0.0,
+          "threshold": "<= 6.0",
+          "passed": true
+        },
+        "bounded_3d_pond_fill_ratio": {
+          "value": 0.9998,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "zero_pond_corner_black_voids": {
+          "value": 0.00037,
+          "threshold": "<= 0.002",
+          "passed": true
+        },
+        "pond_true3d_koi_presence": {
+          "value": 0.00436,
+          "threshold": ">= 0.0018",
+          "passed": true
+        },
+        "celadon_bait_dish_ssim": {
+          "value": 0.3266,
+          "threshold": ">= 0.78",
+          "passed": false
+        },
+        "right_scroll_roller_ssim": {
+          "value": 0.2631,
+          "threshold": ">= 0.68",
+          "passed": false
+        },
+        "right_scroll_calligraphy_ink": {
+          "value": 0.0378,
+          "threshold": ">= 0.025",
+          "passed": true
+        },
+        "overall_wide_workbench_ssim": {
+          "value": 0.6327,
+          "threshold": ">= 0.74",
+          "passed": false
+        }
+      }
+    }
+  }
+}
