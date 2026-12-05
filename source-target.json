@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "81dfb47d8017a874911efc0deb8d34d91ca161b2",
+  "source_sha": "39c0a9938c8866941e61d2f112ab055f36e243d9",
   "note": "Fix macOS app bundle launch: bundle ArtUI folder resources, NSPrincipalClass=NSApplication, nested KoiPondCore bundle signing & AppIcon",
   "updated_at": "2026-12-05T07:15:57Z"
 }
