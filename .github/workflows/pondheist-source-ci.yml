@@ -182,21 +182,21 @@ jobs:
             record_failure "pure_tca_ui_audit" "$RUNNER_TEMP/audit.log"
           fi
 
-          echo "=== [2/3] Running KoiPondKit 3D Engine & Biome Plugin Tests ==="
-          if ! (cd Packages/KoiPondKit && swift test) > "$RUNNER_TEMP/koipondkit-tests.log" 2>&1; then
+          echo "=== [2/5] Running KoiPondKit 3D Engine & Biome Plugin Tests ==="
+          if ! (cd Packages/KoiPondKit && perl -e 'alarm 240; exec @ARGV' swift test) > "$RUNNER_TEMP/koipondkit-tests.log" 2>&1; then
             record_failure "koipondkit_tests" "$RUNNER_TEMP/koipondkit-tests.log"
           fi
           cat "$RUNNER_TEMP/koipondkit-tests.log"
 
-          echo "=== [3/4] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites ==="
-          if ! (cd App && swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
+          echo "=== [3/5] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites ==="
+          if ! (cd App && perl -e 'alarm 300; exec @ARGV' swift test) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
             record_failure "pondheist_tca_tests" "$RUNNER_TEMP/pondheist-tests.log"
           fi
           cat "$RUNNER_TEMP/pondheist-tests.log"
 
           echo "=== [4/5] Exporting 7-Screen @2x SwiftUI + 3D Pond Verification Snapshots ==="
           mkdir -p "$RUNNER_TEMP/ui-snapshots"
-          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" swift test --filter exportSevenScreenSongDynastyUISnapshotsIfRequested) > "$RUNNER_TEMP/pondheist-snapshots.log" 2>&1; then
+          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" perl -e 'alarm 300; exec @ARGV' swift test --filter exportSevenScreenSongDynastyUISnapshotsIfRequested) > "$RUNNER_TEMP/pondheist-snapshots.log" 2>&1; then
             record_failure "ui_7screen_snapshots" "$RUNNER_TEMP/pondheist-snapshots.log"
           fi
           cat "$RUNNER_TEMP/pondheist-snapshots.log"
