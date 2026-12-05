@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "bf2d46c46b53e4632303737a647f1add7cb4e112",
-  "note": "V3.6 Screen 01 1:1 Song-Dynasty Diegetic Craft & 160-Seg Bluestone Pond (14/14 Automated Visual Gate)",
-  "updated_at": "2026-12-05T05:51:24Z"
+  "source_sha": "4b7a4c96888cf4e11c4e08f76f52d0a73337d5be",
+  "note": "Fix macOS app bundle launch: bundle ArtUI folder resources, NSPrincipalClass=NSApplication, nested KoiPondCore bundle signing & AppIcon",
+  "updated_at": "2026-12-05T07:15:57Z"
 }

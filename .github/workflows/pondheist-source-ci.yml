@@ -456,10 +456,37 @@ jobs:
           mkdir -p "$RUNNER_TEMP/release-assets"
 
           MAC_APP="$(find "$RUNNER_TEMP/DerivedData-macOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
+          MAC_PLIST="$MAC_APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSPrincipalClass string NSApplication" "$MAC_PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :NSPrincipalClass NSApplication" "$MAC_PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSHighResolutionCapable bool true" "$MAC_PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :NSHighResolutionCapable true" "$MAC_PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :LSRequiresIPhoneOS" "$MAC_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Delete :UILaunchStoryboardName" "$MAC_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Delete :UILaunchScreen" "$MAC_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Delete :UIRequiredDeviceCapabilities" "$MAC_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" "$MAC_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations~ipad" "$MAC_PLIST" 2>/dev/null || true
+
+          echo "=== Verifying macOS & iOS App Bundle Integrity (ArtUI + KoiPondCore + NSPrincipalClass) ==="
+          if [[ ! -f "$MAC_APP/Contents/Resources/ArtUI/ui_celadon_bait_dish.png" ]] || [[ ! -d "$MAC_APP/Contents/Resources/KoiPondKit_KoiPondCore.bundle" ]]; then
+            ls -la "$MAC_APP/Contents/Resources" > "$RUNNER_TEMP/bundle-integrity.log" 2>&1 || true
+            record_build_failure "macos_bundle_artui_resources_missing" "$RUNNER_TEMP/bundle-integrity.log"
+          fi
+          if [[ "$(/usr/libexec/PlistBuddy -c 'Print :NSPrincipalClass' "$MAC_PLIST" 2>/dev/null || true)" != "NSApplication" ]]; then
+            cat "$MAC_PLIST" > "$RUNNER_TEMP/bundle-integrity.log" 2>&1 || true
+            record_build_failure "macos_infoplist_principal_class_missing" "$RUNNER_TEMP/bundle-integrity.log"
+          fi
+          find "$MAC_APP/Contents/Resources" -maxdepth 1 -name "*.bundle" -exec codesign --force --sign - {} \;
           codesign --force --deep --sign - "$MAC_APP"
+          if ! codesign --verify --deep --strict --verbose=2 "$MAC_APP" > "$RUNNER_TEMP/macos-codesign-verify.log" 2>&1; then
+            record_build_failure "macos_bundle_codesign_verify_failed" "$RUNNER_TEMP/macos-codesign-verify.log"
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$MAC_APP" "$RUNNER_TEMP/release-assets/PondHeist-macOS-arm64-${SHORT_SHA}.zip"
 
           IOS_APP="$(find "$RUNNER_TEMP/DerivedData-iOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
+          if [[ ! -f "$IOS_APP/ArtUI/ui_celadon_bait_dish.png" ]]; then
+            ls -la "$IOS_APP" > "$RUNNER_TEMP/ios-bundle-integrity.log" 2>&1 || true
+            record_build_failure "ios_bundle_artui_resources_missing" "$RUNNER_TEMP/ios-bundle-integrity.log"
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$IOS_APP" "$RUNNER_TEMP/release-assets/PondHeist-iOS-Simulator-${SHORT_SHA}.zip"
 
           TVOS_APP="$(find "$RUNNER_TEMP/DerivedData-tvOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
@@ -553,6 +580,22 @@ jobs:
           with open(os.environ["RUNNER_TEMP"] + "/ci-report.json", "w") as f:
               json.dump(report, f, indent=2)
           PY
+
+          mkdir -p "$RUNNER_TEMP/assets-pub"
+          cp -R ci-repo/.git "$RUNNER_TEMP/assets-pub/.git"
+          cd "$RUNNER_TEMP/assets-pub"
+          git checkout --orphan ci-release-assets-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp "$RUNNER_TEMP/release-assets/PondHeist-macOS-arm64-${SHORT_SHA}.zip" .
+          cp "$RUNNER_TEMP/release-assets/PondHeist-iOS-Simulator-${SHORT_SHA}.zip" .
+          echo "$RELEASE_TAG" > RELEASE_TAG.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "ci: mirror prebuilt ${RELEASE_TAG} bundles to ci-release-assets" >/dev/null 2>&1 || true
+          git push origin HEAD:refs/heads/ci-release-assets --force >/dev/null 2>&1 || true
+          cd "${{ github.workspace }}"
+          rm -rf -- "$RUNNER_TEMP/assets-pub"
 
           cd ci-repo
           git checkout --orphan ci-status-tmp
