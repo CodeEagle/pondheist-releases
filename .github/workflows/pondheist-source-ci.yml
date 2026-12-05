@@ -202,7 +202,7 @@ jobs:
           cat "$RUNNER_TEMP/pondheist-snapshots.log"
           ls -lh "$RUNNER_TEMP/ui-snapshots"
 
-          echo "=== [5/5] Running Automated Screen-01 Pixel Visual Regression Gate (13 Quantitative Checks) ==="
+          echo "=== [5/5] Running All-7-Screen + Metal-Offscreen-Parity Visual Regression Gate ==="
           VGATE_PY="python3"
           if ! python3 -c "import PIL, numpy" >/dev/null 2>&1; then
             if ! (python3 -m venv "$RUNNER_TEMP/vgate-venv" && "$RUNNER_TEMP/vgate-venv/bin/python3" -m ensurepip --upgrade && "$RUNNER_TEMP/vgate-venv/bin/python3" -m pip install --quiet pillow numpy) > "$RUNNER_TEMP/screen01-visual-gate-env.log" 2>&1; then
@@ -210,34 +210,33 @@ jobs:
             fi
             VGATE_PY="$RUNNER_TEMP/vgate-venv/bin/python3"
           fi
-          if ! "$VGATE_PY" scripts/verify_screen01_visual_gate.py \
-            "$RUNNER_TEMP/ui-snapshots/01_home_pond_day_zen.png" \
-            "docs/design_mockups/v3_diegetic/design/01_home_pond_day_zen.png" \
-            "$RUNNER_TEMP/ui-snapshots/01_visual_gate_report.json" \
-            "$RUNNER_TEMP/ui-snapshots/01_diff_heatmap.png" > "$RUNNER_TEMP/screen01-visual-gate.log" 2>&1; then
-            record_failure "screen01_visual_regression_gate" "$RUNNER_TEMP/screen01-visual-gate.log"
+          if ! "$VGATE_PY" scripts/verify_all_screens_visual_gate.py \
+            "$RUNNER_TEMP/ui-snapshots" \
+            "docs/design_mockups/v3_diegetic/design" \
+            "$RUNNER_TEMP/ui-snapshots/all_screens_visual_gate_report.json" > "$RUNNER_TEMP/all-screens-visual-gate.log" 2>&1; then
+            record_failure "all_screens_visual_regression_gate" "$RUNNER_TEMP/all-screens-visual-gate.log"
           fi
-          cat "$RUNNER_TEMP/screen01-visual-gate.log"
+          cat "$RUNNER_TEMP/all-screens-visual-gate.log"
 
           python3 - <<'PY'
           import json, os, pathlib
           snaps = sorted(p.name for p in pathlib.Path(os.environ["RUNNER_TEMP"] + "/ui-snapshots").glob("*.png"))
-          if len(snaps) < 8:
-              raise SystemExit(f"Expected 7 rendered UI snapshots + 01_diff_heatmap.png, got {len(snaps)}: {snaps}")
-          gate_json = json.loads(pathlib.Path(os.environ["RUNNER_TEMP"] + "/ui-snapshots/01_visual_gate_report.json").read_text())
+          if len(snaps) < 9:
+              raise SystemExit(f"Expected 7 rendered UI snapshots + parity/heatmap PNGs, got {len(snaps)}: {snaps}")
+          gate_json = json.loads(pathlib.Path(os.environ["RUNNER_TEMP"] + "/ui-snapshots/all_screens_visual_gate_report.json").read_text())
           report = {
               "status": "in_progress",
-              "stage": "unit_tests_and_screen01_visual_gate_passed",
+              "stage": "unit_tests_and_all7_visual_gates_passed",
               "source_sha": os.environ["SOURCE_SHA"],
               "run_url": os.environ["RUN_URL"],
               "ui_snapshots": snaps,
-              "screen01_visual_gate": gate_json,
+              "all_screens_visual_gate": gate_json,
               "gates": [
                   "pure_tca_ui_audit",
                   "koipondkit_tests",
                   "pondheist_tca_tests",
                   "ui_7screen_snapshots",
-                  "screen01_visual_regression_gate"
+                  "all_screens_visual_regression_gate"
               ],
           }
           with open(os.environ["RUNNER_TEMP"] + "/ci-report.json", "w") as f:
