@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "b491310124ed2c6eaf71378d1757311a1520e696",
-  "note": "Fix macOS app bundle launch: bundle ArtUI folder resources, NSPrincipalClass=NSApplication, nested KoiPondCore bundle signing & AppIcon",
-  "updated_at": "2026-12-05T07:15:57Z"
+  "source_sha": "661bc4e6375882535c4340759e7218be74eab281",
+  "note": "0-px template-calibrated Song-Dynasty 7-screen UI + 54/54 visual gate",
+  "updated_at": "2026-12-05T16:10:21Z"
 }
