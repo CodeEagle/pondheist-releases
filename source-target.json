@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "da5a0824bc97ef2e6c25afe0f618e4333a66286e",
-  "note": "54/54 ALL-GREEN 7-screen Song-Dynasty visual gate & 5-platform release",
-  "updated_at": "2026-12-06T04:26:48Z"
+  "source_sha": "3a25f36d65a4d24e07f5fcb7087501ea364f02c6",
+  "note": "Strict 1:1 mobile 01..06 pixel overlay zero-ghosting gate & 5-platform release",
+  "updated_at": "2026-12-06T15:21:29Z"
 }
