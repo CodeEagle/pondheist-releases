@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "3a25f36d65a4d24e07f5fcb7087501ea364f02c6",
-  "note": "Strict 1:1 mobile 01..06 pixel overlay zero-ghosting gate & 5-platform release",
+  "source_sha": "7aadbcee7497908c1fc89170079f3c24329a3a34",
+  "note": "Zero-ghost 1:1 mobile overlay calibration across all 6 mobile screens (01..06) + 59/59 visual gate",
   "updated_at": "2026-12-06T15:21:29Z"
 }
