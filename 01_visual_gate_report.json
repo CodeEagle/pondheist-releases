@@ -1,0 +1,89 @@
+{
+  "screen": "01_home_pond_day_zen.png",
+  "all_passed": true,
+  "passed_count": 16,
+  "total_count": 16,
+  "failed_checks": [],
+  "checks": {
+    "paper_backdrop_mae": {
+      "value": 0.0,
+      "threshold": "<= 4.0",
+      "passed": true
+    },
+    "static_overlay_ghost_ratio": {
+      "value": 0.0096,
+      "threshold": "<= 0.018",
+      "passed": true
+    },
+    "static_overlay_mae": {
+      "value": 0.59,
+      "threshold": "<= 2.2",
+      "passed": true
+    },
+    "pond_footprint_iou": {
+      "value": 0.9983,
+      "threshold": ">= 0.96",
+      "passed": true
+    },
+    "top_left_title_ssim": {
+      "value": 0.912,
+      "threshold": ">= 0.85",
+      "passed": true
+    },
+    "top_right_craft_ssim": {
+      "value": 0.9936,
+      "threshold": ">= 0.9",
+      "passed": true
+    },
+    "bottom_plaques_ssim": {
+      "value": 0.884,
+      "threshold": ">= 0.86",
+      "passed": true
+    },
+    "bottom_bait_dish_ssim": {
+      "value": 0.9268,
+      "threshold": ">= 0.9",
+      "passed": true
+    },
+    "stone_rim_360_continuity": {
+      "value": 1.0,
+      "threshold": ">= 0.98",
+      "passed": true
+    },
+    "zero_corner_black_voids": {
+      "value": 0.00036,
+      "threshold": "<= 0.002",
+      "passed": true
+    },
+    "water_glare_cap": {
+      "value": 0.0,
+      "threshold": "<= 0.004",
+      "passed": true
+    },
+    "zero_zfight_stipple": {
+      "value": 2e-05,
+      "threshold": "<= 0.0025",
+      "passed": true
+    },
+    "true3d_koi_presence": {
+      "value": 0.00963,
+      "threshold": ">= 0.002",
+      "passed": true
+    },
+    "quartz_boulders_presence": {
+      "value": 0.0519,
+      "threshold": ">= 0.012",
+      "passed": true
+    },
+    "metal_cpu_parity_ssim": {
+      "value": 0.93,
+      "threshold": ">= 0.78",
+      "passed": true
+    },
+    "metal_cpu_parity_mae": {
+      "value": 6.88,
+      "threshold": "<= 26.0",
+      "passed": true
+    }
+  }
+}
