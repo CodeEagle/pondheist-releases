@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "4dd675970dfc9b3dcf6a695c73b86fc5f0b017ef",
-  "note": "Fix Swift 6 @MainActor ObjC callback trap in CloudKitRaidSyncService & PondCoreHapticsEngine",
-  "updated_at": "2026-12-07T08:44:02Z"
+  "source_sha": "bd541aae138dfdd74421f3627bd9a227accfc174",
+  "note": "Integrate 4-platform Fastlane release pipeline, App Store metadata, and cloud CI gates",
+  "updated_at": "2026-12-07T09:20:00Z"
 }

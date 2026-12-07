@@ -181,7 +181,7 @@ jobs:
             exit 1
           }
 
-          echo "=== [1/5] Auditing Pure-TCA UI Macro Discipline & Manifest Integrity ==="
+          echo "=== [1/5] Auditing Pure-TCA UI Macro Discipline, Manifest Integrity & Fastlane Config ==="
           if [[ ! -f "App/Package.swift" ]]; then
             echo "Missing App/Package.swift in repository checkout" > "$RUNNER_TEMP/audit.log"
             record_failure "manifest_integrity" "$RUNNER_TEMP/audit.log"
@@ -189,6 +189,36 @@ jobs:
           if grep -rnE '@State[ (]|@Bindable' App/Sources/PondHeist/UI/ > "$RUNNER_TEMP/audit.log" 2>&1; then
             echo "::error::Forbidden @State / @Bindable macro detected in App/Sources/PondHeist/UI/" >> "$RUNNER_TEMP/audit.log"
             record_failure "pure_tca_ui_audit" "$RUNNER_TEMP/audit.log"
+          fi
+          if ! (ruby -c fastlane/Fastfile && ruby -c fastlane/Appfile && ruby -c fastlane/Deliverfile && bash -n scripts/fastlane_release.sh) > "$RUNNER_TEMP/audit.log" 2>&1; then
+            record_failure "fastlane_syntax_audit" "$RUNNER_TEMP/audit.log"
+          fi
+          if ! python3 - <<'PY' > "$RUNNER_TEMP/audit.log" 2>&1
+          import pathlib, sys
+          meta_root = pathlib.Path("fastlane/metadata")
+          for root_file in ("copyright.txt", "primary_category.txt", "primary_first_sub_category.txt"):
+              p = meta_root / root_file
+              if not p.is_file() or not p.read_text(encoding="utf-8").strip():
+                  raise SystemExit(f"Missing or empty {p}")
+          limits = {"name.txt": 30, "subtitle.txt": 30, "keywords.txt": 100, "promotional_text.txt": 170}
+          req = ("name.txt", "subtitle.txt", "description.txt", "keywords.txt", "promotional_text.txt", "release_notes.txt", "privacy_url.txt", "support_url.txt")
+          for locale in ("en-US", "zh-Hans", "ja"):
+              ld = meta_root / locale
+              if not ld.is_dir():
+                  raise SystemExit(f"Missing metadata locale dir {ld}")
+              for fn in req:
+                  fp = ld / fn
+                  if not fp.is_file():
+                      raise SystemExit(f"Missing {fp}")
+                  txt = fp.read_text(encoding="utf-8").strip()
+                  if not txt:
+                      raise SystemExit(f"Empty {fp}")
+                  if fn in limits and len(txt) > limits[fn]:
+                      raise SystemExit(f"{fp} exceeds {limits[fn]} chars: {len(txt)}")
+          print("Fastlane metadata integrity & char limits OK")
+          PY
+          then
+            record_failure "fastlane_metadata_audit" "$RUNNER_TEMP/audit.log"
           fi
 
           echo "=== [2/5] Running KoiPondKit 3D Engine & Biome Plugin Tests ==="
