@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "515b24ef0c8c0940149616249d1d68b78b5860ba",
-  "note": "Keep CI + TestFlight pipelines; remove GitHub Release publishing and release assets",
-  "updated_at": "2026-12-07T09:36:00Z"
+  "source_sha": "90b96947c2fb4371088daccc9297a323bd11e79d",
+  "note": "V5 desktop widescreen UI polish + Song-dynasty AppIcon (25/25 visual-gate)",
+  "updated_at": "2026-12-07T09:52:36Z"
 }
