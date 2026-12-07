@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "4a17614991f45d23a328da52ebd80c6bb91e0d19",
-  "note": "V5 desktop widescreen UI (1280x840+ & full 4-tab/raid desktop workbenches) + Song-dynasty AppIcon craft redesign",
-  "updated_at": "2026-12-07T09:27:31Z"
+  "source_sha": "a18ad6e167f7388a99ff35cecb4b1cc58ce383d1",
+  "note": "Enable TestFlight internal auto-distribution and default internal tester via Fastlane",
+  "updated_at": "2026-12-07T09:30:00Z"
 }

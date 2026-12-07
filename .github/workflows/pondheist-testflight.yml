@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       action:
-        description: "执行动作 (beta | upload_metadata_only | check_all)"
+        description: "执行动作 (beta | upload_metadata_only | check_all | setup_testflight_internal)"
         required: false
         default: "beta"
         type: choice
@@ -19,6 +19,7 @@ on:
           - beta
           - upload_metadata_only
           - check_all
+          - setup_testflight_internal
       platforms:
         description: "目标平台 (both=iOS+macOS | all=四端 | ios | macos | tvos | visionos)"
         required: false
@@ -179,7 +180,7 @@ jobs:
             rm -f "$PP_PATH" "$RUNNER_TEMP/pp.plist"
           fi
 
-      - name: Execute Fastlane Action (check_all / upload_metadata_only / beta)
+      - name: Execute Fastlane Action (check_all / setup_testflight_internal / upload_metadata_only / beta)
         id: tf_run
         working-directory: pondheist-source
         env:
@@ -199,6 +200,16 @@ jobs:
           if [[ "$ACTION_NAME" == "check_all" ]]; then
             echo "✅ Fastlane check_all gate completed cleanly (skipping archive & upload)."
             echo "tf_mode=fastlane_check_all_passed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "$ACTION_NAME" == "setup_testflight_internal" ]]; then
+            if [[ "$HAS_ASC_KEY" != "true" ]]; then
+              echo "::error::Missing ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY_BASE64 secrets for setup_testflight_internal"
+              exit 1
+            fi
+            bundle exec --gemfile=fastlane/Gemfile fastlane setup_testflight_internal
+            echo "tf_mode=testflight_internal_configured" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
