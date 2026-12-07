@@ -361,6 +361,186 @@ jobs:
             ${{ runner.temp }}/visual-gate/cases/*.png
           if-no-files-found: ignore
 
+  ios-simulator-playtest:
+    name: iOS Simulator Unit Tests & Scripted Playtest
+    needs: compliance-and-tca-tests
+    runs-on: macos-15
+    env:
+      HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
+      HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
+      SOURCE_SHA: ${{ needs.compliance-and-tca-tests.outputs.target_sha }}
+      BUNDLE_ID: Fun.SelfStudio.PondHeist
+    timeout-minutes: 60
+    steps:
+      - name: Checkout CI runner repository
+        uses: actions/checkout@v4
+        with:
+          path: ci-repo
+
+      - name: Checkout CodeEagle/PondHeist via SSH Deploy Key
+        if: env.HAS_SSH_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: CodeEagle/PondHeist
+          ref: ${{ needs.compliance-and-tca-tests.outputs.target_sha }}
+          path: pondheist-source
+          ssh-key: ${{ secrets.PONDHEIST_SOURCE_KEY }}
+          persist-credentials: false
+          show-progress: false
+
+      - name: Checkout CodeEagle/PondHeist via Read-Only Token
+        if: env.HAS_SSH_KEY != 'true' && env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: CodeEagle/PondHeist
+          ref: ${{ needs.compliance-and-tca-tests.outputs.target_sha }}
+          path: pondheist-source
+          token: ${{ secrets.PONDHEIST_SOURCE_TOKEN }}
+          persist-credentials: false
+          show-progress: false
+
+      - name: Check the source supports the simulator playtest
+        id: support
+        run: |
+          if grep -rqs "PONDHEIST_SIM_PLAYTEST" pondheist-source/App/Sources; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "## iOS Simulator playtest" >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped: this source commit has no simulator playtest driver." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Select Xcode 16+, install XcodeGen and boot an iPhone simulator
+        if: steps.support.outputs.enabled == 'true'
+        id: sim
+        run: |
+          set -euo pipefail
+          LATEST_XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          UDID="$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          d = json.load(sys.stdin)["devices"]
+          best = None
+          for runtime, devs in d.items():
+              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not m:
+                  continue
+              ver = (int(m.group(1)), int(m.group(2)))
+              for dev in devs:
+                  name = dev["name"]
+                  if not name.startswith("iPhone") or "SE" in name:
+                      continue
+                  pro = 1 if "Pro" in name and "Max" not in name else 0
+                  key = (ver, pro, name)
+                  if best is None or key > best[0]:
+                      best = (key, dev["udid"], name, runtime)
+          if best is None:
+              sys.exit("no available iPhone simulator")
+          print(best[1])
+          print(best[2] + " / " + best[3], file=sys.stderr)
+          ')"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" || true
+
+      - name: Run PondHeistTests on the iOS simulator
+        if: steps.support.outputs.enabled == 'true'
+        id: simtests
+        working-directory: pondheist-source/App
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/sim-playtest"
+          xcodegen generate > "$RUNNER_TEMP/sim-playtest/xcodegen.log" 2>&1 || { cat "$RUNNER_TEMP/sim-playtest/xcodegen.log"; exit 1; }
+          if ! xcodebuild build-for-testing \
+              -project PondHeist.xcodeproj -scheme PondHeist -configuration Debug \
+              -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/DD-sim" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+              > "$RUNNER_TEMP/sim-playtest/build-for-testing.log" 2>&1; then
+            grep -E "error:|fatal error:" "$RUNNER_TEMP/sim-playtest/build-for-testing.log" | head -n 60
+            tail -n 60 "$RUNNER_TEMP/sim-playtest/build-for-testing.log"
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "built=true" >> "$GITHUB_OUTPUT"
+          status=0
+          perl -e 'alarm 1500; exec @ARGV' xcodebuild test-without-building \
+              -project PondHeist.xcodeproj -scheme PondHeist -configuration Debug \
+              -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/DD-sim" \
+              -resultBundlePath "$RUNNER_TEMP/sim-playtest/PondHeistTests.xcresult" \
+              > "$RUNNER_TEMP/sim-playtest/sim-unit-tests.log" 2>&1 || status=$?
+          grep -E "✘|error:|failed|Test run with|Executed [0-9]+ test" "$RUNNER_TEMP/sim-playtest/sim-unit-tests.log" | tail -n 80 || true
+          {
+            echo "## PondHeistTests on the iOS simulator"
+            echo
+            echo '```'
+            grep -E "Test run with|Executed [0-9]+ test|✘ Test .* failed|✘ Suite" "$RUNNER_TEMP/sim-playtest/sim-unit-tests.log" | tail -n 40 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Install the app and run the scripted playtest with screenshots
+        if: steps.support.outputs.enabled == 'true' && steps.simtests.outputs.built == 'true'
+        id: playtest
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -uo pipefail
+          APP="$(find "$RUNNER_TEMP/DD-sim/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name 'PondHeist.app' | head -n 1)"
+          if [[ -z "$APP" ]]; then echo "::error::Debug simulator app not found"; exit 1; fi
+          xcrun simctl install "$UDID" "$APP"
+          SIMCTL_CHILD_PONDHEIST_SIM_PLAYTEST=1 xcrun simctl launch \
+            --stdout="$RUNNER_TEMP/sim-playtest/app-stdout.log" \
+            --stderr="$RUNNER_TEMP/sim-playtest/app-stderr.log" \
+            "$UDID" "$BUNDLE_ID"
+          status=0
+          python3 ci-repo/scripts/sim_playtest_runner.py \
+            --udid "$UDID" --bundle-id "$BUNDLE_ID" \
+            --out "$RUNNER_TEMP/sim-playtest" --timeout 1200 --idle 150 || status=$?
+          cat "$RUNNER_TEMP/sim-playtest/summary.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          mkdir -p "$RUNNER_TEMP/sim-playtest/crashes"
+          find ~/Library/Logs/DiagnosticReports -name 'PondHeist*' -newer "$RUNNER_TEMP/sim-playtest/xcodegen.log" -exec cp {} "$RUNNER_TEMP/sim-playtest/crashes/" \; 2>/dev/null || true
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Wipe private checkout and build products
+        if: always()
+        run: |
+          rm -rf -- pondheist-source "$RUNNER_TEMP/DD-sim"
+          rm -rf -- "$RUNNER_TEMP/sim-playtest/PondHeistTests.xcresult"
+
+      - name: Upload simulator playtest artifact
+        if: always() && steps.support.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-playtest
+          path: |
+            ${{ runner.temp }}/sim-playtest/shots/*.png
+            ${{ runner.temp }}/sim-playtest/report.json
+            ${{ runner.temp }}/sim-playtest/summary.md
+            ${{ runner.temp }}/sim-playtest/sim-unit-tests.log
+            ${{ runner.temp }}/sim-playtest/build-for-testing.log
+            ${{ runner.temp }}/sim-playtest/app-stdout.log
+            ${{ runner.temp }}/sim-playtest/app-stderr.log
+            ${{ runner.temp }}/sim-playtest/crashes/*
+          if-no-files-found: ignore
+
+      - name: Fail when simulator tests or the playtest failed
+        if: steps.support.outputs.enabled == 'true'
+        run: |
+          if [[ "${{ steps.simtests.outputs.built }}" != "true" ]]; then echo "::error::Simulator build-for-testing failed"; exit 1; fi
+          if [[ "${{ steps.simtests.outputs.status }}" != "0" ]]; then echo "::error::PondHeistTests failed on the iOS simulator"; exit 1; fi
+          if [[ "${{ steps.playtest.outputs.status }}" != "0" ]]; then echo "::error::Scripted simulator playtest failed"; exit 1; fi
+          echo "Simulator unit tests and playtest passed"
+
   apple-multiplatform-build-and-release:
     name: 5-Platform Build Verification (macOS + iOS/iPadOS + tvOS + visionOS)
     needs: compliance-and-tca-tests
