@@ -43,7 +43,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: pondheist-testflight-${{ github.ref }}

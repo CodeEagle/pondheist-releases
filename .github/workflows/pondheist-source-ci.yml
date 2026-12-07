@@ -362,7 +362,7 @@ jobs:
           if-no-files-found: ignore
 
   apple-multiplatform-build-and-release:
-    name: 5-Platform Build & Release (macOS + iOS/iPadOS + tvOS + visionOS)
+    name: 5-Platform Build Verification (macOS + iOS/iPadOS + tvOS + visionOS)
     needs: compliance-and-tca-tests
     runs-on: macos-15
     env:
@@ -522,9 +522,6 @@ jobs:
           fi
           tail -n 20 "$RUNNER_TEMP/xcodebuild-visionos.log"
 
-          SHORT_SHA="${SOURCE_SHA:0:7}"
-          mkdir -p "$RUNNER_TEMP/release-assets"
-
           MAC_APP="$(find "$RUNNER_TEMP/DerivedData-macOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
           MAC_PLIST="$MAC_APP/Contents/Info.plist"
           /usr/libexec/PlistBuddy -c "Add :NSPrincipalClass string NSApplication" "$MAC_PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :NSPrincipalClass NSApplication" "$MAC_PLIST"
@@ -550,24 +547,26 @@ jobs:
           if ! codesign --verify --deep --strict --verbose=2 "$MAC_APP" > "$RUNNER_TEMP/macos-codesign-verify.log" 2>&1; then
             record_build_failure "macos_bundle_codesign_verify_failed" "$RUNNER_TEMP/macos-codesign-verify.log"
           fi
-          ditto -c -k --sequesterRsrc --keepParent "$MAC_APP" "$RUNNER_TEMP/release-assets/PondHeist-macOS-arm64-${SHORT_SHA}.zip"
 
           IOS_APP="$(find "$RUNNER_TEMP/DerivedData-iOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
           if [[ ! -f "$IOS_APP/ArtUI/ui_celadon_bait_dish.png" ]]; then
             ls -la "$IOS_APP" > "$RUNNER_TEMP/ios-bundle-integrity.log" 2>&1 || true
             record_build_failure "ios_bundle_artui_resources_missing" "$RUNNER_TEMP/ios-bundle-integrity.log"
           fi
-          ditto -c -k --sequesterRsrc --keepParent "$IOS_APP" "$RUNNER_TEMP/release-assets/PondHeist-iOS-Simulator-${SHORT_SHA}.zip"
 
           TVOS_APP="$(find "$RUNNER_TEMP/DerivedData-tvOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
-          ditto -c -k --sequesterRsrc --keepParent "$TVOS_APP" "$RUNNER_TEMP/release-assets/PondHeist-tvOS-Simulator-${SHORT_SHA}.zip"
+          if [[ -z "$TVOS_APP" || ! -d "$TVOS_APP" ]]; then
+            record_build_failure "tvos_bundle_missing" "$RUNNER_TEMP/xcodebuild-tvos.log"
+          fi
 
           VISION_APP="$(find "$RUNNER_TEMP/DerivedData-visionOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
-          ditto -c -k --sequesterRsrc --keepParent "$VISION_APP" "$RUNNER_TEMP/release-assets/PondHeist-visionOS-Simulator-${SHORT_SHA}.zip"
+          if [[ -z "$VISION_APP" || ! -d "$VISION_APP" ]]; then
+            record_build_failure "visionos_bundle_missing" "$RUNNER_TEMP/xcodebuild-visionos.log"
+          fi
 
           rm -rf -- "$RUNNER_TEMP/DerivedData-macOS" "$RUNNER_TEMP/DerivedData-iOS" "$RUNNER_TEMP/DerivedData-tvOS" "$RUNNER_TEMP/DerivedData-visionOS"
 
-      - name: Wipe private checkout BEFORE publishing release
+      - name: Wipe private checkout
         if: always()
         working-directory: ${{ github.workspace }}
         run: |
@@ -584,72 +583,35 @@ jobs:
             git push origin HEAD:refs/heads/ci-status --force >/dev/null 2>&1 || true
           fi
 
-      - name: Publish GitHub Release & ci-status report
+      - name: Publish CI summary & ci-status report
         if: success()
         run: |
           set -euo pipefail
           SHORT_SHA="${SOURCE_SHA:0:7}"
-          RELEASE_TAG="v1.0.${GITHUB_RUN_NUMBER}-${SHORT_SHA}"
-          RELEASE_TITLE="锦池窃鱼记 (PondHeist) ${RELEASE_TAG} — 真3D宋瓷荷池 · 全流程TCA闭环与五端全绿版"
 
-          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
-          ## 🐟 锦池窃鱼记 (PondHeist) ${RELEASE_TAG}
+          cat > "$RUNNER_TEMP/ci-summary.md" <<EOF
+          ## 🐟 锦池窃鱼记 (PondHeist) CI 全链路验收通过 (\`${SHORT_SHA}\`)
 
           - **锁定源码提交**：\`${SOURCE_SHA}\`
           - **已通过 7 道云端门禁**：
-            1. 纯单向 TCA UI 无宏审计（零 \`@State\` / \`@Bindable\` 泄漏）
+            1. 纯单向 TCA UI 无宏审计 + Fastlane 配置与多语言元数据校验
             2. \`KoiPondKitTests\` 真 3D 荷池硬景网格与二期 \`02 · 清溪原生苔石池\` 热挂载测试
             3. \`PondHeistTests\` 全量 7 大 TCA、生命周期存档与极端对抗测试套件
-            4. \`macOS 14.0+\` arm64 原生 Release 构建（含菜单栏「锦庭巡塘」哨站）
+            4. \`macOS 14.0+\` arm64 原生 Release 构建与 \`codesign --verify\` 校验
             5. \`iOS / iPadOS 17.0+\` Simulator Release 构建
             6. \`tvOS 17.0+\` Simulator Release 构建
             7. \`visionOS 2.0+\` Simulator Release 构建
-
-          ## 📦 五端 Release 产物
-          - \`PondHeist-macOS-arm64-${SHORT_SHA}.zip\`
-          - \`PondHeist-iOS-Simulator-${SHORT_SHA}.zip\`
-          - \`PondHeist-tvOS-Simulator-${SHORT_SHA}.zip\`
-          - \`PondHeist-visionOS-Simulator-${SHORT_SHA}.zip\`
-
-          ## 🚀 macOS 首次启动与签名校验说明
-          下载解压 \`PondHeist.app\` 后（无需更改系统全局 Gatekeeper 设置），按以下步骤校验并移除下载隔离属性即可启动：
-
-          1. **清除隔离属性并确认无残留**
-             \`\`\`bash
-             xattr -dr com.apple.quarantine ~/Downloads/PondHeist.app
-             xattr -p com.apple.quarantine ~/Downloads/PondHeist.app 2>/dev/null || echo "QUARANTINE_CLEAN"
-             \`\`\`
-          2. **严格校验应用签名（预期输出 \`CODESIGN_OK\`）**
-             \`\`\`bash
-             codesign --verify --deep --strict ~/Downloads/PondHeist.app && echo "CODESIGN_OK"
-             \`\`\`
           EOF
 
-          cat "$RUNNER_TEMP/release-notes.md" >> "$GITHUB_STEP_SUMMARY"
-
-          if gh release view "$RELEASE_TAG" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            gh release delete "$RELEASE_TAG" --repo "${GITHUB_REPOSITORY}" --yes --cleanup-tag || true
-          fi
-          gh release create "$RELEASE_TAG" \
-            "$RUNNER_TEMP"/release-assets/* \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "$RELEASE_TITLE" \
-            --notes-file "$RUNNER_TEMP/release-notes.md" \
-            --latest
+          cat "$RUNNER_TEMP/ci-summary.md" >> "$GITHUB_STEP_SUMMARY"
 
           python3 - <<'PY'
           import json, os
-          short_sha = os.environ["SOURCE_SHA"][:7]
-          tag = f"v1.0.{os.environ.get('GITHUB_RUN_NUMBER','1')}-{short_sha}"
-          repo = os.environ["GITHUB_REPOSITORY"]
-          server = os.environ["GITHUB_SERVER_URL"]
           report = {
               "status": "passed",
               "stage": "all_gates_green",
               "source_sha": os.environ["SOURCE_SHA"],
               "run_url": os.environ["RUN_URL"],
-              "release_tag": tag,
-              "release_url": f"{server}/{repo}/releases/tag/{tag}",
               "gates": [
                   "pure_tca_ui_audit",
                   "koipondkit_tests",
@@ -664,22 +626,6 @@ jobs:
               json.dump(report, f, indent=2)
           PY
 
-          mkdir -p "$RUNNER_TEMP/assets-pub"
-          cp -R ci-repo/.git "$RUNNER_TEMP/assets-pub/.git"
-          cd "$RUNNER_TEMP/assets-pub"
-          git checkout --orphan ci-release-assets-tmp
-          git rm -rf . >/dev/null 2>&1 || true
-          cp "$RUNNER_TEMP/release-assets/PondHeist-macOS-arm64-${SHORT_SHA}.zip" .
-          cp "$RUNNER_TEMP/release-assets/PondHeist-iOS-Simulator-${SHORT_SHA}.zip" .
-          echo "$RELEASE_TAG" > RELEASE_TAG.txt
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "ci: mirror prebuilt ${RELEASE_TAG} bundles to ci-release-assets" >/dev/null 2>&1 || true
-          git push origin HEAD:refs/heads/ci-release-assets --force >/dev/null 2>&1 || true
-          cd "${{ github.workspace }}"
-          rm -rf -- "$RUNNER_TEMP/assets-pub"
-
           cd ci-repo
           git checkout --orphan ci-status-tmp
           git rm -rf . >/dev/null 2>&1 || true
@@ -687,5 +633,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add latest.json
-          git commit -m "ci: release report for ${{ github.run_id }}" >/dev/null 2>&1 || true
+          git commit -m "ci: verification report for ${{ github.run_id }}" >/dev/null 2>&1 || true
           git push origin HEAD:refs/heads/ci-status --force >/dev/null 2>&1 || true

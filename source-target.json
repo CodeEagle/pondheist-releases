@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "a18ad6e167f7388a99ff35cecb4b1cc58ce383d1",
-  "note": "Enable TestFlight internal auto-distribution and default internal tester via Fastlane",
-  "updated_at": "2026-12-07T09:30:00Z"
+  "source_sha": "515b24ef0c8c0940149616249d1d68b78b5860ba",
+  "note": "Keep CI + TestFlight pipelines; remove GitHub Release publishing and release assets",
+  "updated_at": "2026-12-07T09:36:00Z"
 }
