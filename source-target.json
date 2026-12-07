@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "main",
-  "source_sha": "0db9d0aaf2f288c1562d6e2f97e6bdad200f73eb",
-  "note": "Verify partial auto-feeder expiry fix and full 14-day lifecycle chronicle (69 tests + 5-platform Cloud CI)",
-  "updated_at": "2026-12-07T12:15:00Z"
+  "branch": "test/full-lifecycle-coverage",
+  "source_sha": "441f9a253c1333c167f32b9be72e63ff5563a73f",
+  "note": "Verify stage-by-stage game life cycle coverage tests (PR #2)",
+  "updated_at": "2026-12-07T12:33:00Z"
 }
