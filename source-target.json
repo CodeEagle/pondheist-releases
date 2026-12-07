@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "7aadbcee7497908c1fc89170079f3c24329a3a34",
-  "note": "Zero-ghost 1:1 mobile overlay calibration across all 6 mobile screens (01..06) + 59/59 visual gate",
-  "updated_at": "2026-12-06T15:21:29Z"
+  "source_sha": "7b9dbc0d366b6529f69a05f1262009d58c1fe4de",
+  "note": "V4 Song-dynasty craft overhaul: 23 ArtUI + 3D river otter/decoy/optics + 7-screen SwiftUI + visual-verify v1.0 4-layer gate",
+  "updated_at": "2026-12-07T06:37:24Z"
 }
