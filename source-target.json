@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "28f6892df059b34fb3247bbb8c099506b312efe1",
-  "note": "Verify FullGameLifecycleMasterTests (Swift 6 @MainActor) & full 4-platform Cloud CI",
-  "updated_at": "2026-12-07T12:00:00Z"
+  "source_sha": "0db9d0aaf2f288c1562d6e2f97e6bdad200f73eb",
+  "note": "Verify partial auto-feeder expiry fix and full 14-day lifecycle chronicle (69 tests + 5-platform Cloud CI)",
+  "updated_at": "2026-12-07T12:15:00Z"
 }
