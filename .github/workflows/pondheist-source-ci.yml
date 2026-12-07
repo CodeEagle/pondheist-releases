@@ -580,6 +580,19 @@ jobs:
           - \`PondHeist-iOS-Simulator-${SHORT_SHA}.zip\`
           - \`PondHeist-tvOS-Simulator-${SHORT_SHA}.zip\`
           - \`PondHeist-visionOS-Simulator-${SHORT_SHA}.zip\`
+
+          ## 🚀 macOS 首次启动与签名校验说明
+          下载解压 \`PondHeist.app\` 后（无需更改系统全局 Gatekeeper 设置），按以下步骤校验并移除下载隔离属性即可启动：
+
+          1. **清除隔离属性并确认无残留**
+             \`\`\`bash
+             xattr -dr com.apple.quarantine ~/Downloads/PondHeist.app
+             xattr -p com.apple.quarantine ~/Downloads/PondHeist.app 2>/dev/null || echo "QUARANTINE_CLEAN"
+             \`\`\`
+          2. **严格校验应用签名（预期输出 \`CODESIGN_OK\`）**
+             \`\`\`bash
+             codesign --verify --deep --strict ~/Downloads/PondHeist.app && echo "CODESIGN_OK"
+             \`\`\`
           EOF
 
           cat "$RUNNER_TEMP/release-notes.md" >> "$GITHUB_STEP_SUMMARY"

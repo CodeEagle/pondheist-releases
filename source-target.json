@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "9ef9858b03224a572d546094dbe4165c27971f1d",
-  "note": "V4 Song-dynasty craft overhaul: 23 ArtUI + 3D river otter/decoy/optics + 7-screen SwiftUI + visual-verify v1.0 4-layer gate",
-  "updated_at": "2026-12-07T07:53:22Z"
+  "source_sha": "4dd675970dfc9b3dcf6a695c73b86fc5f0b017ef",
+  "note": "Fix Swift 6 @MainActor ObjC callback trap in CloudKitRaidSyncService & PondCoreHapticsEngine",
+  "updated_at": "2026-12-07T08:44:02Z"
 }
