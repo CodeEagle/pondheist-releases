@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "2e2215ccfaecafecf0644e513728b1c55be7a4d2",
-  "note": "Fix 3D koi underwater swimming, add hunger/death/breeding mechanics, and integrate Apple Game Center",
-  "updated_at": "2026-12-07T10:02:00Z"
+  "source_sha": "ff80930ee616a08ec9df132c2db91479b210696e",
+  "note": "Fix 3D koi underwater swimming, add hunger/death/breeding mechanics, and integrate Apple Game Center (Swift 6 fix)",
+  "updated_at": "2026-12-07T10:07:00Z"
 }
