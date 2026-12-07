@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "test/full-lifecycle-coverage",
-  "source_sha": "441f9a253c1333c167f32b9be72e63ff5563a73f",
-  "note": "Verify stage-by-stage game life cycle coverage tests (PR #2)",
-  "updated_at": "2026-12-07T12:33:00Z"
+  "branch": "perf/render-loop-lifecycle",
+  "source_sha": "250464ce92b2ecee84de91104b03c0974930eed1",
+  "note": "Verify render loop lifecycle & per-fish skinning perf fixes (PR #1)",
+  "updated_at": "2026-12-07T12:55:00Z"
 }
