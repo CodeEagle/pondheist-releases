@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "90b96947c2fb4371088daccc9297a323bd11e79d",
-  "note": "V5 desktop widescreen UI polish + Song-dynasty AppIcon (25/25 visual-gate)",
-  "updated_at": "2026-12-07T09:52:36Z"
+  "source_sha": "2e2215ccfaecafecf0644e513728b1c55be7a4d2",
+  "note": "Fix 3D koi underwater swimming, add hunger/death/breeding mechanics, and integrate Apple Game Center",
+  "updated_at": "2026-12-07T10:02:00Z"
 }
