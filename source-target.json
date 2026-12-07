@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "bd541aae138dfdd74421f3627bd9a227accfc174",
-  "note": "Integrate 4-platform Fastlane release pipeline, App Store metadata, and cloud CI gates",
-  "updated_at": "2026-12-07T09:20:00Z"
+  "source_sha": "4a17614991f45d23a328da52ebd80c6bb91e0d19",
+  "note": "V5 desktop widescreen UI (1280x840+ & full 4-tab/raid desktop workbenches) + Song-dynasty AppIcon craft redesign",
+  "updated_at": "2026-12-07T09:27:31Z"
 }
