@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "51620ed201aa28ae271219fcd9a29b25d8119c51",
-  "note": "Fix 3D koi underwater swimming, add hunger/death/breeding mechanics, and integrate Apple Game Center (full test pass)",
-  "updated_at": "2026-12-07T10:11:00Z"
+  "source_sha": "3e7e065d0d6bc44c71840fc14b7999331e614e90",
+  "note": "Wire scenePhase lifecycle automation, 0-coin legacy roe mercy & add 14-day FullGameLifecycleMasterTests",
+  "updated_at": "2026-12-07T11:45:00Z"
 }
