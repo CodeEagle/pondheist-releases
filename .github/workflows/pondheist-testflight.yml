@@ -162,7 +162,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.proceed == 'true'
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -176,6 +176,8 @@ jobs:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
 
       - name: Select latest Xcode 26+ (fallback Xcode 16+) for App Store Connect SDK requirement
+        env:
+          TARGET_PLATFORMS_INPUT: ${{ needs.gate.outputs.platforms }}
         run: |
           BEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
           if [[ -n "$BEST_XCODE" && -d "$BEST_XCODE" ]]; then
@@ -185,6 +187,19 @@ jobs:
           if ! command -v xcodegen >/dev/null 2>&1; then
             brew install xcodegen
           fi
+          if [[ "$TARGET_PLATFORMS_INPUT" == "all" || "$TARGET_PLATFORMS_INPUT" == "tvos" ]]; then
+            if ! xcrun --sdk appletvos --show-sdk-path >/dev/null 2>&1; then
+              echo "Downloading tvOS platform SDK..."
+              xcodebuild -downloadPlatform tvOS
+            fi
+          fi
+          if [[ "$TARGET_PLATFORMS_INPUT" == "all" || "$TARGET_PLATFORMS_INPUT" == "visionos" ]]; then
+            if ! xcrun --sdk xros --show-sdk-path >/dev/null 2>&1; then
+              echo "Downloading visionOS platform SDK..."
+              xcodebuild -downloadPlatform visionOS
+            fi
+          fi
+          xcodebuild -showsdks
 
       - name: Resolve target SHA & Build Number
         id: resolve
@@ -404,26 +419,43 @@ jobs:
           export EXACT_BUILD_NUMBER=1
           echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
 
+          LANE_NAME="beta"
+          SUCCESS_MODE="uploaded_to_testflight"
           if [[ "$DRY_RUN" == "true" ]]; then
-            for plat in "${TARGET_PLATFORMS[@]}"; do
-              echo "=== [Dry-Run] Running signed fastlane ${plat} build & artifact verify ==="
-              bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" build
-            done
-            echo "tf_mode=signed_archive_dry_run_passed" >> "$GITHUB_OUTPUT"
+            LANE_NAME="build"
+            SUCCESS_MODE="signed_archive_dry_run_passed"
+          fi
+
+          SUCCEEDED_PLATFORMS=()
+          FAILED_PLATFORMS=()
+          for plat in "${TARGET_PLATFORMS[@]}"; do
+            echo "=== Running fastlane ${plat} ${LANE_NAME} (dry_run=${DRY_RUN}) ==="
+            if bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" "$LANE_NAME"; then
+              SUCCEEDED_PLATFORMS+=("$plat")
+            else
+              echo "::error::fastlane ${plat} ${LANE_NAME} failed"
+              FAILED_PLATFORMS+=("$plat")
+            fi
+          done
+
+          if [[ ${#FAILED_PLATFORMS[@]} -gt 0 ]]; then
+            echo "tf_mode=partial_or_failed" >> "$GITHUB_OUTPUT"
           else
-            for plat in "${TARGET_PLATFORMS[@]}"; do
-              echo "=== Running fastlane ${plat} beta ==="
-              bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" beta
-            done
-            echo "tf_mode=uploaded_to_testflight" >> "$GITHUB_OUTPUT"
+            echo "tf_mode=${SUCCESS_MODE}" >> "$GITHUB_OUTPUT"
           fi
           {
-            echo "### TestFlight Pipeline (${DRY_RUN:+dry_run=${DRY_RUN}})"
+            echo "### TestFlight Pipeline (dry_run=${DRY_RUN})"
             echo "- Source: \`CodeEagle/PondHeist@${TARGET_SHA}\` (${TARGET_BRANCH})"
-            echo "- Platforms: ${TARGET_PLATFORMS[*]}"
+            echo "- Requested Platforms: ${TARGET_PLATFORMS[*]}"
+            echo "- Succeeded Platforms: ${SUCCEEDED_PLATFORMS[*]:-none}"
+            echo "- Failed Platforms: ${FAILED_PLATFORMS[*]:-none}"
             echo "- Version: $MARKETING_VERSION ($BUILD_NUMBER)"
-            echo "- Dry run: $DRY_RUN"
           } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ ${#FAILED_PLATFORMS[@]} -gt 0 ]]; then
+            echo "❌ Failed platforms: ${FAILED_PLATFORMS[*]}" >&2
+            exit 1
+          fi
 
       - name: Wipe private checkout, Fastlane bundle cache & temporary signing keychain
         if: always()
