@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "0c9ada2d0af9eeff425a8d86458c4f0b4a24277e",
-  "note": "ci(pondheist): verify V6B TCA ecosystem + Metal/CPU 3D parity fix",
-  "updated_at": "2026-12-08T06:22:00Z"
+  "source_sha": "0b2af04b8c76eb4f3c6a626cba661f60534aa297",
+  "note": "ci(pondheist): verify V6B tests (40 coins/min) + Metal/CPU 3D parity fix",
+  "updated_at": "2026-12-08T06:30:00Z"
 }
