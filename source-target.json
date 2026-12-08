@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "8e3d7ecc3318bbbaf3c46ceb842881659413a1c8",
-  "note": "ci(pondheist): re-verify V6A 3D sync after stratifiedMossBoulder fix",
-  "updated_at": "2026-12-08T06:01:00Z"
+  "source_sha": "84d9d4e1c6038f70d80bbc6dccb086b595f35873",
+  "note": "ci(pondheist): verify V6A 3D sync after KoiPondKitTests min dimension fix (768x448)",
+  "updated_at": "2026-12-08T06:10:00Z"
 }
