@@ -128,7 +128,8 @@ jobs:
             fi
           else
             action="${INPUT_ACTION:-beta}"
-            platforms="${INPUT_PLATFORMS:-both}"
+            # 手动运行沿用所选平台；tf-v* 标签推送没有输入，默认只上传 iOS。
+            platforms="${INPUT_PLATFORMS:-ios}"
             dry_run="${INPUT_DRY_RUN:-false}"
             if [[ "${INPUT_SYNC_TESTERS:-false}" == "true" ]]; then skip_group_sync=0; else skip_group_sync=1; fi
           fi
