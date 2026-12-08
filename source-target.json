@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "ff2a36fff034b7bf2bf606662fdb74361b9f0feb",
-  "note": "Add macOS sandbox entitlements, auto-monotonic TestFlight builds and unified cloud publisher",
-  "updated_at": "2026-12-08T03:20:00Z"
+  "source_sha": "78217ddd924117e5e5dd0f8415944ca7acb724ea",
+  "note": "ci(pondheist): verify V6A latest Aquatic3DAssets 7-biome sync",
+  "updated_at": "2026-12-08T05:56:00Z"
 }
