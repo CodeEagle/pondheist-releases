@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "0b2af04b8c76eb4f3c6a626cba661f60534aa297",
-  "note": "ci(pondheist): verify V6B tests (40 coins/min) + Metal/CPU 3D parity fix",
-  "updated_at": "2026-12-08T06:30:00Z"
+  "source_sha": "2d01170164fb6f385e5453f351417e5f9f6c461c",
+  "note": "ci(pondheist): Pass-1 full CI & visual verification for V6C UI overhaul",
+  "updated_at": "2026-12-08T07:36:00Z"
 }
