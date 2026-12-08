@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "tf-v*"
+  # 自动 TestFlight：Source CI 在 main 上（由 source-target.json 推送触发）全绿后，自动将同一提交打包上传 iOS TestFlight。
+  workflow_run:
+    workflows: ["PondHeist Source CI"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       source_sha:
@@ -41,6 +46,11 @@ on:
         required: false
         default: false
         type: boolean
+      sync_internal_testers:
+        description: "上传时同步 TestFlight 内部测试组成员（会添加 Fastfile 默认测试员；默认关闭）"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -54,8 +64,89 @@ defaults:
     shell: bash
 
 jobs:
+  gate:
+    name: Resolve TestFlight target (source SHA, action, build gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+      target_sha: ${{ steps.gate.outputs.target_sha }}
+      target_branch: ${{ steps.gate.outputs.target_branch }}
+      action: ${{ steps.gate.outputs.action }}
+      platforms: ${{ steps.gate.outputs.platforms }}
+      dry_run: ${{ steps.gate.outputs.dry_run }}
+      skip_group_sync: ${{ steps.gate.outputs.skip_group_sync }}
+    steps:
+      - name: Checkout CI runner repository (at the commit Source CI verified)
+        uses: actions/checkout@v4
+        with:
+          path: ci-repo
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
+
+      - name: Decide whether to build & upload
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SHA: ${{ inputs.source_sha }}
+          INPUT_ACTION: ${{ inputs.action }}
+          INPUT_PLATFORMS: ${{ inputs.platforms }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run_archive_only }}
+          INPUT_SYNC_TESTERS: ${{ inputs.sync_internal_testers }}
+          HAS_ASC_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_PRIVATE_KEY_BASE64 != '' }}
+          SOURCE_CI_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          read_target() { python3 -c 'import json,sys; d=json.load(open("ci-repo/source-target.json")); print(d.get(sys.argv[1], sys.argv[2]))' "$1" "$2"; }
+          target_sha="${INPUT_SHA:-}"
+          [[ -n "$target_sha" ]] || target_sha="$(read_target source_sha '')"
+          target_branch="$(read_target branch main)"
+          if [[ ! "$target_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid 40-char source_sha: $target_sha"
+            exit 1
+          fi
+
+          proceed=true
+          if [[ "$EVENT_NAME" == "workflow_run" ]]; then
+            # 自动模式：只上传 Source CI 刚验证通过的 main 提交，仅 iOS，不同步测试员。
+            action=beta
+            platforms=ios
+            dry_run=false
+            skip_group_sync=1
+            if [[ "$target_branch" != "main" ]]; then
+              proceed=false
+              echo "::notice::source-target.json points at '$target_branch', not main; skipping automatic TestFlight upload."
+            elif [[ "$HAS_ASC_KEY" != "true" ]]; then
+              proceed=false
+              echo "::warning::ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY_BASE64 secrets are not set; skipping automatic TestFlight upload."
+            else
+              echo "Source CI passed (${SOURCE_CI_URL:-}); uploading $target_sha ($target_branch) to TestFlight."
+            fi
+          else
+            action="${INPUT_ACTION:-beta}"
+            platforms="${INPUT_PLATFORMS:-both}"
+            dry_run="${INPUT_DRY_RUN:-false}"
+            if [[ "${INPUT_SYNC_TESTERS:-false}" == "true" ]]; then skip_group_sync=0; else skip_group_sync=1; fi
+          fi
+
+          {
+            echo "proceed=$proceed"
+            echo "target_sha=$target_sha"
+            echo "target_branch=$target_branch"
+            echo "action=$action"
+            echo "platforms=$platforms"
+            echo "dry_run=$dry_run"
+            echo "skip_group_sync=$skip_group_sync"
+          } >> "$GITHUB_OUTPUT"
+
   upload-testflight:
     name: Fastlane Build & Upload TestFlight (App Store Connect)
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
     runs-on: macos-26
     timeout-minutes: 40
     env:
@@ -68,6 +159,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: ci-repo
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
 
       - name: Select latest Xcode 26+ (fallback Xcode 16+) for App Store Connect SDK requirement
         run: |
@@ -83,18 +175,11 @@ jobs:
       - name: Resolve target SHA & Build Number
         id: resolve
         env:
-          INPUT_SHA: ${{ inputs.source_sha }}
+          TARGET_SHA: ${{ needs.gate.outputs.target_sha }}
         run: |
           set -euo pipefail
-          target_sha="$INPUT_SHA"
-          if [[ -z "$target_sha" ]]; then
-            target_sha="$(python3 -c 'import json; d=json.load(open("ci-repo/source-target.json")); print(d.get("source_sha",""))')"
-          fi
-          if [[ ! "$target_sha" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::Invalid 40-char source_sha: $target_sha"
-            exit 1
-          fi
-          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
+          echo "target_sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+          # 下限：本工作流运行序号；真正的构建号在上传前再与 TestFlight 最新构建号 +1 取最大值。
           echo "build_number=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout CodeEagle/PondHeist via SSH Deploy Key
@@ -140,7 +225,7 @@ jobs:
 
       - name: Import Apple Distribution Certificate & Provisioning Profile into Temporary Keychain
         id: certs
-        if: inputs.action == 'beta' && env.HAS_ASC_KEY == 'true' && !inputs.dry_run_archive_only
+        if: needs.gate.outputs.action == 'beta' && env.HAS_ASC_KEY == 'true' && needs.gate.outputs.dry_run != 'true'
         env:
           BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}
           P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
@@ -189,13 +274,23 @@ jobs:
           ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
           IOS_PROVISION_PROFILE_SPECIFIER: ${{ steps.certs.outputs.ios_profile_spec }}
           BUILD_NUMBER: ${{ steps.resolve.outputs.build_number }}
-          MARKETING_VERSION: ${{ inputs.marketing_version || '1.0' }}
-          ACTION_NAME: ${{ inputs.action || 'beta' }}
-          PLATFORMS: ${{ inputs.platforms || 'both' }}
-          DRY_RUN: ${{ inputs.dry_run_archive_only }}
+          MARKETING_VERSION: ${{ inputs.marketing_version }}
+          ACTION_NAME: ${{ needs.gate.outputs.action }}
+          PLATFORMS: ${{ needs.gate.outputs.platforms }}
+          DRY_RUN: ${{ needs.gate.outputs.dry_run }}
+          SKIP_INTERNAL_GROUP_SYNC: ${{ needs.gate.outputs.skip_group_sync }}
+          TARGET_SHA: ${{ needs.gate.outputs.target_sha }}
+          TARGET_BRANCH: ${{ needs.gate.outputs.target_branch }}
+          FASTLANE_DISABLE_COLORS: "1"
+          FASTLANE_SKIP_UPDATE_CHECK: "1"
         run: |
           set -euo pipefail
           export BUNDLE_PATH="${RUNNER_TEMP}/fastlane-bundle"
+          # 未指定对外版本号时沿用 App/project.yml 的 MARKETING_VERSION（Fastfile 同样回退到它）。
+          if [[ -z "${MARKETING_VERSION:-}" ]]; then
+            MARKETING_VERSION="$(sed -nE 's/^[[:space:]]*MARKETING_VERSION:[[:space:]]*"?([0-9.]+)"?.*/\1/p' App/project.yml | head -n 1)"
+            export MARKETING_VERSION="${MARKETING_VERSION:-1.0}"
+          fi
 
           if [[ "$ACTION_NAME" == "check_all" ]]; then
             echo "✅ Fastlane check_all gate completed cleanly (skipping archive & upload)."
@@ -261,11 +356,36 @@ jobs:
               ;;
           esac
 
+          # 构建号自动递增：取 max(TestFlight 已有最新构建号 + 1, 本工作流运行序号)，避免与手动上传的构建冲突。
+          KEY_JSON="$RUNNER_TEMP/pondheist-tf-asc-key.json"
+          python3 - "$KEY_JSON" <<'PYKEY'
+          import base64, json, os, sys
+          pem = base64.b64decode(os.environ["ASC_PRIVATE_KEY_BASE64"].strip()).decode()
+          with open(sys.argv[1], "w") as f:
+              json.dump({"key_id": os.environ["ASC_KEY_ID"].strip(), "issuer_id": os.environ["ASC_ISSUER_ID"].strip(), "key": pem, "in_house": False}, f)
+          os.chmod(sys.argv[1], 0o600)
+          PYKEY
+          LATEST_TF="$(bundle exec --gemfile=fastlane/Gemfile fastlane run latest_testflight_build_number \
+            api_key_path:"$KEY_JSON" app_identifier:"Fun.SelfStudio.PondHeist" platform:ios initial_build_number:0 2>&1 \
+            | grep -Eo 'Result: [0-9]+' | tail -n 1 | grep -Eo '[0-9]+' || true)"
+          rm -f "$KEY_JSON"
+          LATEST_TF="${LATEST_TF:-0}"
+          if (( LATEST_TF + 1 > BUILD_NUMBER )); then BUILD_NUMBER=$((LATEST_TF + 1)); fi
+          export BUILD_NUMBER
+          echo "TestFlight latest build: $LATEST_TF -> uploading MARKETING_VERSION=$MARKETING_VERSION BUILD_NUMBER=$BUILD_NUMBER (internal tester sync skipped: $SKIP_INTERNAL_GROUP_SYNC)"
+          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+
           for plat in "${TARGET_PLATFORMS[@]}"; do
             echo "=== Running fastlane ${plat} beta ==="
             bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" beta
           done
           echo "tf_mode=uploaded_to_testflight" >> "$GITHUB_OUTPUT"
+          {
+            echo "### TestFlight upload"
+            echo "- Source: \`CodeEagle/PondHeist@${TARGET_SHA}\` (${TARGET_BRANCH})"
+            echo "- Platforms: ${TARGET_PLATFORMS[*]}"
+            echo "- Version: $MARKETING_VERSION ($BUILD_NUMBER)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Wipe private checkout, Fastlane bundle cache & temporary signing keychain
         if: always()
