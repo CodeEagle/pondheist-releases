@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "feat/fun-and-funny",
-  "source_sha": "18b59f446122cbf3b62bbd61b8b82e04b7a63873",
-  "note": "Verify fun pack + iOS Simulator unit tests and scripted playtest (PR #3)",
-  "updated_at": "2026-12-07T23:12:00Z"
+  "branch": "main",
+  "source_sha": "5b61c75d0874c47bc6e8a0ffe74cdd876c3ac764",
+  "note": "Verify main after fun pack (PR #3) and render fixes (PR #1), incl. iOS Simulator playtest",
+  "updated_at": "2026-12-08T00:28:00Z"
 }
