@@ -38,11 +38,24 @@ on:
           - tvos
           - visionos
       marketing_version:
-        description: "对外版本号 (MARKETING_VERSION)"
+        description: "对外版本号 (留空自动取 tf-v* 标签或 App/project.yml)"
         required: false
-        default: "1.0"
+        default: ""
+      build_number:
+        description: "精确构建号 (留空自动按 ASC 历史与运行序号单调递增)"
+        required: false
+        default: ""
+      changelog:
+        description: "TestFlight 本次构建测试说明 (留空读取 fastlane/metadata/zh-Hans/release_notes.txt)"
+        required: false
+        default: ""
+      wait_for_processing:
+        description: "上传后等待 Apple 处理完成再提交测试说明"
+        required: false
+        default: false
+        type: boolean
       dry_run_archive_only:
-        description: "仅验证无签名 Archive 编译与 Fastlane 自检（不上传 TestFlight）"
+        description: "仅验证签名 Archive 与 IPA/PKG 导出（不上传 TestFlight）"
         required: false
         default: false
         type: boolean
@@ -149,7 +162,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.proceed == 'true'
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -226,7 +239,7 @@ jobs:
 
       - name: Import Apple Distribution Certificate & Provisioning Profile into Temporary Keychain
         id: certs
-        if: needs.gate.outputs.action == 'beta' && env.HAS_ASC_KEY == 'true' && needs.gate.outputs.dry_run != 'true'
+        if: needs.gate.outputs.action == 'beta' && env.HAS_ASC_KEY == 'true'
         env:
           BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_BUILD_CERTIFICATE_BASE64 }}
           P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
@@ -266,7 +279,7 @@ jobs:
             rm -f "$PP_PATH" "$RUNNER_TEMP/pp.plist"
           fi
 
-      - name: Execute Fastlane Action (check_all / setup_testflight_internal / upload_metadata_only / beta)
+      - name: Execute Fastlane Action (check_all / setup_testflight_internal / upload_metadata_only / beta / signed dry-run)
         id: tf_run
         working-directory: pondheist-source
         env:
@@ -275,7 +288,12 @@ jobs:
           ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
           IOS_PROVISION_PROFILE_SPECIFIER: ${{ steps.certs.outputs.ios_profile_spec }}
           BUILD_NUMBER: ${{ steps.resolve.outputs.build_number }}
+          INPUT_BUILD_NUMBER: ${{ inputs.build_number }}
           MARKETING_VERSION: ${{ inputs.marketing_version }}
+          TESTFLIGHT_CHANGELOG: ${{ inputs.changelog }}
+          FASTLANE_WAIT_FOR_PROCESSING: ${{ inputs.wait_for_processing && '1' || '0' }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
           ACTION_NAME: ${{ needs.gate.outputs.action }}
           PLATFORMS: ${{ needs.gate.outputs.platforms }}
           DRY_RUN: ${{ needs.gate.outputs.dry_run }}
@@ -287,11 +305,15 @@ jobs:
         run: |
           set -euo pipefail
           export BUNDLE_PATH="${RUNNER_TEMP}/fastlane-bundle"
-          # 未指定对外版本号时沿用 App/project.yml 的 MARKETING_VERSION（Fastfile 同样回退到它）。
+          # 未指定对外版本号时优先解析 tf-v* 标签，否则回退 App/project.yml 的 MARKETING_VERSION。
+          MARKETING_VERSION="$(echo "${MARKETING_VERSION:-}" | xargs)"
+          if [[ -z "$MARKETING_VERSION" && "${REF_TYPE:-}" == "tag" && "${REF_NAME:-}" =~ ^tf-v([0-9]+(?:\.[0-9]+)*) ]]; then
+            MARKETING_VERSION="${BASH_REMATCH[1]}"
+          fi
           if [[ -z "${MARKETING_VERSION:-}" ]]; then
             MARKETING_VERSION="$(sed -nE 's/^[[:space:]]*MARKETING_VERSION:[[:space:]]*"?([0-9.]+)"?.*/\1/p' App/project.yml | head -n 1)"
-            export MARKETING_VERSION="${MARKETING_VERSION:-1.0}"
           fi
+          export MARKETING_VERSION="${MARKETING_VERSION:-1.0}"
 
           if [[ "$ACTION_NAME" == "check_all" ]]; then
             echo "✅ Fastlane check_all gate completed cleanly (skipping archive & upload)."
@@ -319,20 +341,20 @@ jobs:
             exit 0
           fi
 
-          if [[ "$HAS_ASC_KEY" != "true" || "$DRY_RUN" == "true" ]]; then
-            echo "Running unsigned iOS + macOS .xcarchive verification gate (HAS_ASC_KEY=$HAS_ASC_KEY, DRY_RUN=$DRY_RUN)..."
+          if [[ "$HAS_ASC_KEY" != "true" ]]; then
+            echo "Running unsigned iOS + macOS .xcarchive verification gate (ASC secrets not configured)..."
             cd App
             xcodegen generate
             xcodebuild -project PondHeist.xcodeproj -scheme PondHeist -configuration Release \
               -sdk iphoneos -destination "generic/platform=iOS" \
               -archivePath "$RUNNER_TEMP/PondHeist-iOS-Verify.xcarchive" \
-              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" MARKETING_VERSION="$MARKETING_VERSION" \
+              CURRENT_PROJECT_VERSION="${INPUT_BUILD_NUMBER:-$BUILD_NUMBER}" MARKETING_VERSION="$MARKETING_VERSION" \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive | tail -n 20
             xcodebuild -project PondHeist.xcodeproj -scheme PondHeist -configuration Release \
               -destination "generic/platform=macOS" \
               -archivePath "$RUNNER_TEMP/PondHeist-macOS-Verify.xcarchive" \
               ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
-              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" MARKETING_VERSION="$MARKETING_VERSION" \
+              CURRENT_PROJECT_VERSION="${INPUT_BUILD_NUMBER:-$BUILD_NUMBER}" MARKETING_VERSION="$MARKETING_VERSION" \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive | tail -n 20
             echo "tf_mode=archive_verified_awaiting_asc_secrets" >> "$GITHUB_OUTPUT"
             exit 0
@@ -357,35 +379,50 @@ jobs:
               ;;
           esac
 
-          # 构建号自动递增：取 max(TestFlight 已有最新构建号 + 1, 本工作流运行序号)，避免与手动上传的构建冲突。
-          KEY_JSON="$RUNNER_TEMP/pondheist-tf-asc-key.json"
-          python3 - "$KEY_JSON" <<'PYKEY'
+          # 构建号解析：显式传入 input.build_number 时精确使用；否则取 max(TestFlight 已有最新构建号 + 1, 本工作流运行序号)。
+          INPUT_BUILD_TRIMMED="$(echo "${INPUT_BUILD_NUMBER:-}" | xargs)"
+          if [[ -n "$INPUT_BUILD_TRIMMED" ]]; then
+            BUILD_NUMBER="$INPUT_BUILD_TRIMMED"
+          else
+            KEY_JSON="$RUNNER_TEMP/pondheist-tf-asc-key.json"
+            python3 - "$KEY_JSON" <<'PYKEY'
           import base64, json, os, sys
           pem = base64.b64decode(os.environ["ASC_PRIVATE_KEY_BASE64"].strip()).decode()
           with open(sys.argv[1], "w") as f:
               json.dump({"key_id": os.environ["ASC_KEY_ID"].strip(), "issuer_id": os.environ["ASC_ISSUER_ID"].strip(), "key": pem, "in_house": False}, f)
           os.chmod(sys.argv[1], 0o600)
           PYKEY
-          LATEST_TF="$(bundle exec --gemfile=fastlane/Gemfile fastlane run latest_testflight_build_number \
-            api_key_path:"$KEY_JSON" app_identifier:"Fun.SelfStudio.PondHeist" platform:ios initial_build_number:0 2>&1 \
-            | grep -Eo 'Result: [0-9]+' | tail -n 1 | grep -Eo '[0-9]+' || true)"
-          rm -f "$KEY_JSON"
-          LATEST_TF="${LATEST_TF:-0}"
-          if (( LATEST_TF + 1 > BUILD_NUMBER )); then BUILD_NUMBER=$((LATEST_TF + 1)); fi
+            LATEST_TF="$(bundle exec --gemfile=fastlane/Gemfile fastlane run latest_testflight_build_number \
+              api_key_path:"$KEY_JSON" app_identifier:"Fun.SelfStudio.PondHeist" platform:ios initial_build_number:0 2>&1 \
+              | grep -Eo 'Result: [0-9]+' | tail -n 1 | grep -Eo '[0-9]+' || true)"
+            rm -f "$KEY_JSON"
+            LATEST_TF="${LATEST_TF:-0}"
+            if (( LATEST_TF + 1 > BUILD_NUMBER )); then BUILD_NUMBER=$((LATEST_TF + 1)); fi
+            echo "TestFlight latest build: $LATEST_TF -> resolved MARKETING_VERSION=$MARKETING_VERSION BUILD_NUMBER=$BUILD_NUMBER (internal tester sync skipped: $SKIP_INTERNAL_GROUP_SYNC)"
+          fi
           export BUILD_NUMBER
-          echo "TestFlight latest build: $LATEST_TF -> uploading MARKETING_VERSION=$MARKETING_VERSION BUILD_NUMBER=$BUILD_NUMBER (internal tester sync skipped: $SKIP_INTERNAL_GROUP_SYNC)"
+          export EXACT_BUILD_NUMBER=1
           echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
 
-          for plat in "${TARGET_PLATFORMS[@]}"; do
-            echo "=== Running fastlane ${plat} beta ==="
-            bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" beta
-          done
-          echo "tf_mode=uploaded_to_testflight" >> "$GITHUB_OUTPUT"
+          if [[ "$DRY_RUN" == "true" ]]; then
+            for plat in "${TARGET_PLATFORMS[@]}"; do
+              echo "=== [Dry-Run] Running signed fastlane ${plat} build & artifact verify ==="
+              bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" build
+            done
+            echo "tf_mode=signed_archive_dry_run_passed" >> "$GITHUB_OUTPUT"
+          else
+            for plat in "${TARGET_PLATFORMS[@]}"; do
+              echo "=== Running fastlane ${plat} beta ==="
+              bundle exec --gemfile=fastlane/Gemfile fastlane "$plat" beta
+            done
+            echo "tf_mode=uploaded_to_testflight" >> "$GITHUB_OUTPUT"
+          fi
           {
-            echo "### TestFlight upload"
+            echo "### TestFlight Pipeline (${DRY_RUN:+dry_run=${DRY_RUN}})"
             echo "- Source: \`CodeEagle/PondHeist@${TARGET_SHA}\` (${TARGET_BRANCH})"
             echo "- Platforms: ${TARGET_PLATFORMS[*]}"
             echo "- Version: $MARKETING_VERSION ($BUILD_NUMBER)"
+            echo "- Dry run: $DRY_RUN"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Wipe private checkout, Fastlane bundle cache & temporary signing keychain

@@ -190,7 +190,7 @@ jobs:
             echo "::error::Forbidden @State / @Bindable macro detected in App/Sources/PondHeist/UI/" >> "$RUNNER_TEMP/audit.log"
             record_failure "pure_tca_ui_audit" "$RUNNER_TEMP/audit.log"
           fi
-          if ! (ruby -c fastlane/Fastfile && ruby -c fastlane/Appfile && ruby -c fastlane/Deliverfile && bash -n scripts/fastlane_release.sh) > "$RUNNER_TEMP/audit.log" 2>&1; then
+          if ! (ruby -c fastlane/Fastfile && ruby -c fastlane/Appfile && ruby -c fastlane/Deliverfile && bash -n scripts/fastlane_release.sh && bash -n scripts/publish_testflight.sh && bash -n App/scripts/release_pondheist_testflight.sh) > "$RUNNER_TEMP/audit.log" 2>&1; then
             record_failure "fastlane_syntax_audit" "$RUNNER_TEMP/audit.log"
           fi
           if ! python3 - <<'PY' > "$RUNNER_TEMP/audit.log" 2>&1

@@ -13,3 +13,18 @@
   - **签名**：App Store Connect API Key（Admin 角色）+ `xcodebuild -allowProvisioningUpdates` 云端自动签名；如配置 `IOS_BUILD_CERTIFICATE_BASE64` 等则改用手动签名。
   - **所需 Secrets**（本仓库 Settings → Secrets and variables → Actions）：`ASC_KEY_ID`、`ASC_ISSUER_ID`、`ASC_PRIVATE_KEY_BASE64`（`.p8` 文件的 base64）。缺失时自动上传会跳过并给出警告。
   - **测试员**：默认不同步/添加内部测试组成员；仅手动运行并勾选 `sync_internal_testers` 时才执行。从不提交外部测试审核或 App Store 审核。
+
+## 常用脚本
+
+- **初始化/同步云端 ASC Secrets**（自动读取环境变量或本机 `~/.config/nix-darwin`，绝不打印密钥）：
+  ```bash
+  bash scripts/setup-asc-secrets.sh
+  ```
+- **一键推送源码并触发云端 TestFlight**（在 `PondHeist` 仓库根目录执行，零本地编译）：
+  ```bash
+  # 云端真实签名归档核验（校验 .ipa / .pkg 与 Sandbox/GameCenter Entitlements，不上传）
+  ./scripts/publish_testflight.sh --dry-run
+
+  # 手动触发 iOS + macOS 双端 TestFlight 分发
+  ./scripts/publish_testflight.sh --platforms both
+  ```

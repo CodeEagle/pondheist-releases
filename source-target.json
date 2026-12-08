@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "5b61c75d0874c47bc6e8a0ffe74cdd876c3ac764",
-  "note": "Verify main after fun pack (PR #3) and render fixes (PR #1), incl. iOS Simulator playtest",
-  "updated_at": "2026-12-08T00:28:00Z"
+  "source_sha": "ff2a36fff034b7bf2bf606662fdb74361b9f0feb",
+  "note": "Add macOS sandbox entitlements, auto-monotonic TestFlight builds and unified cloud publisher",
+  "updated_at": "2026-12-08T03:20:00Z"
 }
