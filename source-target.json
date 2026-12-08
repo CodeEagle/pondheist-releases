@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "84d9d4e1c6038f70d80bbc6dccb086b595f35873",
-  "note": "ci(pondheist): verify V6A 3D sync after KoiPondKitTests min dimension fix (768x448)",
-  "updated_at": "2026-12-08T06:10:00Z"
+  "source_sha": "0c9ada2d0af9eeff425a8d86458c4f0b4a24277e",
+  "note": "ci(pondheist): verify V6B TCA ecosystem + Metal/CPU 3D parity fix",
+  "updated_at": "2026-12-08T06:22:00Z"
 }
