@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "1295bbe82fd6d8f15d193153b1ed097a06a27b27",
-  "note": "ci(pondheist): run V6D Pass-1 NB2 overlay audit",
-  "updated_at": "2026-12-10T11:00:00Z"
+  "source_sha": "4a50ded95549eadd8c34bb268993003b9140c401",
+  "note": "ci(pondheist): run V6D Pass-1b NB2 overlay verification",
+  "updated_at": "2026-12-10T11:30:00Z"
 }
