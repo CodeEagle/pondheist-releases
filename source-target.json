@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "2d01170164fb6f385e5453f351417e5f9f6c461c",
-  "note": "ci(pondheist): Pass-1 full CI & visual verification for V6C UI overhaul",
-  "updated_at": "2026-12-08T07:36:00Z"
+  "source_sha": "3d195b26f0a443e06fa37f1f53554463ebe338a5",
+  "note": "ci(pondheist): verify dynamic MSAA fallback for iOS Simulator and compendium header inset",
+  "updated_at": "2026-12-10T08:30:00Z"
 }
