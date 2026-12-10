@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "36f064e3f417ac27df673e711ec67591585187d3",
-  "note": "ci(pondheist): Pass-2 V6 7-screen L1 overlay baseline lock verification",
-  "updated_at": "2026-12-10T09:05:00Z"
+  "source_sha": "1295bbe82fd6d8f15d193153b1ed097a06a27b27",
+  "note": "ci(pondheist): run V6D Pass-1 NB2 overlay audit",
+  "updated_at": "2026-12-10T11:00:00Z"
 }
