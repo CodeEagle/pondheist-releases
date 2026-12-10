@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "3d195b26f0a443e06fa37f1f53554463ebe338a5",
-  "note": "ci(pondheist): verify dynamic MSAA fallback for iOS Simulator and compendium header inset",
-  "updated_at": "2026-12-10T08:30:00Z"
+  "source_sha": "36f064e3f417ac27df673e711ec67591585187d3",
+  "note": "ci(pondheist): Pass-2 V6 7-screen L1 overlay baseline lock verification",
+  "updated_at": "2026-12-10T09:05:00Z"
 }
