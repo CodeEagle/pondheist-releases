@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "feat/v6e-nb2-true-overlay",
-  "source_sha": "b12e43cb5c9bc11ae5966b9c3e1c147cfe4584a2",
-  "note": "ci(pondheist): V6E Pass-2 calibrated 1:1 NB2 overlay verification",
-  "updated_at": "2026-12-11T04:33:00Z"
+  "branch": "feat/v6g-combined-nb2-overlay",
+  "source_sha": "32994ac4a4282a055d92214577ef1f2708ae20d9",
+  "note": "ci(pondheist): V6G Pass-1 combined V6E Song Ru-Kiln UI + V6F 7-tier 3D vessels snapshot export",
+  "updated_at": "2026-12-11T22:25:00Z"
 }
