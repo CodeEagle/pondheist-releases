@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "feat/v6e-nb2-true-overlay",
-  "source_sha": "ac188403dbff41e14a18c203bf44b90edc33df02",
-  "note": "ci(pondheist): V6E Pass-1 NB2 true overlay & Song Ru-Kiln snapshot verification",
-  "updated_at": "2026-12-11T04:14:00Z"
+  "source_sha": "b12e43cb5c9bc11ae5966b9c3e1c147cfe4584a2",
+  "note": "ci(pondheist): V6E Pass-2 calibrated 1:1 NB2 overlay verification",
+  "updated_at": "2026-12-11T04:33:00Z"
 }
