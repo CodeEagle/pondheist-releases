@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "main",
-  "source_sha": "a109074129b3c6384a2e95be820bffd30a8ff3f9",
-  "note": "ci(pondheist): Pass-2 V6D strict overlay gate & TestFlight release",
-  "updated_at": "2026-12-10T11:45:00Z"
+  "branch": "feat/v6e-nb2-true-overlay",
+  "source_sha": "ac188403dbff41e14a18c203bf44b90edc33df02",
+  "note": "ci(pondheist): V6E Pass-1 NB2 true overlay & Song Ru-Kiln snapshot verification",
+  "updated_at": "2026-12-11T04:14:00Z"
 }
