@@ -1,0 +1,999 @@
+{
+  "all_passed": true,
+  "total_screens": 4,
+  "passed_screens": 4,
+  "portrait_dock_consistency": {
+    "tabs": {
+      "01_home_pond_day_zen.png": {
+        "box": [
+          32,
+          719,
+          358,
+          803
+        ],
+        "width": 326,
+        "height": 84,
+        "cx": 195.0,
+        "cy": 761.0,
+        "ar": 3.881
+      },
+      "02_compendium_scroll.png": {
+        "box": [
+          32,
+          719,
+          358,
+          803
+        ],
+        "width": 326,
+        "height": 84,
+        "cx": 195.0,
+        "cy": 761.0,
+        "ar": 3.881
+      },
+      "03_defense_and_chronicle.png": {
+        "box": [
+          32,
+          719,
+          358,
+          803
+        ],
+        "width": 326,
+        "height": 84,
+        "cx": 195.0,
+        "cy": 761.0,
+        "ar": 3.881
+      },
+      "04_moonlit_canal_map.png": {
+        "box": [
+          32,
+          719,
+          358,
+          802
+        ],
+        "width": 326,
+        "height": 83,
+        "cx": 195.0,
+        "cy": 760.5,
+        "ar": 3.928
+      }
+    },
+    "cy_spread_pt": 0.5,
+    "ar_spread_pct": 1.21
+  },
+  "failures": [],
+  "screens": [
+    {
+      "id": "overlay_01",
+      "title": "01 Home Pond Day Zen vs 01_home_pond_v6_nb2",
+      "actual": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/build/ci-snapshots/01_home_pond_day_zen.png",
+      "nb2": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/docs/design_mockups/v6_nanobanana2/01_home_pond_v6_nb2.png",
+      "overlay_png": "overlay_01.png",
+      "edges_png": "edges_01.png",
+      "passed": true,
+      "mae": 33.205,
+      "ghost_ratio": 0.4495,
+      "extra_metrics": {},
+      "rois": [
+        {
+          "name": "top_status_bar",
+          "passed": true,
+          "target_box_1x": [
+            104,
+            94,
+            375,
+            146
+          ],
+          "target_center_1x": [
+            239.5,
+            120.0
+          ],
+          "target_ar": 5.21,
+          "nb2_raw": {
+            "box": [
+              123,
+              106,
+              374,
+              145
+            ],
+            "width": 251,
+            "height": 39,
+            "cx": 248.5,
+            "cy": 125.5,
+            "ar": 6.436
+          },
+          "actual": {
+            "box": [
+              100,
+              103,
+              371,
+              147
+            ],
+            "width": 271,
+            "height": 44,
+            "cx": 235.5,
+            "cy": 125.0,
+            "ar": 6.159
+          },
+          "actual_box_1x": [
+            100,
+            103,
+            371,
+            147
+          ],
+          "cx_err_pt": 4.0,
+          "cy_err_pt": 5.0,
+          "ar_err_pct": 18.21,
+          "failures": []
+        },
+        {
+          "name": "center_3d_basin",
+          "passed": true,
+          "target_box_1x": [
+            24,
+            208,
+            366,
+            604
+          ],
+          "target_center_1x": [
+            195.0,
+            406.0
+          ],
+          "target_ar": 0.88,
+          "nb2_raw": {
+            "box": [
+              49,
+              233,
+              366,
+              616
+            ],
+            "width": 317,
+            "height": 383,
+            "cx": 207.5,
+            "cy": 424.5,
+            "ar": 0.828
+          },
+          "actual": {
+            "box": [
+              22,
+              230,
+              366,
+              618
+            ],
+            "width": 344,
+            "height": 388,
+            "cx": 194.0,
+            "cy": 424.0,
+            "ar": 0.887
+          },
+          "actual_box_1x": [
+            22,
+            230,
+            366,
+            618
+          ],
+          "cx_err_pt": 1.0,
+          "cy_err_pt": 18.0,
+          "ar_err_pct": 0.8,
+          "failures": []
+        },
+        {
+          "name": "bottom_left_eco_plaque",
+          "passed": true,
+          "target_box_1x": [
+            22,
+            635,
+            214,
+            675
+          ],
+          "target_center_1x": [
+            118.0,
+            655.0
+          ],
+          "target_ar": 4.8,
+          "nb2_raw": {
+            "box": [
+              18,
+              639,
+              228,
+              674
+            ],
+            "width": 210,
+            "height": 35,
+            "cx": 123.0,
+            "cy": 656.5,
+            "ar": 6.0
+          },
+          "actual": {
+            "box": [
+              18,
+              636,
+              210,
+              674
+            ],
+            "width": 192,
+            "height": 38,
+            "cx": 114.0,
+            "cy": 655.0,
+            "ar": 5.053
+          },
+          "actual_box_1x": [
+            18,
+            636,
+            210,
+            674
+          ],
+          "cx_err_pt": 4.0,
+          "cy_err_pt": 0.0,
+          "ar_err_pct": 5.27,
+          "failures": []
+        },
+        {
+          "name": "bottom_right_bait_dish",
+          "passed": true,
+          "target_box_1x": [
+            272,
+            588,
+            370,
+            676
+          ],
+          "target_center_1x": [
+            321.0,
+            632.0
+          ],
+          "target_ar": 1.114,
+          "nb2_raw": {
+            "box": [
+              256,
+              582,
+              373,
+              690
+            ],
+            "width": 117,
+            "height": 108,
+            "cx": 314.5,
+            "cy": 636.0,
+            "ar": 1.083
+          },
+          "actual": {
+            "box": [
+              275,
+              596,
+              369,
+              678
+            ],
+            "width": 94,
+            "height": 82,
+            "cx": 322.0,
+            "cy": 637.0,
+            "ar": 1.146
+          },
+          "actual_box_1x": [
+            275,
+            596,
+            369,
+            678
+          ],
+          "cx_err_pt": 1.0,
+          "cy_err_pt": 5.0,
+          "ar_err_pct": 2.91,
+          "failures": []
+        },
+        {
+          "name": "bottom_4tab_dock",
+          "passed": true,
+          "target_box_1x": [
+            33,
+            720,
+            357,
+            803
+          ],
+          "target_center_1x": [
+            195.0,
+            761.5
+          ],
+          "target_ar": 3.904,
+          "nb2_raw": {
+            "box": [
+              64,
+              743,
+              328,
+              755
+            ],
+            "width": 264,
+            "height": 12,
+            "cx": 196.0,
+            "cy": 749.0,
+            "ar": 22.0
+          },
+          "actual": {
+            "box": [
+              32,
+              719,
+              358,
+              803
+            ],
+            "width": 326,
+            "height": 84,
+            "cx": 195.0,
+            "cy": 761.0,
+            "ar": 3.881
+          },
+          "actual_box_1x": [
+            32,
+            719,
+            358,
+            803
+          ],
+          "cx_err_pt": 0.0,
+          "cy_err_pt": 0.5,
+          "ar_err_pct": 0.58,
+          "failures": []
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "overlay_02",
+      "title": "03 Ecosystem & 7-Tier Ponds vs 02_ecosystem_ponds_v6_nb2",
+      "actual": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/build/ci-snapshots/03_defense_and_chronicle.png",
+      "nb2": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/docs/design_mockups/v6_nanobanana2/02_ecosystem_ponds_v6_nb2.png",
+      "overlay_png": "overlay_02.png",
+      "edges_png": "edges_02.png",
+      "passed": true,
+      "mae": 32.163,
+      "ghost_ratio": 0.3303,
+      "extra_metrics": {},
+      "rois": [
+        {
+          "name": "top_header_bar",
+          "passed": true,
+          "target_box_1x": [
+            104,
+            96,
+            372,
+            134
+          ],
+          "target_center_1x": [
+            238.0,
+            115.0
+          ],
+          "target_ar": 7.05,
+          "nb2_raw": {
+            "box": [
+              122,
+              105,
+              373,
+              140
+            ],
+            "width": 251,
+            "height": 35,
+            "cx": 247.5,
+            "cy": 122.5,
+            "ar": 7.171
+          },
+          "actual": {
+            "box": [
+              107,
+              100,
+              367,
+              136
+            ],
+            "width": 260,
+            "height": 36,
+            "cx": 237.0,
+            "cy": 118.0,
+            "ar": 7.222
+          },
+          "actual_box_1x": [
+            107,
+            100,
+            367,
+            136
+          ],
+          "cx_err_pt": 1.0,
+          "cy_err_pt": 3.0,
+          "ar_err_pct": 2.44,
+          "failures": []
+        },
+        {
+          "name": "three_pond_cards",
+          "passed": true,
+          "target_box_1x": [
+            18,
+            174,
+            372,
+            332
+          ],
+          "target_center_1x": [
+            195.0,
+            253.0
+          ],
+          "target_ar": 2.241,
+          "nb2_raw": {
+            "box": [
+              16,
+              168,
+              374,
+              355
+            ],
+            "width": 358,
+            "height": 187,
+            "cx": 195.0,
+            "cy": 261.5,
+            "ar": 1.914
+          },
+          "actual": {
+            "box": [
+              12,
+              160,
+              378,
+              355
+            ],
+            "width": 366,
+            "height": 195,
+            "cx": 195.0,
+            "cy": 257.5,
+            "ar": 1.877
+          },
+          "actual_box_1x": [
+            12,
+            160,
+            378,
+            355
+          ],
+          "cx_err_pt": 0.0,
+          "cy_err_pt": 4.5,
+          "ar_err_pct": 16.22,
+          "failures": []
+        },
+        {
+          "name": "four_layer_food_web",
+          "passed": true,
+          "target_box_1x": [
+            18,
+            418,
+            372,
+            708
+          ],
+          "target_center_1x": [
+            195.0,
+            563.0
+          ],
+          "target_ar": 1.221,
+          "nb2_raw": {
+            "box": [
+              12,
+              415,
+              375,
+              714
+            ],
+            "width": 363,
+            "height": 299,
+            "cx": 193.5,
+            "cy": 564.5,
+            "ar": 1.214
+          },
+          "actual": {
+            "box": [
+              12,
+              405,
+              378,
+              703
+            ],
+            "width": 366,
+            "height": 298,
+            "cx": 195.0,
+            "cy": 554.0,
+            "ar": 1.228
+          },
+          "actual_box_1x": [
+            12,
+            405,
+            378,
+            703
+          ],
+          "cx_err_pt": 0.0,
+          "cy_err_pt": 9.0,
+          "ar_err_pct": 0.6,
+          "failures": []
+        },
+        {
+          "name": "bottom_4tab_dock",
+          "passed": true,
+          "target_box_1x": [
+            33,
+            720,
+            357,
+            803
+          ],
+          "target_center_1x": [
+            195.0,
+            761.5
+          ],
+          "target_ar": 3.904,
+          "nb2_raw": {
+            "box": [
+              36,
+              717,
+              354,
+              758
+            ],
+            "width": 318,
+            "height": 41,
+            "cx": 195.0,
+            "cy": 737.5,
+            "ar": 7.756
+          },
+          "actual": {
+            "box": [
+              32,
+              719,
+              358,
+              803
+            ],
+            "width": 326,
+            "height": 84,
+            "cx": 195.0,
+            "cy": 761.0,
+            "ar": 3.881
+          },
+          "actual_box_1x": [
+            32,
+            719,
+            358,
+            803
+          ],
+          "cx_err_pt": 0.0,
+          "cy_err_pt": 0.5,
+          "ar_err_pct": 0.58,
+          "failures": []
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "overlay_03",
+      "title": "05 Guided Moonlit Fishing vs 03_guided_fishing_v6_nb2",
+      "actual": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/build/ci-snapshots/05_sneak_raid_tension_hud.png",
+      "nb2": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/docs/design_mockups/v6_nanobanana2/03_guided_fishing_v6_nb2.png",
+      "overlay_png": "overlay_03.png",
+      "edges_png": "edges_03.png",
+      "passed": true,
+      "mae": 34.176,
+      "ghost_ratio": 0.5002,
+      "extra_metrics": {
+        "night_pond_top_seam_jump": 2.854
+      },
+      "rois": [
+        {
+          "name": "three_step_bar",
+          "passed": true,
+          "target_box_1x": [
+            32,
+            147,
+            358,
+            183
+          ],
+          "target_center_1x": [
+            195.0,
+            165.0
+          ],
+          "target_ar": 9.056,
+          "nb2_raw": {
+            "box": [
+              18,
+              138,
+              372,
+              188
+            ],
+            "width": 354,
+            "height": 50,
+            "cx": 195.0,
+            "cy": 163.0,
+            "ar": 7.08
+          },
+          "actual": {
+            "box": [
+              32,
+              145,
+              364,
+              188
+            ],
+            "width": 332,
+            "height": 43,
+            "cx": 198.0,
+            "cy": 166.5,
+            "ar": 7.721
+          },
+          "actual_box_1x": [
+            32,
+            145,
+            364,
+            188
+          ],
+          "cx_err_pt": 3.0,
+          "cy_err_pt": 1.5,
+          "ar_err_pct": 14.74,
+          "failures": []
+        },
+        {
+          "name": "tension_console",
+          "passed": true,
+          "target_box_1x": [
+            19,
+            480,
+            371,
+            646
+          ],
+          "target_center_1x": [
+            195.0,
+            563.0
+          ],
+          "target_ar": 2.12,
+          "nb2_raw": {
+            "box": [
+              10,
+              474,
+              380,
+              646
+            ],
+            "width": 370,
+            "height": 172,
+            "cx": 195.0,
+            "cy": 560.0,
+            "ar": 2.151
+          },
+          "actual": {
+            "box": [
+              20,
+              468,
+              380,
+              654
+            ],
+            "width": 360,
+            "height": 186,
+            "cx": 200.0,
+            "cy": 561.0,
+            "ar": 1.935
+          },
+          "actual_box_1x": [
+            20,
+            468,
+            380,
+            654
+          ],
+          "cx_err_pt": 5.0,
+          "cy_err_pt": 2.0,
+          "ar_err_pct": 8.75,
+          "failures": []
+        },
+        {
+          "name": "bottom_action_triad",
+          "passed": true,
+          "target_box_1x": [
+            19,
+            654,
+            371,
+            756
+          ],
+          "target_center_1x": [
+            195.0,
+            705.0
+          ],
+          "target_ar": 3.451,
+          "nb2_raw": {
+            "box": [
+              17,
+              645,
+              373,
+              753
+            ],
+            "width": 356,
+            "height": 108,
+            "cx": 195.0,
+            "cy": 699.0,
+            "ar": 3.296
+          },
+          "actual": {
+            "box": [
+              14,
+              648,
+              376,
+              750
+            ],
+            "width": 362,
+            "height": 102,
+            "cx": 195.0,
+            "cy": 699.0,
+            "ar": 3.549
+          },
+          "actual_box_1x": [
+            14,
+            648,
+            376,
+            750
+          ],
+          "cx_err_pt": 0.0,
+          "cy_err_pt": 6.0,
+          "ar_err_pct": 2.84,
+          "failures": []
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "overlay_04",
+      "title": "07 macOS/iPad Wide Workbench vs 04_macos_ipad_wide_v6_nb2",
+      "actual": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/build/ci-snapshots/07_macos_ipad_wide_workbench.png",
+      "nb2": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/docs/design_mockups/v6_nanobanana2/04_macos_ipad_wide_v6_nb2.png",
+      "overlay_png": "overlay_04.png",
+      "edges_png": "edges_04.png",
+      "passed": true,
+      "mae": 34.818,
+      "ghost_ratio": 0.4456,
+      "extra_metrics": {
+        "wide_dock_bait_cy_diff_pt": 0.0,
+        "wide_dock_bait_height_diff_pt": 2
+      },
+      "rois": [
+        {
+          "name": "top_status_and_camera_bar",
+          "passed": true,
+          "target_box_1x": [
+            214,
+            112,
+            700,
+            152
+          ],
+          "target_center_1x": [
+            457.0,
+            132.0
+          ],
+          "target_ar": 12.15,
+          "nb2_raw": {
+            "box": [
+              224,
+              118,
+              745,
+              166
+            ],
+            "width": 521,
+            "height": 48,
+            "cx": 484.5,
+            "cy": 142.0,
+            "ar": 10.854
+          },
+          "actual": {
+            "box": [
+              199,
+              110,
+              745,
+              166
+            ],
+            "width": 546,
+            "height": 56,
+            "cx": 472.0,
+            "cy": 138.0,
+            "ar": 9.75
+          },
+          "actual_box_1x": [
+            199,
+            110,
+            745,
+            166
+          ],
+          "cx_err_pt": 15.0,
+          "cy_err_pt": 6.0,
+          "ar_err_pct": 19.75,
+          "failures": []
+        },
+        {
+          "name": "center_left_3d_pond",
+          "passed": true,
+          "target_box_1x": [
+            44,
+            154,
+            740,
+            586
+          ],
+          "target_center_1x": [
+            392.0,
+            370.0
+          ],
+          "target_ar": 1.611,
+          "nb2_raw": {
+            "box": [
+              55,
+              138,
+              755,
+              585
+            ],
+            "width": 700,
+            "height": 447,
+            "cx": 405.0,
+            "cy": 361.5,
+            "ar": 1.566
+          },
+          "actual": {
+            "box": [
+              79,
+              138,
+              714,
+              585
+            ],
+            "width": 635,
+            "height": 447,
+            "cx": 396.5,
+            "cy": 361.5,
+            "ar": 1.421
+          },
+          "actual_box_1x": [
+            79,
+            138,
+            714,
+            585
+          ],
+          "cx_err_pt": 4.5,
+          "cy_err_pt": 8.5,
+          "ar_err_pct": 11.8,
+          "failures": []
+        },
+        {
+          "name": "bottom_4tab_dock",
+          "passed": true,
+          "target_box_1x": [
+            269,
+            605.0,
+            535,
+            650.0
+          ],
+          "target_center_1x": [
+            402.0,
+            627.5
+          ],
+          "target_ar": 5.911,
+          "nb2_raw": {
+            "box": [
+              287,
+              606,
+              533,
+              648
+            ],
+            "width": 246,
+            "height": 42,
+            "cx": 410.0,
+            "cy": 627.0,
+            "ar": 5.857
+          },
+          "actual": {
+            "box": [
+              269,
+              605,
+              535,
+              650
+            ],
+            "width": 266,
+            "height": 45,
+            "cx": 402.0,
+            "cy": 627.5,
+            "ar": 5.911
+          },
+          "actual_box_1x": [
+            269,
+            605,
+            535,
+            650
+          ],
+          "cx_err_pt": 0.0,
+          "cy_err_pt": 0.0,
+          "ar_err_pct": 0.0,
+          "failures": []
+        },
+        {
+          "name": "bottom_bait_plaque",
+          "passed": true,
+          "target_box_1x": [
+            570,
+            605.0,
+            792,
+            650.0
+          ],
+          "target_center_1x": [
+            681.0,
+            627.5
+          ],
+          "target_ar": 4.933,
+          "nb2_raw": {
+            "box": [
+              591,
+              606,
+              804,
+              649
+            ],
+            "width": 213,
+            "height": 43,
+            "cx": 697.5,
+            "cy": 627.5,
+            "ar": 4.953
+          },
+          "actual": {
+            "box": [
+              573,
+              604,
+              804,
+              651
+            ],
+            "width": 231,
+            "height": 47,
+            "cx": 688.5,
+            "cy": 627.5,
+            "ar": 4.915
+          },
+          "actual_box_1x": [
+            573,
+            604,
+            804,
+            651
+          ],
+          "cx_err_pt": 7.5,
+          "cy_err_pt": 0.0,
+          "ar_err_pct": 0.37,
+          "failures": []
+        },
+        {
+          "name": "right_silk_scroll",
+          "passed": true,
+          "target_box_1x": [
+            770,
+            104,
+            1086,
+            654
+          ],
+          "target_center_1x": [
+            928.0,
+            379.0
+          ],
+          "target_ar": 0.575,
+          "nb2_raw": {
+            "box": [
+              773,
+              112,
+              1079,
+              661
+            ],
+            "width": 306,
+            "height": 549,
+            "cx": 926.0,
+            "cy": 386.5,
+            "ar": 0.557
+          },
+          "actual": {
+            "box": [
+              769,
+              109,
+              1098,
+              653
+            ],
+            "width": 329,
+            "height": 544,
+            "cx": 933.5,
+            "cy": 381.0,
+            "ar": 0.605
+          },
+          "actual_box_1x": [
+            769,
+            109,
+            1098,
+            653
+          ],
+          "cx_err_pt": 5.5,
+          "cy_err_pt": 2.0,
+          "ar_err_pct": 5.3,
+          "failures": []
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "sheet": "/Users/lincoln/Develop/GitHub/AppStore/PondHeist-v6g-combined-overlay/build/nb2-overlay/nb2_true_overlay_sheet.png"
+}
