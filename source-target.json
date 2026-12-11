@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "feat/v6g-combined-nb2-overlay",
+  "branch": "main",
   "source_sha": "c485dccccf2eef0ee1354fa24e24979493aee0ef",
-  "note": "ci(pondheist): V6G final 40/40 visual-gate + 4/4 true NB2 overlay + 7-tier 3D vessels verification",
-  "updated_at": "2026-12-11T23:05:00Z"
+  "note": "release(pondheist): merge V6G (40/40 visual-gate + 4/4 true NB2 overlay + 7-tier 3D vessels) into main & ship TestFlight",
+  "updated_at": "2026-12-11T23:57:53Z"
 }
