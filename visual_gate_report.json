@@ -1,0 +1,3549 @@
+{
+  "schema_version": "1.0",
+  "project": "PondHeist",
+  "all_passed": true,
+  "passed_cases": 40,
+  "failed_cases": 0,
+  "total_cases": 40,
+  "passed_checks": 291,
+  "total_checks": 291,
+  "sheet": "visual_gate_sheet.png",
+  "summary_markdown": "visual_gate_summary.md",
+  "failed_summary": [],
+  "cases": [
+    {
+      "id": "screen_01",
+      "title": "01 · 养鱼主页 (V6D Unboxed 3/4 Celadon Home Pond Day Zen)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/01_home_pond_day_zen.png",
+      "expected": "docs/design_mockups/v6_baselines/01_home_pond_day_zen.png",
+      "passed": true,
+      "passed_checks": 13,
+      "total_checks": 13,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 0.9894,
+        "mae": 0.326,
+        "ghost_ratio": 0.0061,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 0.9894,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 0.326,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0061,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.top_left_gc_safe_zone.bg_leak_ratio": {
+          "value": 0.0014,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "roi.left_edge_clear_margin.bg_leak_ratio": {
+          "value": 0.0124,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "roi.top_right_status_plaques.luma_std": {
+          "value": 41.669,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.top_right_status_plaques.sobel_mean": {
+          "value": 9.22,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "roi.bottom_right_bait_dish.luma_std": {
+          "value": 58.526,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "roi.bottom_right_bait_dish.sobel_mean": {
+          "value": 8.089,
+          "threshold": ">= 2.5",
+          "passed": true
+        },
+        "roi.bottom_right_bait_dish.achromatic_hotspot_ratio": {
+          "value": 0.0004,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.luma_std": {
+          "value": 50.618,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.sobel_mean": {
+          "value": 7.066,
+          "threshold": ">= 2.5",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "top_left_gc_safe_zone",
+          "box": [
+            0,
+            0,
+            176,
+            176
+          ],
+          "bg_ref_box": [
+            16,
+            180,
+            168,
+            220
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 232.709,
+            "luma_std": 2.669,
+            "sobel_mean": 1.692,
+            "laplacian_var": 1.831,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0014,
+            "saas_pill_ratio": 0.0002,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "left_edge_clear_margin",
+          "box": [
+            0,
+            1300,
+            32,
+            1650
+          ],
+          "bg_ref_box": [
+            16,
+            180,
+            168,
+            220
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 231.18,
+            "luma_std": 3.825,
+            "sobel_mean": 1.875,
+            "laplacian_var": 2.752,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0124,
+            "saas_pill_ratio": 0.0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "top_right_status_plaques",
+          "box": [
+            200,
+            184,
+            756,
+            308
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 215.639,
+            "luma_std": 41.669,
+            "sobel_mean": 9.22,
+            "laplacian_var": 161.65,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0017,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_right_bait_dish",
+          "box": [
+            520,
+            1170,
+            756,
+            1370
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 190.781,
+            "luma_std": 58.526,
+            "sobel_mean": 8.089,
+            "laplacian_var": 96.185,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0004,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 1,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_centered_4tab_dock",
+          "box": [
+            70,
+            1450,
+            710,
+            1606
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 201.721,
+            "luma_std": 50.618,
+            "sobel_mean": 7.066,
+            "laplacian_var": 125.262,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0065,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_01.png"
+    },
+    {
+      "id": "screen_02",
+      "title": "02 · 锦池鱼藻谱 (V6D Compendium Silk Scroll & Artisan Celadon Dock)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/02_compendium_scroll.png",
+      "expected": "docs/design_mockups/v6_baselines/02_compendium_scroll.png",
+      "passed": true,
+      "passed_checks": 10,
+      "total_checks": 10,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "ghost_ratio": 0.0,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 1.0,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 0.0,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.top_left_gc_safe_zone.bg_leak_ratio": {
+          "value": 0.0009,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "roi.celadon_basin_header.luma_std": {
+          "value": 38.051,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "roi.celadon_basin_header.sobel_mean": {
+          "value": 10.292,
+          "threshold": ">= 3.0",
+          "passed": true
+        },
+        "roi.celadon_basin_header.achromatic_hotspot_ratio": {
+          "value": 0.0017,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.luma_std": {
+          "value": 50.253,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.sobel_mean": {
+          "value": 7.028,
+          "threshold": ">= 2.5",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "top_left_gc_safe_zone",
+          "box": [
+            0,
+            0,
+            176,
+            176
+          ],
+          "bg_ref_box": [
+            2,
+            240,
+            32,
+            520
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 232.709,
+            "luma_std": 2.669,
+            "sobel_mean": 1.692,
+            "laplacian_var": 1.831,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0009,
+            "saas_pill_ratio": 0.0008,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "celadon_basin_header",
+          "box": [
+            76,
+            200,
+            704,
+            540
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 171.577,
+            "luma_std": 38.051,
+            "sobel_mean": 10.292,
+            "laplacian_var": 130.985,
+            "dark_void_ratio": 0.0001,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0017,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_centered_4tab_dock",
+          "box": [
+            70,
+            1450,
+            710,
+            1606
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 202.329,
+            "luma_std": 50.253,
+            "sobel_mean": 7.028,
+            "laplacian_var": 127.055,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0061,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_02.png"
+    },
+    {
+      "id": "screen_03",
+      "title": "03 · 生态与七阶拓池 (V6D Isometric 3D Pond Filigree Cards & Gongbi Food Web)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/03_defense_and_chronicle.png",
+      "expected": "docs/design_mockups/v6_baselines/03_defense_and_chronicle.png",
+      "passed": true,
+      "passed_checks": 11,
+      "total_checks": 11,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "ghost_ratio": 0.0,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 1.0,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 0.0,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.top_left_gc_safe_zone.bg_leak_ratio": {
+          "value": 0.0006,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "roi.seven_tier_pond_cards.luma_std": {
+          "value": 47.096,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.seven_tier_pond_cards.sobel_mean": {
+          "value": 8.666,
+          "threshold": ">= 2.5",
+          "passed": true
+        },
+        "roi.four_layer_food_web.luma_std": {
+          "value": 35.803,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.four_layer_food_web.sobel_mean": {
+          "value": 7.249,
+          "threshold": ">= 2.5",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.luma_std": {
+          "value": 49.824,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.sobel_mean": {
+          "value": 7.031,
+          "threshold": ">= 2.5",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "top_left_gc_safe_zone",
+          "box": [
+            0,
+            0,
+            176,
+            176
+          ],
+          "bg_ref_box": [
+            2,
+            240,
+            32,
+            560
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 232.709,
+            "luma_std": 2.669,
+            "sobel_mean": 1.692,
+            "laplacian_var": 1.831,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0006,
+            "saas_pill_ratio": 0.0028,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "seven_tier_pond_cards",
+          "box": [
+            32,
+            320,
+            748,
+            760
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 209.521,
+            "luma_std": 47.096,
+            "sobel_mean": 8.666,
+            "laplacian_var": 138.648,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0009,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "four_layer_food_web",
+          "box": [
+            32,
+            780,
+            748,
+            1420
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 221.068,
+            "luma_std": 35.803,
+            "sobel_mean": 7.249,
+            "laplacian_var": 145.11,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.2473,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_centered_4tab_dock",
+          "box": [
+            70,
+            1450,
+            710,
+            1606
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 202.495,
+            "luma_std": 49.824,
+            "sobel_mean": 7.031,
+            "laplacian_var": 123.189,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0064,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_03.png"
+    },
+    {
+      "id": "screen_04",
+      "title": "04 · 江南夜巡图 (V6D Moonlit Jiangnan Canal Map)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/04_moonlit_canal_map.png",
+      "expected": "docs/design_mockups/v6_baselines/04_moonlit_canal_map.png",
+      "passed": true,
+      "passed_checks": 8,
+      "total_checks": 8,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 1.0,
+        "mae": 0.0,
+        "ghost_ratio": 0.0,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 1.0,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 0.0,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.canal_map_richness.sobel_mean": {
+          "value": 5.055,
+          "threshold": ">= 3.2",
+          "passed": true
+        },
+        "roi.canal_map_richness.luma_std": {
+          "value": 31.154,
+          "threshold": ">= 22.0",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.luma_std": {
+          "value": 39.652,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.bottom_centered_4tab_dock.sobel_mean": {
+          "value": 6.291,
+          "threshold": ">= 2.5",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "canal_map_richness",
+          "box": [
+            40,
+            220,
+            740,
+            1430
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 53.812,
+            "luma_std": 31.154,
+            "sobel_mean": 5.055,
+            "laplacian_var": 39.127,
+            "dark_void_ratio": 0.0134,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_centered_4tab_dock",
+          "box": [
+            70,
+            1450,
+            710,
+            1606
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 53.448,
+            "luma_std": 39.652,
+            "sobel_mean": 6.291,
+            "laplacian_var": 125.832,
+            "dark_void_ratio": 0.0013,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_04.png"
+    },
+    {
+      "id": "screen_05",
+      "title": "05 · 三步引导月夜垂钓 (V6D Full-Bleed Moonlit Pond & Cloud-Crowned Jade Console)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/05_sneak_raid_tension_hud.png",
+      "expected": "docs/design_mockups/v6_baselines/05_sneak_raid_tension_hud.png",
+      "passed": true,
+      "passed_checks": 10,
+      "total_checks": 10,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 0.9473,
+        "mae": 2.001,
+        "ghost_ratio": 0.0151,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 0.9473,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 2.001,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0151,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.top_left_gc_safe_zone.bg_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "roi.top_center_3step_stepper.luma_std": {
+          "value": 60.968,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.top_center_3step_stepper.sobel_mean": {
+          "value": 15.331,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "roi.bottom_horizontal_tension_console.luma_std": {
+          "value": 43.802,
+          "threshold": ">= 16.0",
+          "passed": true
+        },
+        "roi.bottom_horizontal_tension_console.sobel_mean": {
+          "value": 7.965,
+          "threshold": ">= 2.8",
+          "passed": true
+        },
+        "roi.bottom_horizontal_tension_console.achromatic_hotspot_ratio": {
+          "value": 0.0001,
+          "threshold": "<= 0.14",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "top_left_gc_safe_zone",
+          "box": [
+            0,
+            0,
+            176,
+            176
+          ],
+          "bg_ref_box": [
+            4,
+            1180,
+            30,
+            1340
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 26.937,
+            "luma_std": 0.855,
+            "sobel_mean": 0.406,
+            "laplacian_var": 0.232,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0,
+            "saas_pill_ratio": 0.0,
+            "ssim": 0.9938,
+            "mae": 0.369
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "top_center_3step_stepper",
+          "box": [
+            56,
+            290,
+            724,
+            372
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 79.449,
+            "luma_std": 60.968,
+            "sobel_mean": 15.331,
+            "laplacian_var": 278.95,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 0.9972,
+            "mae": 0.942
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_horizontal_tension_console",
+          "box": [
+            34,
+            950,
+            746,
+            1524
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 52.262,
+            "luma_std": 43.802,
+            "sobel_mean": 7.965,
+            "laplacian_var": 135.891,
+            "dark_void_ratio": 0.0108,
+            "pure_white_ratio": 0.0001,
+            "achromatic_hotspot_ratio": 0.0001,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 0.9645,
+            "mae": 1.271
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_05.png"
+    },
+    {
+      "id": "screen_06",
+      "title": "06 · 塘主警觉护塘反制符箓 (V6D Live Bust Counter Talismans)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/06_live_bust_counter.png",
+      "expected": "docs/design_mockups/v6_baselines/06_live_bust_counter.png",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 0.9524,
+        "mae": 1.932,
+        "ghost_ratio": 0.0149,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 0.9524,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 1.932,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0149,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.top_left_gc_safe_zone.bg_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "roi.live_bust_three_talismans.luma_std": {
+          "value": 38.962,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "roi.live_bust_three_talismans.sobel_mean": {
+          "value": 5.176,
+          "threshold": ">= 2.8",
+          "passed": true
+        },
+        "roi.bottom_horizontal_tension_console.luma_std": {
+          "value": 44.515,
+          "threshold": ">= 16.0",
+          "passed": true
+        },
+        "roi.bottom_horizontal_tension_console.sobel_mean": {
+          "value": 7.981,
+          "threshold": ">= 2.8",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "top_left_gc_safe_zone",
+          "box": [
+            0,
+            0,
+            176,
+            176
+          ],
+          "bg_ref_box": [
+            4,
+            1180,
+            30,
+            1340
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 26.937,
+            "luma_std": 0.855,
+            "sobel_mean": 0.406,
+            "laplacian_var": 0.232,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0,
+            "saas_pill_ratio": 0.0,
+            "ssim": 0.9938,
+            "mae": 0.369
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "live_bust_three_talismans",
+          "box": [
+            80,
+            600,
+            700,
+            930
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 52.485,
+            "luma_std": 38.962,
+            "sobel_mean": 5.176,
+            "laplacian_var": 55.861,
+            "dark_void_ratio": 0.0002,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 0.9089,
+            "mae": 3.8
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "bottom_horizontal_tension_console",
+          "box": [
+            34,
+            950,
+            746,
+            1524
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 52.999,
+            "luma_std": 44.515,
+            "sobel_mean": 7.981,
+            "laplacian_var": 139.236,
+            "dark_void_ratio": 0.0085,
+            "pure_white_ratio": 0.0001,
+            "achromatic_hotspot_ratio": 0.0001,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 0.9644,
+            "mae": 1.278
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_06.png"
+    },
+    {
+      "id": "screen_07",
+      "title": "07 · 宽屏水榭工作台 (V6D macOS / iPadOS Unboxed 3D Pond & Safe-Brocade Silk Scroll)",
+      "layer": "L1_v6d_screen_gate",
+      "mode": "overlay",
+      "preset": "ui-design-overlay",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/07_macos_ipad_wide_workbench.png",
+      "expected": "docs/design_mockups/v6_baselines/07_macos_ipad_wide_workbench.png",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "metrics": {
+        "width": 2240,
+        "height": 1480,
+        "ssim": 0.9934,
+        "mae": 0.32,
+        "ghost_ratio": 0.0057,
+        "masked_dynamic_ratio": 0.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "2240x1480",
+          "threshold": "== 2240x1480",
+          "passed": true
+        },
+        "ssim": {
+          "value": 0.9934,
+          "threshold": ">= 0.9",
+          "passed": true
+        },
+        "mae": {
+          "value": 0.32,
+          "threshold": "<= 2.8",
+          "passed": true
+        },
+        "ghost_ratio": {
+          "value": 0.0057,
+          "threshold": "<= 0.025",
+          "passed": true
+        },
+        "roi.top_left_gc_safe_zone.bg_leak_ratio": {
+          "value": 0.0002,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "roi.left_pond_bottom_dock_and_bait.luma_std": {
+          "value": 41.825,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.left_pond_bottom_dock_and_bait.sobel_mean": {
+          "value": 8.313,
+          "threshold": ">= 2.0",
+          "passed": true
+        },
+        "roi.right_scroll_drawer.luma_std": {
+          "value": 52.985,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "roi.right_scroll_drawer.sobel_mean": {
+          "value": 6.627,
+          "threshold": ">= 2.5",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "top_left_gc_safe_zone",
+          "box": [
+            0,
+            0,
+            176,
+            176
+          ],
+          "bg_ref_box": [
+            4,
+            240,
+            52,
+            620
+          ],
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 233.441,
+            "luma_std": 2.021,
+            "sobel_mean": 1.011,
+            "laplacian_var": 0.215,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "bg_leak_ratio": 0.0002,
+            "saas_pill_ratio": 0.0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "left_pond_bottom_dock_and_bait",
+          "box": [
+            520,
+            1196,
+            1600,
+            1316
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 215.653,
+            "luma_std": 41.825,
+            "sobel_mean": 8.313,
+            "laplacian_var": 120.12,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0028,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "right_scroll_drawer",
+          "box": [
+            1530,
+            180,
+            2180,
+            1336
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 206.643,
+            "luma_std": 52.985,
+            "sobel_mean": 6.627,
+            "laplacian_var": 117.857,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0003,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0,
+            "ssim": 1.0,
+            "mae": 0.0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/screen_07.png"
+    },
+    {
+      "id": "screen_01_metal_cpu_parity",
+      "title": "L2 · Metal 4x-MSAA vs CPU Offscreen Render Parity",
+      "layer": "L2_parity",
+      "mode": "triptych",
+      "preset": "metal-cpu-parity",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/01_home_pond_day_zen.png",
+      "expected": "/Users/runner/work/_temp/ui-snapshots/01_cpu_parity.png",
+      "passed": true,
+      "passed_checks": 3,
+      "total_checks": 3,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "ssim": 0.9311,
+        "mae": 5.838,
+        "max_abs_diff": 189.0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "ssim": {
+          "value": 0.9311,
+          "threshold": ">= 0.8",
+          "passed": true
+        },
+        "mae": {
+          "value": 5.838,
+          "threshold": "<= 24.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_01_metal_cpu_parity.png"
+    },
+    {
+      "id": "screen_01_optical_audit",
+      "title": "L3 · 01 昼池光学与画面健康度审计",
+      "layer": "L3_screen_audit",
+      "mode": "audit",
+      "preset": "screen-optical-audit",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/01_home_pond_day_zen.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "fg_ratio": 1.0,
+        "luma_mean": 204.339,
+        "luma_std": 45.02,
+        "sobel_mean": 4.593,
+        "laplacian_var": 49.282,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.001,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "luma_std": {
+          "value": 45.02,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 4.593,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "dark_void_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "flat_solid_rows": {
+          "value": 0,
+          "threshold": "<= 0.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_01_optical_audit.png"
+    },
+    {
+      "id": "screen_05_optical_audit",
+      "title": "L3 · 05 夜池光学与画面健康度审计",
+      "layer": "L3_screen_audit",
+      "mode": "audit",
+      "preset": "screen-optical-audit",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/05_sneak_raid_tension_hud.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "fg_ratio": 1.0,
+        "luma_mean": 42.715,
+        "luma_std": 34.937,
+        "sobel_mean": 4.707,
+        "laplacian_var": 72.387,
+        "dark_void_ratio": 0.0034,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "780x1688",
+          "threshold": "== 780x1688",
+          "passed": true
+        },
+        "luma_std": {
+          "value": 34.937,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 4.707,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "dark_void_ratio": {
+          "value": 0.0034,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "flat_solid_rows": {
+          "value": 0,
+          "threshold": "<= 0.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_05_optical_audit.png"
+    },
+    {
+      "id": "screen_07_optical_audit",
+      "title": "L3 · 07 宽屏水榭光学与画面健康度审计",
+      "layer": "L3_screen_audit",
+      "mode": "audit",
+      "preset": "screen-optical-audit",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/07_macos_ipad_wide_workbench.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 2240,
+        "height": 1480,
+        "fg_ratio": 1.0,
+        "luma_mean": 199.349,
+        "luma_std": 56.579,
+        "sobel_mean": 4.576,
+        "laplacian_var": 60.383,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0072,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "2240x1480",
+          "threshold": "== 2240x1480",
+          "passed": true
+        },
+        "luma_std": {
+          "value": 56.579,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 4.576,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "dark_void_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "flat_solid_rows": {
+          "value": 0,
+          "threshold": "<= 0.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_07_optical_audit.png"
+    },
+    {
+      "id": "ui_cinnabar_seal_stamp",
+      "title": "L4 · 宋式朱砂印泥方章 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_cinnabar_seal_stamp.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "fg_ratio": 0.7202,
+        "luma_mean": 86.016,
+        "luma_std": 33.853,
+        "sobel_mean": 16.133,
+        "laplacian_var": 248.912,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 33.853,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 16.133,
+          "threshold": ">= 2.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 248.912,
+          "threshold": ">= 5.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_cinnabar_seal_stamp.png"
+    },
+    {
+      "id": "ui_scroll_silk_body",
+      "title": "L4 · 桑皮熟宣绫锦立轴底图 (Full-Bleed Backdrop QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "backdrop-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_scroll_silk_body.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 5,
+      "total_checks": 5,
+      "metrics": {
+        "width": 720,
+        "height": 960,
+        "fg_ratio": 1.0,
+        "luma_mean": 193.866,
+        "luma_std": 28.322,
+        "sobel_mean": 8.005,
+        "laplacian_var": 173.503,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 28.322,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 8.005,
+          "threshold": ">= 2.5",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 173.503,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_scroll_silk_body.png"
+    },
+    {
+      "id": "ui_courtyard_defense_stage",
+      "title": "L4 · 池畔四象庭院舞台图 (Full-Width Stage Backdrop QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "backdrop-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_courtyard_defense_stage.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 724,
+        "height": 520,
+        "fg_ratio": 0.5532,
+        "luma_mean": 112.274,
+        "luma_std": 43.258,
+        "sobel_mean": 4.802,
+        "laplacian_var": 29.247,
+        "dark_void_ratio": 0.0006,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0001,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0419,
+        "flat_solid_rows": 2
+      },
+      "checks": {
+        "luma_std": {
+          "value": 43.258,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 4.802,
+          "threshold": ">= 3.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 29.247,
+          "threshold": ">= 10.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0001,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "roi.left_otter_decoy_half.luma_std": {
+          "value": 34.611,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.left_otter_decoy_half.sobel_mean": {
+          "value": 5.799,
+          "threshold": ">= 2.5",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "left_otter_decoy_half",
+          "box": [
+            16,
+            40,
+            360,
+            390
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 0.6828,
+            "luma_mean": 126.043,
+            "luma_std": 34.611,
+            "sobel_mean": 5.799,
+            "laplacian_var": 38.708,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 0.3967,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/ui_courtyard_defense_stage.png"
+    },
+    {
+      "id": "ui_jiangnan_night_canal_map",
+      "title": "L4 · 江南月夜水墨设色河道全图 (Full-Bleed Backdrop QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "backdrop-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_jiangnan_night_canal_map.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 5,
+      "total_checks": 5,
+      "metrics": {
+        "width": 780,
+        "height": 1688,
+        "fg_ratio": 1.0,
+        "luma_mean": 48.903,
+        "luma_std": 24.379,
+        "sobel_mean": 3.779,
+        "laplacian_var": 16.825,
+        "dark_void_ratio": 0.0122,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 24.379,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 3.779,
+          "threshold": ">= 3.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 16.825,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_jiangnan_night_canal_map.png"
+    },
+    {
+      "id": "ui_celadon_bait_dish",
+      "title": "L4 · 汝窑莲瓣青瓷食盂 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_celadon_bait_dish.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 280,
+        "height": 240,
+        "fg_ratio": 0.5574,
+        "luma_mean": 123.462,
+        "luma_std": 54.995,
+        "sobel_mean": 11.793,
+        "laplacian_var": 95.379,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0044,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 15
+      },
+      "checks": {
+        "luma_std": {
+          "value": 54.995,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 11.793,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 95.379,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0044,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_celadon_bait_dish.png"
+    },
+    {
+      "id": "ui_carved_jade_crescent",
+      "title": "L4 · 雕花半透青玉弦月槽 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_carved_jade_crescent.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 200,
+        "height": 500,
+        "fg_ratio": 0.1789,
+        "luma_mean": 80.522,
+        "luma_std": 60.103,
+        "sobel_mean": 10.054,
+        "laplacian_var": 102.95,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0112,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 12
+      },
+      "checks": {
+        "luma_std": {
+          "value": 60.103,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 10.054,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 102.95,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0112,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_carved_jade_crescent.png"
+    },
+    {
+      "id": "ui_bamboo_brass_reel",
+      "title": "L4 · 古铜竹节缠丝绕线轮 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_bamboo_brass_reel.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 216,
+        "height": 216,
+        "fg_ratio": 0.6653,
+        "luma_mean": 78.962,
+        "luma_std": 47.611,
+        "sobel_mean": 10.893,
+        "laplacian_var": 215.117,
+        "dark_void_ratio": 0.0025,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 15
+      },
+      "checks": {
+        "luma_std": {
+          "value": 47.611,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 10.893,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 215.117,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_bamboo_brass_reel.png"
+    },
+    {
+      "id": "ui_talisman_slap",
+      "title": "L4 · 红丝绦木刻「拍水」令签 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_talisman_slap.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 10,
+      "total_checks": 10,
+      "metrics": {
+        "width": 164,
+        "height": 252,
+        "fg_ratio": 0.5249,
+        "luma_mean": 57.613,
+        "luma_std": 30.731,
+        "sobel_mean": 7.911,
+        "laplacian_var": 82.906,
+        "dark_void_ratio": 0.0019,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0326,
+        "flat_solid_rows": 6
+      },
+      "checks": {
+        "luma_std": {
+          "value": 30.731,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 7.911,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 82.906,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0326,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "roi.medallion_center.luma_std": {
+          "value": 34.407,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "roi.medallion_center.sobel_mean": {
+          "value": 12.451,
+          "threshold": ">= 3.0",
+          "passed": true
+        },
+        "roi.plaque_inscription.luma_std": {
+          "value": 21.372,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.plaque_inscription.sobel_mean": {
+          "value": 6.906,
+          "threshold": ">= 3.2",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "medallion_center",
+          "box": [
+            66,
+            78,
+            98,
+            104
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 67.405,
+            "luma_std": 34.407,
+            "sobel_mean": 12.451,
+            "laplacian_var": 144.923,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "plaque_inscription",
+          "box": [
+            44,
+            112,
+            120,
+            186
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 66.68,
+            "luma_std": 21.372,
+            "sobel_mean": 6.906,
+            "laplacian_var": 75.955,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/ui_talisman_slap.png"
+    },
+    {
+      "id": "ui_talisman_otter",
+      "title": "L4 · 青玉铜哨「唤獭」令签 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_talisman_otter.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 10,
+      "total_checks": 10,
+      "metrics": {
+        "width": 164,
+        "height": 252,
+        "fg_ratio": 0.5248,
+        "luma_mean": 76.764,
+        "luma_std": 36.129,
+        "sobel_mean": 7.605,
+        "laplacian_var": 78.857,
+        "dark_void_ratio": 0.0019,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0314,
+        "flat_solid_rows": 6
+      },
+      "checks": {
+        "luma_std": {
+          "value": 36.129,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 7.605,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 78.857,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0314,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "roi.medallion_center.luma_std": {
+          "value": 29.135,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "roi.medallion_center.sobel_mean": {
+          "value": 12.364,
+          "threshold": ">= 3.0",
+          "passed": true
+        },
+        "roi.plaque_inscription.luma_std": {
+          "value": 17.044,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.plaque_inscription.sobel_mean": {
+          "value": 6.642,
+          "threshold": ">= 3.2",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "medallion_center",
+          "box": [
+            66,
+            78,
+            98,
+            104
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 84.779,
+            "luma_std": 29.135,
+            "sobel_mean": 12.364,
+            "laplacian_var": 129.458,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "plaque_inscription",
+          "box": [
+            44,
+            112,
+            120,
+            186
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 95.961,
+            "luma_std": 17.044,
+            "sobel_mean": 6.642,
+            "laplacian_var": 87.599,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/ui_talisman_otter.png"
+    },
+    {
+      "id": "ui_talisman_bait",
+      "title": "L4 · 乌木嵌玉「迷饵」令签 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_talisman_bait.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 10,
+      "total_checks": 10,
+      "metrics": {
+        "width": 164,
+        "height": 252,
+        "fg_ratio": 0.5248,
+        "luma_mean": 53.043,
+        "luma_std": 32.47,
+        "sobel_mean": 7.425,
+        "laplacian_var": 80.28,
+        "dark_void_ratio": 0.0024,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0314,
+        "flat_solid_rows": 6
+      },
+      "checks": {
+        "luma_std": {
+          "value": 32.47,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 7.425,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 80.28,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0314,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "roi.medallion_center.luma_std": {
+          "value": 23.053,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "roi.medallion_center.sobel_mean": {
+          "value": 6.647,
+          "threshold": ">= 3.0",
+          "passed": true
+        },
+        "roi.plaque_inscription.luma_std": {
+          "value": 25.686,
+          "threshold": ">= 12.0",
+          "passed": true
+        },
+        "roi.plaque_inscription.sobel_mean": {
+          "value": 7.971,
+          "threshold": ">= 3.2",
+          "passed": true
+        }
+      },
+      "rois": [
+        {
+          "name": "medallion_center",
+          "box": [
+            66,
+            78,
+            98,
+            104
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 98.791,
+            "luma_std": 23.053,
+            "sobel_mean": 6.647,
+            "laplacian_var": 32.638,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        },
+        {
+          "name": "plaque_inscription",
+          "box": [
+            44,
+            112,
+            120,
+            186
+          ],
+          "bg_ref_box": null,
+          "passed": true,
+          "metrics": {
+            "fg_ratio": 1.0,
+            "luma_mean": 54.468,
+            "luma_std": 25.686,
+            "sobel_mean": 7.971,
+            "laplacian_var": 119.721,
+            "dark_void_ratio": 0.0,
+            "pure_white_ratio": 0.0,
+            "achromatic_hotspot_ratio": 0.0,
+            "magenta_leak_ratio": 0.0,
+            "border_touch_ratio": 1.0,
+            "flat_solid_rows": 0
+          },
+          "failed_checks": []
+        }
+      ],
+      "failed_checks": [],
+      "panel": "cases/ui_talisman_bait.png"
+    },
+    {
+      "id": "ui_v6_plaque_celadon_bracket",
+      "title": "L4 · V6D 如意云头青瓷象牙牌位 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_plaque_celadon_bracket.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 440,
+        "height": 96,
+        "fg_ratio": 0.8857,
+        "luma_mean": 213.971,
+        "luma_std": 40.132,
+        "sobel_mean": 7.749,
+        "laplacian_var": 67.154,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0245,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 40.132,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 7.749,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 67.154,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0245,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_plaque_celadon_bracket.png"
+    },
+    {
+      "id": "ui_v6_coin_badge_bronze",
+      "title": "L4 · V6D 古铜方孔钱雕花牌 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_coin_badge_bronze.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 420,
+        "height": 135,
+        "fg_ratio": 0.7016,
+        "luma_mean": 175.323,
+        "luma_std": 62.286,
+        "sobel_mean": 13.986,
+        "laplacian_var": 159.972,
+        "dark_void_ratio": 0.0008,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 62.286,
+          "threshold": ">= 30.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 13.986,
+          "threshold": ">= 6.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 159.972,
+          "threshold": ">= 40.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_coin_badge_bronze.png"
+    },
+    {
+      "id": "ui_v6_bait_pill_bronze",
+      "title": "L4 · V6D 食钵浮雕古铜投饵牌 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_bait_pill_bronze.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 420,
+        "height": 115,
+        "fg_ratio": 0.7859,
+        "luma_mean": 85.933,
+        "luma_std": 30.392,
+        "sobel_mean": 9.999,
+        "laplacian_var": 64.554,
+        "dark_void_ratio": 0.0013,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 30.392,
+          "threshold": ">= 18.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 9.999,
+          "threshold": ">= 5.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 64.554,
+          "threshold": ">= 25.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_bait_pill_bronze.png"
+    },
+    {
+      "id": "ui_v6_dock_bar_celadon",
+      "title": "L4 · V6D 步步锦如意云角汝窑底栏 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_dock_bar_celadon.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 648,
+        "height": 160,
+        "fg_ratio": 0.9064,
+        "luma_mean": 219.467,
+        "luma_std": 34.938,
+        "sobel_mean": 4.972,
+        "laplacian_var": 34.447,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0148,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 34.938,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 4.972,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 34.447,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0148,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_dock_bar_celadon.png"
+    },
+    {
+      "id": "ui_v6_card_filigree_active",
+      "title": "L4 · V6D 开片青瓷描金角激活水域卡 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_card_filigree_active.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 354,
+        "height": 520,
+        "fg_ratio": 0.9287,
+        "luma_mean": 225.189,
+        "luma_std": 26.027,
+        "sobel_mean": 3.133,
+        "laplacian_var": 32.008,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0002,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 26.027,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 3.133,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 32.008,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0002,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_card_filigree_active.png"
+    },
+    {
+      "id": "ui_v6_card_filigree_ivory",
+      "title": "L4 · V6D 宣纸描金角水域卡 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_card_filigree_ivory.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 346,
+        "height": 520,
+        "fg_ratio": 0.9204,
+        "luma_mean": 229.142,
+        "luma_std": 16.606,
+        "sobel_mean": 2.542,
+        "laplacian_var": 25.737,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 16.606,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 2.542,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 25.737,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_card_filigree_ivory.png"
+    },
+    {
+      "id": "ui_v6_pond_thumb_02_courtyard",
+      "title": "L4 · V6D Ⅱ阶锦庭广池等距微缩图 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_pond_thumb_02_courtyard.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 360,
+        "height": 335,
+        "fg_ratio": 0.4733,
+        "luma_mean": 140.825,
+        "luma_std": 42.2,
+        "sobel_mean": 11.987,
+        "laplacian_var": 96.685,
+        "dark_void_ratio": 0.0002,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0028,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 42.2,
+          "threshold": ">= 25.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 11.987,
+          "threshold": ">= 6.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 96.685,
+          "threshold": ">= 40.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0028,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_pond_thumb_02_courtyard.png"
+    },
+    {
+      "id": "ui_v6_pond_thumb_03_stream",
+      "title": "L4 · V6D Ⅲ阶江南清溪等距微缩图 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_pond_thumb_03_stream.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 360,
+        "height": 351,
+        "fg_ratio": 0.5393,
+        "luma_mean": 98.556,
+        "luma_std": 39.836,
+        "sobel_mean": 12.081,
+        "laplacian_var": 122.571,
+        "dark_void_ratio": 0.0016,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0033,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 39.836,
+          "threshold": ">= 25.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 12.081,
+          "threshold": ">= 6.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 122.571,
+          "threshold": ">= 40.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0033,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_pond_thumb_03_stream.png"
+    },
+    {
+      "id": "ui_v6_eco_predator_snakehead",
+      "title": "L4 · V6D 玄鳞乌鳢工笔插画 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_eco_predator_snakehead.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 340,
+        "height": 116,
+        "fg_ratio": 0.5056,
+        "luma_mean": 124.243,
+        "luma_std": 46.753,
+        "sobel_mean": 19.482,
+        "laplacian_var": 280.19,
+        "dark_void_ratio": 0.0009,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 46.753,
+          "threshold": ">= 25.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 19.482,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 280.19,
+          "threshold": ">= 50.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_eco_predator_snakehead.png"
+    },
+    {
+      "id": "ui_v6_eco_minnow_shoal",
+      "title": "L4 · V6D 江南溪鳉小鱼饵群工笔图 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_eco_minnow_shoal.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 340,
+        "height": 178,
+        "fg_ratio": 0.3004,
+        "luma_mean": 175.016,
+        "luma_std": 40.938,
+        "sobel_mean": 19.745,
+        "laplacian_var": 269.184,
+        "dark_void_ratio": 0.001,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0113,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 40.938,
+          "threshold": ">= 25.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 19.745,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 269.184,
+          "threshold": ">= 50.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0113,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_eco_minnow_shoal.png"
+    },
+    {
+      "id": "ui_v6_eco_flora_spring",
+      "title": "L4 · V6D 底层水草活泉工笔图 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_eco_flora_spring.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 215,
+        "height": 280,
+        "fg_ratio": 0.4147,
+        "luma_mean": 129.66,
+        "luma_std": 45.581,
+        "sobel_mean": 23.752,
+        "laplacian_var": 370.863,
+        "dark_void_ratio": 0.0018,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0079,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 45.581,
+          "threshold": ">= 25.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 23.752,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 370.863,
+          "threshold": ">= 50.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0079,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.06",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_eco_flora_spring.png"
+    },
+    {
+      "id": "ui_v6_raid_console_frame",
+      "title": "L4 · V6D 云拱上檐双金线墨玉张力控制台 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_raid_console_frame.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 712,
+        "height": 336,
+        "fg_ratio": 0.8986,
+        "luma_mean": 32.454,
+        "luma_std": 23.258,
+        "sobel_mean": 4.356,
+        "laplacian_var": 41.519,
+        "dark_void_ratio": 0.0182,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 23.258,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 4.356,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 41.519,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_raid_console_frame.png"
+    },
+    {
+      "id": "ui_v6_raid_title_plaque",
+      "title": "L4 · V6D 墨玉描金云纹横牌 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_raid_title_plaque.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 480,
+        "height": 104,
+        "fg_ratio": 0.7948,
+        "luma_mean": 50.879,
+        "luma_std": 33.62,
+        "sobel_mean": 9.307,
+        "laplacian_var": 79.423,
+        "dark_void_ratio": 0.0762,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 33.62,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 9.307,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 79.423,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_raid_title_plaque.png"
+    },
+    {
+      "id": "ui_v6_raid_btn_jade",
+      "title": "L4 · V6D 翠玉描金操作按钮底板 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_raid_btn_jade.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 320,
+        "height": 108,
+        "fg_ratio": 0.7672,
+        "luma_mean": 98.964,
+        "luma_std": 35.411,
+        "sobel_mean": 8.369,
+        "laplacian_var": 78.565,
+        "dark_void_ratio": 0.0782,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 35.411,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 8.369,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 78.565,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_raid_btn_jade.png"
+    },
+    {
+      "id": "ui_v6_raid_btn_crimson",
+      "title": "L4 · V6D 朱砂描金操作按钮底板 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/ArtUI/ui_v6_raid_btn_crimson.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "metrics": {
+        "width": 320,
+        "height": 108,
+        "fg_ratio": 0.7672,
+        "luma_mean": 81.504,
+        "luma_std": 33.361,
+        "sobel_mean": 8.638,
+        "laplacian_var": 77.768,
+        "dark_void_ratio": 0.0782,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 33.361,
+          "threshold": ">= 14.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 8.638,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 77.768,
+          "threshold": ">= 8.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.04",
+          "passed": true
+        },
+        "magenta_leak_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.005",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/ui_v6_raid_btn_crimson.png"
+    },
+    {
+      "id": "screen_08_desktop_home_audit",
+      "title": "L3 · 08 桌面 1440x900 荷池水榭宽屏工作台光学健康度审计",
+      "layer": "L3_screen_audit",
+      "mode": "audit",
+      "preset": "screen-optical-audit",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/08_desktop_1440_home_workbench.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 2880,
+        "height": 1800,
+        "fg_ratio": 1.0,
+        "luma_mean": 201.052,
+        "luma_std": 55.748,
+        "sobel_mean": 3.88,
+        "laplacian_var": 38.8,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0067,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "2880x1800",
+          "threshold": "== 2880x1800",
+          "passed": true
+        },
+        "luma_std": {
+          "value": 55.748,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 3.88,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "dark_void_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "flat_solid_rows": {
+          "value": 0,
+          "threshold": "<= 0.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_08_desktop_home_audit.png"
+    },
+    {
+      "id": "screen_09_desktop_raid_audit",
+      "title": "L3 · 09 桌面 1440x900 月夜潜钓与抓包令签光学健康度审计",
+      "layer": "L3_screen_audit",
+      "mode": "audit",
+      "preset": "screen-optical-audit",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/09_desktop_1440_night_raid.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 2880,
+        "height": 1800,
+        "fg_ratio": 1.0,
+        "luma_mean": 44.86,
+        "luma_std": 31.569,
+        "sobel_mean": 2.576,
+        "laplacian_var": 24.253,
+        "dark_void_ratio": 0.0019,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "2880x1800",
+          "threshold": "== 2880x1800",
+          "passed": true
+        },
+        "luma_std": {
+          "value": 31.569,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 2.576,
+          "threshold": ">= 1.8",
+          "passed": true
+        },
+        "dark_void_ratio": {
+          "value": 0.0019,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "flat_solid_rows": {
+          "value": 0,
+          "threshold": "<= 0.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_09_desktop_raid_audit.png"
+    },
+    {
+      "id": "screen_10_desktop_compendium_audit",
+      "title": "L3 · 10 桌面 1440x900 锦鲤鱼谱全谱立轴光学健康度审计",
+      "layer": "L3_screen_audit",
+      "mode": "audit",
+      "preset": "screen-optical-audit",
+      "actual": "/Users/runner/work/_temp/ui-snapshots/10_desktop_1440_compendium.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 2880,
+        "height": 1800,
+        "fg_ratio": 1.0,
+        "luma_mean": 202.807,
+        "luma_std": 52.816,
+        "sobel_mean": 3.983,
+        "laplacian_var": 40.11,
+        "dark_void_ratio": 0.0,
+        "pure_white_ratio": 0.0,
+        "achromatic_hotspot_ratio": 0.0067,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 1.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "dimensions": {
+          "value": "2880x1800",
+          "threshold": "== 2880x1800",
+          "passed": true
+        },
+        "luma_std": {
+          "value": 52.816,
+          "threshold": ">= 15.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 3.983,
+          "threshold": ">= 2.2",
+          "passed": true
+        },
+        "dark_void_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.15",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.08",
+          "passed": true
+        },
+        "flat_solid_rows": {
+          "value": 0,
+          "threshold": "<= 0.0",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/screen_10_desktop_compendium_audit.png"
+    },
+    {
+      "id": "app_icon_macos_1024",
+      "title": "L4 · 宋瓷双鲤戏荷 AppIcon 1024px 超椭圆高光质检 (Cutout Sprite QA)",
+      "layer": "L4_asset_audit",
+      "mode": "audit",
+      "preset": "3d-asset-qa",
+      "actual": "App/Sources/PondHeist/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png",
+      "expected": null,
+      "passed": true,
+      "passed_checks": 6,
+      "total_checks": 6,
+      "metrics": {
+        "width": 1024,
+        "height": 1024,
+        "fg_ratio": 0.6578,
+        "luma_mean": 137.456,
+        "luma_std": 58.573,
+        "sobel_mean": 5.399,
+        "laplacian_var": 61.052,
+        "dark_void_ratio": 0.0634,
+        "pure_white_ratio": 0.0002,
+        "achromatic_hotspot_ratio": 0.0007,
+        "magenta_leak_ratio": 0.0,
+        "border_touch_ratio": 0.0,
+        "flat_solid_rows": 0
+      },
+      "checks": {
+        "luma_std": {
+          "value": 58.573,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "sobel_mean": {
+          "value": 5.399,
+          "threshold": ">= 4.0",
+          "passed": true
+        },
+        "laplacian_var": {
+          "value": 61.052,
+          "threshold": ">= 20.0",
+          "passed": true
+        },
+        "achromatic_hotspot_ratio": {
+          "value": 0.0007,
+          "threshold": "<= 0.12",
+          "passed": true
+        },
+        "pure_white_ratio": {
+          "value": 0.0002,
+          "threshold": "<= 0.05",
+          "passed": true
+        },
+        "border_touch_ratio": {
+          "value": 0.0,
+          "threshold": "<= 0.02",
+          "passed": true
+        }
+      },
+      "rois": [],
+      "failed_checks": [],
+      "panel": "cases/app_icon_macos_1024.png"
+    }
+  ]
+}
