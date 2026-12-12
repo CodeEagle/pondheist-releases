@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "d7c5c4fcbcc8e328ad835e5cf37591b9274b84fc",
-  "note": "release(pondheist): merge V6H P0 hotfix (unified 3D purple-bamboo fishing rig, live 3D koi bite/duel loop & iOS 60fps Metal/TCA perf) into main & ship TestFlight",
-  "updated_at": "2026-12-12T04:50:00Z"
+  "source_sha": "be5ed8d3a1ccb114792bf4fc2c2f94df07f37982",
+  "note": "release(pondheist): V6H P0 hotfix (unified 3D purple-bamboo fishing rig, live 3D koi bite/duel loop & iOS 60fps Metal/TCA perf) on main & ship TestFlight",
+  "updated_at": "2026-12-12T05:00:18Z"
 }
