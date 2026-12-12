@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "main",
-  "source_sha": "c485dccccf2eef0ee1354fa24e24979493aee0ef",
-  "note": "release(pondheist): merge V6G (40/40 visual-gate + 4/4 true NB2 overlay + 7-tier 3D vessels) into main & ship TestFlight",
-  "updated_at": "2026-12-11T23:57:53Z"
+  "branch": "fix/v6h-fishing-rig-and-60fps",
+  "source_sha": "d7c5c4fcbcc8e328ad835e5cf37591b9274b84fc",
+  "note": "ci(pondheist): verify V6H P0 hotfix (unified 3D purple-bamboo fishing rig, live 3D koi bite/duel loop & iOS 60fps Metal/TCA perf) on fix/v6h-fishing-rig-and-60fps",
+  "updated_at": "2026-12-12T02:02:00Z"
 }
