@@ -1,9 +1,7 @@
 name: PondHeist TestFlight Release (Fastlane)
 
 on:
-  push:
-    tags:
-      - "tf-v*"
+  # 不再由 tf-v* 标签触发：标签与 Source CI 同时推送会把同一提交重复上传为两个构建，且标签路径会绕过 Source CI 门禁。
   # 自动 TestFlight：Source CI 在 main 上（由 source-target.json 推送触发）全绿后，自动将同一提交打包上传 iOS TestFlight。
   workflow_run:
     workflows: ["PondHeist Source CI"]
@@ -141,7 +139,7 @@ jobs:
             fi
           else
             action="${INPUT_ACTION:-beta}"
-            # 手动运行沿用所选平台；tf-v* 标签推送没有输入，默认只上传 iOS。
+            # 手动运行沿用所选平台；无输入时默认只上传 iOS。
             platforms="${INPUT_PLATFORMS:-ios}"
             dry_run="${INPUT_DRY_RUN:-false}"
             if [[ "${INPUT_SYNC_TESTERS:-false}" == "true" ]]; then skip_group_sync=0; else skip_group_sync=1; fi
