@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "main",
-  "source_sha": "be5ed8d3a1ccb114792bf4fc2c2f94df07f37982",
-  "note": "release(pondheist): V6H P0 hotfix (unified 3D purple-bamboo fishing rig, live 3D koi bite/duel loop & iOS 60fps Metal/TCA perf) on main & ship TestFlight",
-  "updated_at": "2026-12-12T05:00:18Z"
+  "branch": "feat/v6j-macro-koi-studio",
+  "source_sha": "6a319cae66032b02c611d7ae45a19d9e43abf3ce",
+  "note": "ci(pondheist): verify V6J.6 natural torus fish lips, closed-corner breathing gape & taxonomic mouth clefts on feat/v6j-macro-koi-studio",
+  "updated_at": "2026-12-18T16:39:03Z"
 }
