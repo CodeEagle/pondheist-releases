@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "stage": "all_gates_green",
+  "source_sha": "46c3519f4df2e9e3f812578ce57f904577e09b26",
+  "run_url": "https://github.com/CodeEagle/pondheist-releases/actions/runs/50474365152",
+  "gates": [
+    "pure_tca_ui_audit",
+    "koipondkit_tests",
+    "pondheist_tca_tests",
+    "xcodebuild_macos_arm64_release",
+    "xcodebuild_ios_simulator_release",
+    "xcodebuild_tvos_simulator_release",
+    "xcodebuild_visionos_simulator_release"
+  ]
+}
