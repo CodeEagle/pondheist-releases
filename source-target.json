@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "b203d8c88ba8465e541e3577791e3bd2b9ac7516",
-  "note": "ci(pondheist): verify V6J.8 final all-123-species macro anatomy, Mahi-mahi rayed crest, Sturgeon posterior dorsal & 123-species studio pills",
-  "updated_at": "2026-12-19T06:24:34Z"
+  "source_sha": "1ee16ddd68262e443671c38612840bc442958ea7",
+  "note": "fix(v6n): prevent Metal background commit crash, overhaul full-bleed living waterfall/water refraction/32-fish shadows/Beer-Lambert submersion & clear Game Center banner",
+  "updated_at": "2026-12-19T09:15:31Z"
 }
