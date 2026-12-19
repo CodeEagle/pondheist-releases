@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "1ee16ddd68262e443671c38612840bc442958ea7",
+  "source_sha": "46c3519f4df2e9e3f812578ce57f904577e09b26",
   "note": "fix(v6n): prevent Metal background commit crash, overhaul full-bleed living waterfall/water refraction/32-fish shadows/Beer-Lambert submersion & clear Game Center banner",
-  "updated_at": "2026-12-19T09:15:31Z"
+  "updated_at": "2026-12-19T10:07:10Z"
 }
