@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "46c3519f4df2e9e3f812578ce57f904577e09b26",
-  "note": "fix(v6n): prevent Metal background commit crash, overhaul full-bleed living waterfall/water refraction/32-fish shadows/Beer-Lambert submersion & clear Game Center banner",
-  "updated_at": "2026-12-19T10:07:10Z"
+  "source_sha": "10c338714bd855f0e8e907ce25994f9402e64dad",
+  "note": "feat(v7e): lossless 4-track integration (V7-A ecosystem/defense + V7-B canal/raid + V7-C compendium/lineage/bonds + V7-D home/studio album) on V6N main",
+  "updated_at": "2026-12-20T13:31:44Z"
 }
