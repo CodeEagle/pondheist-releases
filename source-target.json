@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "10c338714bd855f0e8e907ce25994f9402e64dad",
-  "note": "feat(v7e): lossless 4-track integration (V7-A ecosystem/defense + V7-B canal/raid + V7-C compendium/lineage/bonds + V7-D home/studio album) on V6N main",
-  "updated_at": "2026-12-20T13:31:44Z"
+  "source_sha": "a85a96a870f9c59524accd6a07446e182186e86e",
+  "note": "fix(release): V7-E 4-track integration + split SwiftUI shape overlay chains in MacroKoiPhotoStudioView & NeighborMapAndRaidHUDView for Release -O type-checking",
+  "updated_at": "2026-12-20T17:16:21Z"
 }
