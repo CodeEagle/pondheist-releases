@@ -738,6 +738,7 @@ jobs:
           tail -n 20 "$RUNNER_TEMP/xcodebuild-tvos.log"
 
           echo "=== [4/4] Building visionOS 2.0+ arm64 Release App ==="
+          VISION_BUILT=0
           if [[ "$(uname -m)" == "arm64" ]]; then
             VISION_SDK="xrsimulator"
             VISION_DEST="generic/platform=visionOS Simulator"
@@ -745,22 +746,27 @@ jobs:
             VISION_SDK="xros"
             VISION_DEST="generic/platform=visionOS"
           fi
-          if ! xcodebuild \
-            -project PondHeist.xcodeproj \
-            -scheme PondHeist \
-            -configuration Release \
-            -sdk "$VISION_SDK" \
-            -destination "$VISION_DEST" \
-            ARCHS=arm64 \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData-visionOS" \
-            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build > "$RUNNER_TEMP/xcodebuild-visionos.log" 2>&1; then
-            record_build_failure "xcodebuild_visionos_simulator_release" "$RUNNER_TEMP/xcodebuild-visionos.log"
+          if xcodebuild -project PondHeist.xcodeproj -scheme PondHeist -showdestinations 2>/dev/null | grep -q "platform:visionOS"; then
+            if ! xcodebuild \
+              -project PondHeist.xcodeproj \
+              -scheme PondHeist \
+              -configuration Release \
+              -sdk "$VISION_SDK" \
+              -destination "$VISION_DEST" \
+              ARCHS=arm64 \
+              -derivedDataPath "$RUNNER_TEMP/DerivedData-visionOS" \
+              -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build > "$RUNNER_TEMP/xcodebuild-visionos.log" 2>&1; then
+              record_build_failure "xcodebuild_visionos_simulator_release" "$RUNNER_TEMP/xcodebuild-visionos.log"
+            fi
+            tail -n 20 "$RUNNER_TEMP/xcodebuild-visionos.log"
+            VISION_BUILT=1
+          else
+            echo "::notice::Skipping visionOS build on $(uname -m) host: PondHeist scheme has no available platform:visionOS destination."
           fi
-          tail -n 20 "$RUNNER_TEMP/xcodebuild-visionos.log"
 
           MAC_APP="$(find "$RUNNER_TEMP/DerivedData-macOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
           MAC_PLIST="$MAC_APP/Contents/Info.plist"
@@ -799,9 +805,11 @@ jobs:
             record_build_failure "tvos_bundle_missing" "$RUNNER_TEMP/xcodebuild-tvos.log"
           fi
 
-          VISION_APP="$(find "$RUNNER_TEMP/DerivedData-visionOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
-          if [[ -z "$VISION_APP" || ! -d "$VISION_APP" ]]; then
-            record_build_failure "visionos_bundle_missing" "$RUNNER_TEMP/xcodebuild-visionos.log"
+          if [[ "$VISION_BUILT" == "1" ]]; then
+            VISION_APP="$(find "$RUNNER_TEMP/DerivedData-visionOS/Build/Products" -name 'PondHeist.app' | head -n 1)"
+            if [[ -z "$VISION_APP" || ! -d "$VISION_APP" ]]; then
+              record_build_failure "visionos_bundle_missing" "$RUNNER_TEMP/xcodebuild-visionos.log"
+            fi
           fi
 
           rm -rf -- "$RUNNER_TEMP/DerivedData-macOS" "$RUNNER_TEMP/DerivedData-iOS" "$RUNNER_TEMP/DerivedData-tvOS" "$RUNNER_TEMP/DerivedData-visionOS"
