@@ -33,8 +33,8 @@ defaults:
 
 jobs:
   compliance-and-tca-tests:
-    name: TCA Exhaustive Unit Tests & Compliance (macOS 15)
-    runs-on: macos-15
+    name: TCA Exhaustive Unit Tests & Compliance (macOS 26)
+    runs-on: macos-26
     outputs:
       target_sha: ${{ steps.resolve.outputs.target_sha }}
       target_branch: ${{ steps.resolve.outputs.target_branch }}
@@ -51,7 +51,7 @@ jobs:
 
       - name: Select latest stable Xcode 16+
         run: |
-          LATEST_XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          LATEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
           if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
             sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           fi
@@ -368,7 +368,7 @@ jobs:
   ios-simulator-playtest:
     name: iOS Simulator Unit Tests & Scripted Playtest
     needs: compliance-and-tca-tests
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -419,7 +419,7 @@ jobs:
         id: sim
         run: |
           set -euo pipefail
-          LATEST_XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          LATEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
           if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
             sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           fi
@@ -548,7 +548,7 @@ jobs:
   apple-multiplatform-build-and-release:
     name: 5-Platform Build Verification (macOS + iOS/iPadOS + tvOS + visionOS)
     needs: compliance-and-tca-tests
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -564,7 +564,7 @@ jobs:
 
       - name: Select Xcode 16+ & ensure XcodeGen + tvOS/visionOS SDKs
         run: |
-          LATEST_XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          LATEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
           if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
             sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           fi
