@@ -34,7 +34,7 @@ defaults:
 jobs:
   compliance-and-tca-tests:
     name: TCA Exhaustive Unit Tests & Compliance (macOS 26)
-    runs-on: macos-14
+    runs-on: macos-26
     outputs:
       target_sha: ${{ steps.resolve.outputs.target_sha }}
       target_branch: ${{ steps.resolve.outputs.target_branch }}
