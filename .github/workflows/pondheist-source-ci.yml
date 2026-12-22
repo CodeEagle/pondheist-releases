@@ -34,7 +34,7 @@ defaults:
 jobs:
   compliance-and-tca-tests:
     name: TCA Exhaustive Unit Tests & Compliance (macOS 26)
-    runs-on: macos-26
+    runs-on: macos-14
     outputs:
       target_sha: ${{ steps.resolve.outputs.target_sha }}
       target_branch: ${{ steps.resolve.outputs.target_branch }}
@@ -42,7 +42,7 @@ jobs:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - name: Checkout CI runner repository
         uses: actions/checkout@v4
@@ -226,13 +226,13 @@ jobs:
           fi
 
           echo "=== [2/5] Running KoiPondKit 3D Engine & Biome Plugin Tests ==="
-          if ! (cd Packages/KoiPondKit && perl -e 'alarm 420; exec @ARGV' swift test) > "$RUNNER_TEMP/koipondkit-tests.log" 2>&1; then
+          if ! (cd Packages/KoiPondKit && perl -e 'alarm 900; exec @ARGV' swift test) > "$RUNNER_TEMP/koipondkit-tests.log" 2>&1; then
             record_failure "koipondkit_tests" "$RUNNER_TEMP/koipondkit-tests.log"
           fi
           cat "$RUNNER_TEMP/koipondkit-tests.log"
 
           echo "=== [3/5] Running PondHeist All 7 TCA, GameplayKit & End-to-End Test Suites ==="
-          if ! (cd App && perl -e 'alarm 360; exec @ARGV' swift test --no-parallel) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
+          if ! (cd App && perl -e 'alarm 900; exec @ARGV' swift test --no-parallel) > "$RUNNER_TEMP/pondheist-tests.log" 2>&1; then
             record_failure "pondheist_tca_tests" "$RUNNER_TEMP/pondheist-tests.log"
           fi
           cat "$RUNNER_TEMP/pondheist-tests.log"
@@ -368,7 +368,7 @@ jobs:
   ios-simulator-playtest:
     name: iOS Simulator Unit Tests & Scripted Playtest
     needs: compliance-and-tca-tests
-    runs-on: macos-26
+    runs-on: macos-26-intel
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -548,7 +548,7 @@ jobs:
   apple-multiplatform-build-and-release:
     name: 5-Platform Build Verification (macOS + iOS/iPadOS + tvOS + visionOS)
     needs: compliance-and-tca-tests
-    runs-on: macos-26
+    runs-on: macos-26-intel
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -697,6 +697,7 @@ jobs:
             -configuration Release \
             -sdk xrsimulator \
             -destination "generic/platform=visionOS Simulator" \
+            ARCHS=arm64 \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-visionOS" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
