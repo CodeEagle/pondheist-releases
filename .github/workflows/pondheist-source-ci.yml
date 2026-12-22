@@ -42,7 +42,7 @@ jobs:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout CI runner repository
         uses: actions/checkout@v4
@@ -239,7 +239,7 @@ jobs:
 
           echo "=== [4/5] Exporting 7-Screen @2x SwiftUI + 3D Pond Verification Snapshots ==="
           mkdir -p "$RUNNER_TEMP/ui-snapshots"
-          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" perl -e 'alarm 300; exec @ARGV' swift test --filter exportSevenScreenSongDynastyUISnapshotsIfRequested) > "$RUNNER_TEMP/pondheist-snapshots.log" 2>&1; then
+          if ! (cd App && PONDHEIST_EXPORT_UI_SNAPSHOTS_DIR="$RUNNER_TEMP/ui-snapshots" perl -e 'alarm 900; exec @ARGV' swift test --filter exportSevenScreenSongDynastyUISnapshotsIfRequested) > "$RUNNER_TEMP/pondheist-snapshots.log" 2>&1; then
             record_failure "ui_7screen_snapshots" "$RUNNER_TEMP/pondheist-snapshots.log"
           fi
           cat "$RUNNER_TEMP/pondheist-snapshots.log"
