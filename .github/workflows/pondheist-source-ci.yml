@@ -195,6 +195,10 @@ jobs:
           fi
           if ! python3 - <<'PY' > "$RUNNER_TEMP/audit.log" 2>&1
           import pathlib, sys
+          fastfile_txt = pathlib.Path("fastlane/Fastfile").read_text(encoding="utf-8")
+          for required_token in ("/betaGroups", "relationships/builds", "usesNonExemptEncryption", "IN_BETA_TESTING"):
+              if required_token not in fastfile_txt:
+                  raise SystemExit(f"Fastfile missing TestFlight auto-distribution contract token: {required_token}")
           meta_root = pathlib.Path("fastlane/metadata")
           for root_file in ("copyright.txt", "primary_category.txt", "primary_first_sub_category.txt"):
               p = meta_root / root_file

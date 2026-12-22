@@ -48,9 +48,9 @@ on:
         required: false
         default: ""
       wait_for_processing:
-        description: "上传后等待 Apple 处理完成再提交测试说明"
+        description: "上传后等待 Apple 处理完成并校验 IN_BETA_TESTING"
         required: false
-        default: false
+        default: true
         type: boolean
       dry_run_archive_only:
         description: "仅验证签名 Archive 与 IPA/PKG 导出（不上传 TestFlight）"
@@ -58,9 +58,9 @@ on:
         default: false
         type: boolean
       sync_internal_testers:
-        description: "上传时同步 TestFlight 内部测试组成员（会添加 Fastfile 默认测试员；默认关闭）"
+        description: "上传时同步 TestFlight 内部测试组成员与显式绑定构建（默认开启）"
         required: false
-        default: false
+        default: true
         type: boolean
 
 permissions:
@@ -123,11 +123,11 @@ jobs:
 
           proceed=true
           if [[ "$EVENT_NAME" == "workflow_run" ]]; then
-            # 自动模式：只上传 Source CI 刚验证通过的 main 提交，仅 iOS，不同步测试员。
+            # 自动模式：上传 Source CI 刚验证通过的 main 提交（iOS），并强制同步内测组、显式绑定构建与校验 IN_BETA_TESTING。
             action=beta
             platforms=ios
             dry_run=false
-            skip_group_sync=1
+            skip_group_sync=0
             if [[ "$target_branch" != "main" ]]; then
               proceed=false
               echo "::notice::source-target.json points at '$target_branch', not main; skipping automatic TestFlight upload."
@@ -135,14 +135,14 @@ jobs:
               proceed=false
               echo "::warning::ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY_BASE64 secrets are not set; skipping automatic TestFlight upload."
             else
-              echo "Source CI passed (${SOURCE_CI_URL:-}); uploading $target_sha ($target_branch) to TestFlight."
+              echo "Source CI passed (${SOURCE_CI_URL:-}); uploading $target_sha ($target_branch) to TestFlight with automatic internal distribution."
             fi
           else
             action="${INPUT_ACTION:-beta}"
             # 手动运行沿用所选平台；无输入时默认只上传 iOS。
             platforms="${INPUT_PLATFORMS:-ios}"
             dry_run="${INPUT_DRY_RUN:-false}"
-            if [[ "${INPUT_SYNC_TESTERS:-false}" == "true" ]]; then skip_group_sync=0; else skip_group_sync=1; fi
+            if [[ "${INPUT_SYNC_TESTERS:-true}" == "false" ]]; then skip_group_sync=1; else skip_group_sync=0; fi
           fi
 
           {
@@ -304,7 +304,7 @@ jobs:
           INPUT_BUILD_NUMBER: ${{ inputs.build_number }}
           MARKETING_VERSION: ${{ inputs.marketing_version }}
           TESTFLIGHT_CHANGELOG: ${{ inputs.changelog }}
-          FASTLANE_WAIT_FOR_PROCESSING: ${{ inputs.wait_for_processing && '1' || '0' }}
+          FASTLANE_WAIT_FOR_PROCESSING: ${{ (github.event_name == 'workflow_run' || inputs.wait_for_processing != false) && '1' || '0' }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
           ACTION_NAME: ${{ needs.gate.outputs.action }}
