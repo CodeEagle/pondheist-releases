@@ -368,7 +368,7 @@ jobs:
   ios-simulator-playtest:
     name: iOS Simulator Unit Tests & Scripted Playtest
     needs: compliance-and-tca-tests
-    runs-on: macos-26-intel
+    runs-on: macos-26
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -424,7 +424,14 @@ jobs:
             sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           fi
           xcodebuild -version
-          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/xg"
+            GH_TOKEN="${{ github.token }}" gh release download --repo yonaskolb/XcodeGen -p xcodegen.zip -D "$RUNNER_TEMP/xg" --clobber
+            unzip -qo "$RUNNER_TEMP/xg/xcodegen.zip" -d "$RUNNER_TEMP/xg"
+            chmod +x "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen"
+            export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
+            echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH"
+          fi
           UDID="$(xcrun simctl list devices available -j | python3 -c '
           import json, re, sys
           d = json.load(sys.stdin)["devices"]
@@ -555,7 +562,7 @@ jobs:
       SOURCE_SHA: ${{ needs.compliance-and-tca-tests.outputs.target_sha }}
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    timeout-minutes: 35
+    timeout-minutes: 75
     steps:
       - name: Checkout CI runner repository
         uses: actions/checkout@v4
@@ -569,7 +576,12 @@ jobs:
             sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           fi
           if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
+            mkdir -p "$RUNNER_TEMP/xg"
+            GH_TOKEN="${{ github.token }}" gh release download --repo yonaskolb/XcodeGen -p xcodegen.zip -D "$RUNNER_TEMP/xg" --clobber
+            unzip -qo "$RUNNER_TEMP/xg/xcodegen.zip" -d "$RUNNER_TEMP/xg"
+            chmod +x "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen"
+            export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
+            echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH"
           fi
           xcodegen --version
           xcodebuild -showsdks
@@ -648,6 +660,7 @@ jobs:
             -configuration Release \
             -destination "generic/platform=macOS" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-macOS" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
             ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=YES \
             CODE_SIGNING_ALLOWED=NO \
@@ -666,6 +679,7 @@ jobs:
             -sdk iphonesimulator \
             -destination "generic/platform=iOS Simulator" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-iOS" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -682,6 +696,7 @@ jobs:
             -sdk appletvsimulator \
             -destination "generic/platform=tvOS Simulator" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-tvOS" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -699,6 +714,7 @@ jobs:
             -destination "generic/platform=visionOS Simulator" \
             ARCHS=arm64 \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-visionOS" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \

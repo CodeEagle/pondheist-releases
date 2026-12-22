@@ -183,7 +183,12 @@ jobs:
           fi
           xcodebuild -version
           if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
+            mkdir -p "$RUNNER_TEMP/xg"
+            GH_TOKEN="${{ github.token }}" gh release download --repo yonaskolb/XcodeGen -p xcodegen.zip -D "$RUNNER_TEMP/xg" --clobber
+            unzip -qo "$RUNNER_TEMP/xg/xcodegen.zip" -d "$RUNNER_TEMP/xg"
+            chmod +x "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen"
+            export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
+            echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH"
           fi
           if [[ "$TARGET_PLATFORMS_INPUT" == "all" || "$TARGET_PLATFORMS_INPUT" == "tvos" ]]; then
             if ! xcrun --sdk appletvos --show-sdk-path >/dev/null 2>&1; then
