@@ -621,7 +621,7 @@ jobs:
             echo "Downloading tvOS platform SDK..."
             xcodebuild -downloadPlatform tvOS
           fi
-          if ! xcrun --sdk xrsimulator --show-sdk-path >/dev/null 2>&1; then
+          if ! xcrun --sdk xros --show-sdk-path >/dev/null 2>&1; then
             echo "Downloading visionOS platform SDK..."
             xcodebuild -downloadPlatform visionOS
           fi
@@ -737,13 +737,20 @@ jobs:
           fi
           tail -n 20 "$RUNNER_TEMP/xcodebuild-tvos.log"
 
-          echo "=== [4/4] Building visionOS 2.0+ Simulator Release App ==="
+          echo "=== [4/4] Building visionOS 2.0+ arm64 Release App ==="
+          if [[ "$(uname -m)" == "arm64" ]]; then
+            VISION_SDK="xrsimulator"
+            VISION_DEST="generic/platform=visionOS Simulator"
+          else
+            VISION_SDK="xros"
+            VISION_DEST="generic/platform=visionOS"
+          fi
           if ! xcodebuild \
             -project PondHeist.xcodeproj \
             -scheme PondHeist \
             -configuration Release \
-            -sdk xrsimulator \
-            -destination "generic/platform=visionOS Simulator" \
+            -sdk "$VISION_SDK" \
+            -destination "$VISION_DEST" \
             ARCHS=arm64 \
             -derivedDataPath "$RUNNER_TEMP/DerivedData-visionOS" \
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/SPM-Packages" \
