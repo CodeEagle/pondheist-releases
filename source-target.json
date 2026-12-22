@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "a85a96a870f9c59524accd6a07446e182186e86e",
-  "note": "fix(release): V7-E 4-track integration + split SwiftUI shape overlay chains in MacroKoiPhotoStudioView & NeighborMapAndRaidHUDView for Release -O type-checking",
-  "updated_at": "2026-12-20T17:16:21Z"
+  "source_sha": "46e6b314a3e695f9611fdee148b28ef17e1c1226",
+  "note": "feat(v8e): 4-track V8 integration (V8-A anatomy/fins + V8-B 2K layered topdown ponds + V8-C 2400px 4xMSAA crystal optics + V8-D 1.56x hero koi & S-curve swim) with 40/40 visual gate",
+  "updated_at": "2026-12-22T16:30:00Z"
 }
