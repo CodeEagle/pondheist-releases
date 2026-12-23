@@ -1,0 +1,8 @@
+{
+  "cylindrical_flank_roll_off_strength" : 0.26499998569488525,
+  "flank_water_env_bounce_weight" : 0.18500000238418579,
+  "inter_fish_occlusion_strength" : 0.2199999988079071,
+  "screen_01_backdrop_metal_cpu_mae255" : 6.4342207908630371,
+  "screen_01_backdrop_metal_cpu_windowed_ssim" : 0.93767142295837402,
+  "shiroji_jade_ceiling_rgb" : 232
+}
