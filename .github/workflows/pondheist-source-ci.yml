@@ -33,8 +33,8 @@ defaults:
 
 jobs:
   compliance-and-tca-tests:
-    name: TCA Exhaustive Unit Tests & Compliance (macOS 26)
-    runs-on: macos-26
+    name: TCA Exhaustive Unit Tests & Compliance (Apple Silicon arm64)
+    runs-on: xcode-27
     outputs:
       target_sha: ${{ steps.resolve.outputs.target_sha }}
       target_branch: ${{ steps.resolve.outputs.target_branch }}
@@ -49,12 +49,19 @@ jobs:
         with:
           path: ci-repo
 
-      - name: Select latest stable Xcode 16+
+      - name: Select latest stable Xcode 26/27+
         run: |
-          LATEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
+          sw_vers
+          uname -m
+          LATEST_XCODE="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode_28*.app /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i -E '(beta|release_candidate|[_-]rc)' | sort -V | tail -n 1 || true)"
+          if [[ -z "$LATEST_XCODE" ]]; then
+            LATEST_XCODE="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode_28*.app /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
+          fi
           if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
             sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
           fi
+          export DEVELOPER_DIR="$(xcode-select -p)"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           swift --version
           xcodebuild -version
 
@@ -376,9 +383,9 @@ jobs:
           if-no-files-found: ignore
 
   ios-simulator-playtest:
-    name: iOS Simulator Unit Tests & Scripted Playtest (macOS 26)
+    name: iOS Simulator Unit Tests & Scripted Playtest (Apple Silicon arm64)
     needs: compliance-and-tca-tests
-    runs-on: macos-26
+    runs-on: xcode-27
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -466,9 +473,10 @@ jobs:
                   avail_ios.add((int(m.group(1)), int(m.group(2))))
 
           candidates = []
-          for pat in ("/Applications/Xcode_26*.app", "/Applications/Xcode_16*.app", "/Applications/Xcode.app"):
+          for pat in ("/Applications/Xcode_27*.app", "/Applications/Xcode_28*.app", "/Applications/Xcode_26*.app", "/Applications/Xcode_16*.app", "/Applications/Xcode.app"):
               for path in glob.glob(pat):
-                  if "beta" in os.path.basename(path).lower() or not os.path.isdir(path):
+                  low = os.path.basename(path).lower()
+                  if "beta" in low or "release_candidate" in low or "-rc" in low or "_rc" in low or not os.path.isdir(path):
                       continue
                   plist_path = os.path.join(path, "Contents/Developer/Platforms/iPhoneSimulator.platform/Info.plist")
                   sdk_ver = (0, 0)
