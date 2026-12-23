@@ -377,6 +377,7 @@ jobs:
 
   ios-simulator-playtest:
     name: iOS Simulator Unit Tests & Scripted Playtest (macOS 26)
+    needs: compliance-and-tca-tests
     runs-on: macos-26
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
