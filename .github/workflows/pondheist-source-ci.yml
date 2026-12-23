@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pondheist-source-ci-${{ github.ref }}
+  group: pondheist-source-ci-${{ github.ref }}-${{ inputs.source_branch || 'push' }}
   cancel-in-progress: true
 
 defaults:
@@ -365,9 +365,19 @@ jobs:
             ${{ runner.temp }}/visual-gate/cases/*.png
           if-no-files-found: ignore
 
+      - name: Upload ui-snapshots artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-snapshots
+          path: |
+            ${{ runner.temp }}/ui-snapshots/*.png
+            ${{ runner.temp }}/ui-snapshots/*.json
+          if-no-files-found: ignore
+
   ios-simulator-playtest:
-    name: iOS Simulator Unit Tests & Scripted Playtest
-    runs-on: macos-15
+    name: iOS Simulator Unit Tests & Scripted Playtest (macOS 26)
+    runs-on: macos-26
     env:
       HAS_SSH_KEY: ${{ secrets.PONDHEIST_SOURCE_KEY != '' }}
       HAS_TOKEN: ${{ secrets.PONDHEIST_SOURCE_TOKEN != '' }}
@@ -430,16 +440,68 @@ jobs:
             echo "Skipped: this source commit has no simulator playtest driver." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Select Xcode 16+, install XcodeGen and boot an iPhone simulator
+      - name: Select Xcode 26+, install XcodeGen and boot latest available iPhone simulator
         if: steps.support.outputs.enabled == 'true'
         id: sim
         run: |
           set -euo pipefail
-          LATEST_XCODE="$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
-          if [[ -n "$LATEST_XCODE" && -d "$LATEST_XCODE" ]]; then
-            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          SELECTED_XCODE="$(python3 - <<'PY_XCODE'
+          import glob, json, os, plistlib, re, subprocess
+          try:
+              rt_out = subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"], text=True)
+              runtimes = json.loads(rt_out).get("runtimes", [])
+          except Exception:
+              runtimes = []
+          avail_ios = set()
+          for rt in runtimes:
+              if not rt.get("isAvailable", True):
+                  continue
+              ident = rt.get("identifier", "") + " " + rt.get("name", "")
+              if "iOS" not in ident and rt.get("platform") != "iOS":
+                  continue
+              ver = str(rt.get("version", ""))
+              m = re.match(r"(\d+)\.(\d+)", ver) or re.search(r"iOS-(\d+)-(\d+)", ident)
+              if m:
+                  avail_ios.add((int(m.group(1)), int(m.group(2))))
+
+          candidates = []
+          for pat in ("/Applications/Xcode_26*.app", "/Applications/Xcode_16*.app", "/Applications/Xcode.app"):
+              for path in glob.glob(pat):
+                  if "beta" in os.path.basename(path).lower() or not os.path.isdir(path):
+                      continue
+                  plist_path = os.path.join(path, "Contents/Developer/Platforms/iPhoneSimulator.platform/Info.plist")
+                  sdk_ver = (0, 0)
+                  if os.path.isfile(plist_path):
+                      try:
+                          with open(plist_path, "rb") as fp:
+                              pl = plistlib.load(fp)
+                          sv = str(pl.get("Version") or pl.get("CFBundleShortVersionString") or "")
+                          ms = re.match(r"(\d+)\.(\d+)", sv)
+                          if ms:
+                              sdk_ver = (int(ms.group(1)), int(ms.group(2)))
+                      except Exception:
+                          pass
+                  if sdk_ver == (0, 0):
+                      mb = re.search(r"Xcode_(\d+)(?:\.(\d+))?", os.path.basename(path))
+                      if mb:
+                          sdk_ver = (int(mb.group(1)), int(mb.group(2) or 0))
+                  exact = 1 if sdk_ver in avail_ios else 0
+                  compat = 1 if any(rv <= sdk_ver for rv in avail_ios) else 0
+                  candidates.append(((exact, compat, sdk_ver, path), path))
+          candidates.sort(reverse=True)
+          print(candidates[0][1] if candidates else "")
+          PY_XCODE
+          )"
+          if [[ -n "$SELECTED_XCODE" && -d "$SELECTED_XCODE" ]]; then
+            echo "Selected Xcode for iOS Simulator: $SELECTED_XCODE"
+            sudo xcode-select -s "$SELECTED_XCODE/Contents/Developer"
           fi
+          xcodebuild -runFirstLaunch >/dev/null 2>&1 || true
           xcodebuild -version
+          if ! xcrun simctl list runtimes | grep -q "iOS"; then
+            echo "No pre-installed iOS Simulator runtime found; downloading iOS platform..."
+            xcodebuild -downloadPlatform iOS
+          fi
           if ! command -v xcodegen >/dev/null 2>&1; then
             mkdir -p "$RUNNER_TEMP/xg"
             GH_TOKEN="${{ github.token }}" gh release download --repo yonaskolb/XcodeGen -p xcodegen.zip -D "$RUNNER_TEMP/xg" --clobber
@@ -448,28 +510,79 @@ jobs:
             export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH"
             echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH"
           fi
-          UDID="$(xcrun simctl list devices available -j | python3 -c '
-          import json, re, sys
-          d = json.load(sys.stdin)["devices"]
-          best = None
-          for runtime, devs in d.items():
-              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
-              if not m:
-                  continue
-              ver = (int(m.group(1)), int(m.group(2)))
-              for dev in devs:
-                  name = dev["name"]
-                  if not name.startswith("iPhone") or "SE" in name:
+          SDK_VER="$(xcrun --sdk iphonesimulator --show-sdk-version 2>/dev/null || echo '99.99')"
+          UDID="$(SDK_VER="$SDK_VER" python3 - <<'PY_SIM'
+          import json, os, re, subprocess, sys
+          ms = re.match(r"(\d+)\.(\d+)", os.environ.get("SDK_VER", "99.99"))
+          sdk_ver = (int(ms.group(1)), int(ms.group(2))) if ms else (99, 99)
+
+          def pick_best():
+              data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"], text=True))
+              best = None
+              for runtime, devs in data.get("devices", {}).items():
+                  m = re.search(r"iOS-(\d+)-(\d+)(?:-(\d+))?", runtime)
+                  if not m:
                       continue
-                  pro = 1 if "Pro" in name and "Max" not in name else 0
-                  key = (ver, pro, name)
-                  if best is None or key > best[0]:
-                      best = (key, dev["udid"], name, runtime)
-          if best is None:
-              sys.exit("no available iPhone simulator")
-          print(best[1])
-          print(best[2] + " / " + best[3], file=sys.stderr)
-          ')"
+                  rver = (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0))
+                  if rver[:2] > sdk_ver:
+                      continue
+                  exact_sdk = 1 if rver[:2] == sdk_ver else 0
+                  for dev in devs:
+                      if not dev.get("isAvailable", True):
+                          continue
+                      name = dev.get("name", "")
+                      if not name.startswith("iPhone") or "SE" in name or "mini" in name.lower():
+                          continue
+                      mg = re.search(r"iPhone\s+(\d+)", name)
+                      gen = int(mg.group(1)) if mg else (17 if "Air" in name else 15)
+                      if "Pro" in name and "Max" not in name:
+                          tier = 3
+                      elif "Pro" not in name and "Max" not in name and "Plus" not in name and not re.search(r"iPhone\s+\d+e\b", name):
+                          tier = 2
+                      elif "Pro Max" in name:
+                          tier = 1
+                      else:
+                          tier = 0
+                      key = (exact_sdk, rver, gen, tier, name)
+                      if best is None or key > best[0]:
+                          best = (key, dev["udid"], name, runtime)
+              return best
+
+          chosen = pick_best()
+          if chosen is None:
+              rts = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"], text=True)).get("runtimes", [])
+              dtypes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devicetypes", "-j"], text=True)).get("devicetypes", [])
+              compat_rts = []
+              for rt in rts:
+                  if not rt.get("isAvailable", True):
+                      continue
+                  ident = rt.get("identifier", "")
+                  m = re.search(r"iOS-(\d+)-(\d+)(?:-(\d+))?", ident)
+                  if m and (int(m.group(1)), int(m.group(2))) <= sdk_ver:
+                      compat_rts.append(((int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)), ident))
+              iphone_types = []
+              for dt in dtypes:
+                  name = dt.get("name", "")
+                  if not name.startswith("iPhone") or "SE" in name or "mini" in name.lower():
+                      continue
+                  mg = re.search(r"iPhone\s+(\d+)", name)
+                  gen = int(mg.group(1)) if mg else (17 if "Air" in name else 15)
+                  tier = 3 if ("Pro" in name and "Max" not in name) else (2 if ("Max" not in name and "Plus" not in name) else 1)
+                  iphone_types.append(((gen, tier, name), dt["identifier"], name))
+              if compat_rts and iphone_types:
+                  compat_rts.sort(reverse=True)
+                  iphone_types.sort(reverse=True)
+                  rt_id = compat_rts[0][1]
+                  dt_id, dt_name = iphone_types[0][1], iphone_types[0][2]
+                  created_udid = subprocess.check_output(["xcrun", "simctl", "create", f"CI {dt_name}", dt_id, rt_id], text=True).strip()
+                  chosen = (None, created_udid, f"CI {dt_name}", rt_id)
+
+          if chosen is None:
+              sys.exit("no available iPhone simulator compatible with selected Xcode SDK")
+          print(chosen[1])
+          print(f"Selected simulator: {chosen[2]} ({chosen[1]}) / {chosen[3]} [SDK {os.environ.get('SDK_VER')}]", file=sys.stderr)
+          PY_SIM
+          )"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
