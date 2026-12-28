@@ -263,10 +263,84 @@ jobs:
           P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
           IOS_PP_BASE64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
           KEYCHAIN_PASSWORD: ${{ secrets.IOS_KEYCHAIN_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
         run: |
           if [[ -z "$BUILD_CERTIFICATE_BASE64" ]]; then
             echo "has_dist_cert=false" >> "$GITHUB_OUTPUT"
-            echo "No IOS_BUILD_CERTIFICATE_BASE64 configured; Fastlane will use ASC API Key automatic signing."
+            echo "No IOS_BUILD_CERTIFICATE_BASE64 configured; pruning orphaned ephemeral CI Development certs before ASC API Key automatic signing..."
+            ruby - <<'RUBY_CERT_CLEAN'
+          require "base64"
+          require "json"
+          require "net/http"
+          require "openssl"
+          require "uri"
+
+          key_id = ENV.fetch("ASC_KEY_ID").strip
+          issuer_id = ENV.fetch("ASC_ISSUER_ID").strip
+          pem = Base64.decode64(ENV.fetch("ASC_PRIVATE_KEY_BASE64").strip).gsub("\\n", "\n")
+          ec = OpenSSL::PKey::EC.new(pem)
+          now = Time.now.to_i
+          hdr = Base64.urlsafe_encode64({ alg: "ES256", kid: key_id, typ: "JWT" }.to_json, padding: false)
+          pay = Base64.urlsafe_encode64({ iss: issuer_id, iat: now, exp: now + 300, aud: "appstoreconnect-v1" }.to_json, padding: false)
+          sig_in = "#{hdr}.#{pay}"
+          asn1 = OpenSSL::ASN1.decode(ec.dsa_sign_asn1(OpenSSL::Digest::SHA256.digest(sig_in)))
+          r = asn1.value[0].value.to_s(2).rjust(32, "\x00")[-32, 32]
+          s = asn1.value[1].value.to_s(2).rjust(32, "\x00")[-32, 32]
+          jwt = "#{sig_in}.#{Base64.urlsafe_encode64(r + s, padding: false)}"
+
+          runner_host = `scutil --get ComputerName 2>/dev/null`.to_s.strip.downcase
+          uri = URI("https://api.appstoreconnect.apple.com/v1/certificates?filter[certificateType]=DEVELOPMENT,IOS_DEVELOPMENT&limit=50")
+          res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+            req = Net::HTTP::Get.new(uri)
+            req["Authorization"] = "Bearer #{jwt}"
+            http.request(req)
+          end
+          kept_ids = []
+          if res.code.to_i.between?(200, 299)
+            certs = JSON.parse(res.body)["data"] || []
+            certs.each do |c|
+              cid = c["id"]
+              attrs = c["attributes"] || {}
+              ctype = attrs["certificateType"].to_s
+              name = attrs["name"].to_s
+              dname = attrs["displayName"].to_s
+              subj = ""
+              if attrs["certificateContent"]
+                begin
+                  x509 = OpenSSL::X509::Certificate.new(Base64.decode64(attrs["certificateContent"]))
+                  subj = x509.subject.to_s
+                rescue StandardError
+                  subj = ""
+                end
+              end
+              combined = "#{name} | #{dname} | #{subj}".downcase
+              is_protected = combined.include?("lincoln") || combined.include?("mini")
+              is_ephemeral = !is_protected && (
+                combined.include?("created via api") ||
+                combined.include?(key_id.downcase) ||
+                combined.include?("uid=api") ||
+                (!runner_host.empty? && combined.include?(runner_host))
+              )
+              if %w[DEVELOPMENT IOS_DEVELOPMENT].include?(ctype) && is_ephemeral
+                del_uri = URI("https://api.appstoreconnect.apple.com/v1/certificates/#{cid}")
+                del_res = Net::HTTP.start(del_uri.hostname, del_uri.port, use_ssl: true) do |http|
+                  dreq = Net::HTTP::Delete.new(del_uri)
+                  dreq["Authorization"] = "Bearer #{jwt}"
+                  http.request(dreq)
+                end
+                puts "Revoked orphaned ephemeral CI #{ctype} cert id=#{cid} (#{dname} / #{name}) -> HTTP #{del_res.code}"
+              else
+                kept_ids << cid
+                puts "Kept non-ephemeral #{ctype} cert id=#{cid} (#{dname})"
+              end
+            end
+          else
+            warn "ASC GET /v1/certificates returned HTTP #{res.code}"
+          end
+          File.write(File.join(ENV.fetch("RUNNER_TEMP"), "pondheist_kept_dev_certs.json"), kept_ids.to_json)
+          RUBY_CERT_CLEAN
             exit 0
           fi
           echo "has_dist_cert=true" >> "$GITHUB_OUTPUT"
@@ -463,6 +537,59 @@ jobs:
       - name: Wipe private checkout, Fastlane bundle cache & temporary signing keychain
         if: always()
         working-directory: ${{ github.workspace }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
+          KEPT_CERTS_FILE: ${{ runner.temp }}/pondheist_kept_dev_certs.json
         run: |
-          rm -rf -- pondheist-source "$RUNNER_TEMP"/PondHeist-*.xcarchive "$RUNNER_TEMP"/pondheist-tf-* "$RUNNER_TEMP/fastlane-bundle"
+          if [[ -f "$KEPT_CERTS_FILE" && -n "${ASC_KEY_ID:-}" && -n "${ASC_ISSUER_ID:-}" && -n "${ASC_PRIVATE_KEY_BASE64:-}" ]]; then
+            ruby - <<'RUBY_POST_CERT_CLEAN' || true
+          require "base64"
+          require "json"
+          require "net/http"
+          require "openssl"
+          require "uri"
+
+          kept = JSON.parse(File.read(ENV.fetch("KEPT_CERTS_FILE"))) rescue []
+          key_id = ENV.fetch("ASC_KEY_ID").strip
+          issuer_id = ENV.fetch("ASC_ISSUER_ID").strip
+          pem = Base64.decode64(ENV.fetch("ASC_PRIVATE_KEY_BASE64").strip).gsub("\\n", "\n")
+          ec = OpenSSL::PKey::EC.new(pem)
+          now = Time.now.to_i
+          hdr = Base64.urlsafe_encode64({ alg: "ES256", kid: key_id, typ: "JWT" }.to_json, padding: false)
+          pay = Base64.urlsafe_encode64({ iss: issuer_id, iat: now, exp: now + 300, aud: "appstoreconnect-v1" }.to_json, padding: false)
+          sig_in = "#{hdr}.#{pay}"
+          asn1 = OpenSSL::ASN1.decode(ec.dsa_sign_asn1(OpenSSL::Digest::SHA256.digest(sig_in)))
+          r = asn1.value[0].value.to_s(2).rjust(32, "\x00")[-32, 32]
+          s = asn1.value[1].value.to_s(2).rjust(32, "\x00")[-32, 32]
+          jwt = "#{sig_in}.#{Base64.urlsafe_encode64(r + s, padding: false)}"
+
+          uri = URI("https://api.appstoreconnect.apple.com/v1/certificates?filter[certificateType]=DEVELOPMENT,IOS_DEVELOPMENT&limit=50")
+          res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+            req = Net::HTTP::Get.new(uri)
+            req["Authorization"] = "Bearer #{jwt}"
+            http.request(req)
+          end
+          if res.code.to_i.between?(200, 299)
+            (JSON.parse(res.body)["data"] || []).each do |c|
+              cid = c["id"]
+              next if kept.include?(cid)
+              attrs = c["attributes"] || {}
+              ctype = attrs["certificateType"].to_s
+              dname = attrs["displayName"].to_s
+              next if dname.downcase.include?("lincoln")
+              next unless %w[DEVELOPMENT IOS_DEVELOPMENT].include?(ctype)
+              del_uri = URI("https://api.appstoreconnect.apple.com/v1/certificates/#{cid}")
+              del_res = Net::HTTP.start(del_uri.hostname, del_uri.port, use_ssl: true) do |http|
+                dreq = Net::HTTP::Delete.new(del_uri)
+                dreq["Authorization"] = "Bearer #{jwt}"
+                http.request(dreq)
+              end
+              puts "Cleaned up ephemeral runner #{ctype} cert id=#{cid} (#{dname}) -> HTTP #{del_res.code}"
+            end
+          end
+          RUBY_POST_CERT_CLEAN
+          fi
+          rm -rf -- pondheist-source "$RUNNER_TEMP"/PondHeist-*.xcarchive "$RUNNER_TEMP"/pondheist-tf-* "$RUNNER_TEMP/fastlane-bundle" "$KEPT_CERTS_FILE"
           security delete-keychain "$RUNNER_TEMP/pondheist-signing.keychain-db" 2>/dev/null || true
