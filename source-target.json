@@ -1,7 +1,7 @@
 {
   "repository": "CodeEagle/PondHeist",
-  "branch": "main",
-  "source_sha": "722ea2f15412b2a5de1842a92409504efc7fd147",
-  "note": "feat(v8f): sleek golden-spindle koi, flowing translucent silk pectoral/caudal/dorsal fins, 3D cylindrical jade shading, pale celadon minnows & serene Z-staggered spacing (CARBON R1 approved)",
-  "updated_at": "2026-12-28T03:25:00Z"
+  "branch": "feat/v10c-60hz-perf-and-multiviewport",
+  "source_sha": "30361c0280edf3c3e18114841993f4d55f7564b9",
+  "note": "perf(v10c): pre-reserve steady-state physics scratch capacities + 60Hz perf & 5-platform safe-area polish",
+  "updated_at": "2026-12-28T06:08:00Z"
 }
