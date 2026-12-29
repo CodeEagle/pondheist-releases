@@ -1,7 +1,8 @@
 {
   "repository": "CodeEagle/PondHeist",
   "branch": "main",
-  "source_sha": "40c8d2db9faf58d8ead15e691a81e231f595e658",
+  "source_sha": "21f5931eaa179101a9bf3c2b17ec05e654dde9a4",
   "note": "feat(v10d): unified V10-A 7-tier 2K optics + V10-B bait ripple/haptics/raid/breeding + V10-C 60Hz zero-alloc/memory self-healing/5-platform safe areas (CARBON R1 approved)",
-  "updated_at": "2026-12-28T17:53:02Z"
+  "updated_at": "2026-12-28T17:53:02Z",
+  "source_branch": "feat/v11b-defense-studio-and-bonds"
 }
